@@ -357,9 +357,10 @@ footer.icons-footer .bottom-line { font-size: 12.5px; display: flex; justify-con
      starts at the true viewport top -- see the padding-top comment above)
      is now reproduced by `.site-header::before` below instead of by
      painting this element, so `.site-header` itself stays honestly
-     transparent like the real one; once `.is-scrolled` that backdrop drops
-     out too (see its own rule) and this header becomes just as see-through
-     as the real site's. */
+     transparent like the real one. That backdrop stays painted once
+     scrolled, which is the single place this header deliberately departs
+     from eona-x.eu's -- see its own rule for the contrast measurements that
+     forced the difference. */
   padding: 20px 0;
   transition: padding .2s ease, top .2s ease;
 }
@@ -413,56 +414,100 @@ html > body { padding-top: 156px; }
    behind it); none of this portal's pages do that (each one's first
    section is pushed below .site-header by the padding-top reserve above),
    so a dedicated backdrop reproduces the same *look* without moving
-   Hero/DeckTop/HeroFilter's own box -- one fixed rectangle, independent of
-   whatever each page's first section happens to be, sized to the header's
-   own resting footprint (32px top offset + 116px header height -- 156px,
-   the same number as the desktop padding-top reserve above, and for the
-   same reason: err toward covering slightly more than the measured header
-   height rather than clipping it if content nudges it taller. Keep this
-   in sync with that value -- both move together whenever the header's own
-   resting height does, e.g. the logo-sizing change below).
-   This is scoped to exactly the situation the real site doesn't have to
-   solve: it disappears below 1024px and once `.is-scrolled` (both cases
-   the header sits flush at `top: 0`, so there is no gap above it left to
-   fill), at which point .site-header is just as see-through as the real
-   one, over whatever the page happens to be showing at that scroll
-   position -- matching the real header's own tolerance for that (confirmed
-   on the live site: scrolled past its hero, the transparent bar shows
-   arbitrary page content behind it too, legible only via each piece's own
-   glass chip, not the bar itself). */
+   Hero/DeckTop/HeroFilter's own box.
+
+   `position: absolute` against `.site-header` (not `fixed` against the
+   viewport) -- `.site-header` is itself `position: fixed`, so it already
+   establishes the containing block this pseudo-element needs, and an
+   absolutely-positioned box is exactly as "positioned" as a fixed one for
+   the z-index/paint-order trick documented on the rule below, so switching
+   from `fixed` to `absolute` changes nothing about that. `left: 0; right:
+   0; bottom: 0` then anchor three sides of this backdrop to `.site-header`'s
+   own padding box, so its height *is* the header's real rendered height,
+   automatically -- including whatever it grows to once the nav pill wraps
+   to two or three rows below ~700px (see `.site-header__wrap`'s own
+   `flex-wrap` fix further down, and `.site-header__pill`'s own comments
+   above that). A hard-coded `height: 156px` used to sit here instead,
+   measured against the single-row desktop header only: below the width
+   where the pill starts wrapping, the real header silently outgrew that
+   fixed height and the extra row(s) fell outside the backdrop entirely,
+   landing on body's own light background -- `.site-header__link` there is
+   white-on-nothing (`rgba(255,255,255,.75)` on `--eona-gray-bg`), a WCAG
+   1.4.3 contrast failure. Anchoring to the header's own box instead of a
+   magic number means this can't happen again regardless of how tall the
+   wrapped pill ends up.
+
+   `top: -2rem` (rather than `0`) extends the backdrop upward past the
+   header's own top edge, to also cover the gap above it: `.site-header`
+   floats at `top: 2rem` on desktop (see its own rule above), so there is a
+   2rem strip between the true viewport top and the header's own box that
+   also needs filling. Below 1024px, and once `.is-scrolled`, the header
+   sits flush at `top: 0` instead -- there `top: -2rem` just pushes this
+   backdrop's own top edge 2rem above the viewport, off-screen and
+   harmless (nothing renders above y:0 anyway), so one rule covers both
+   cases without its own media query.
+
+   This backdrop used to disappear entirely below 1024px (`content: none`),
+   on the reasoning that the header sits flush there so there is no *gap
+   above* it left to fill. True, but incomplete: the header's own box is
+   still transparent at every width, and below 1024px none of this
+   portal's pages have anything dark of their own directly behind it either
+   (same problem as above) -- confirmed empirically, this left the nav
+   links near-white-on-white already at e.g. 1000px and 760px, well before
+   the pill ever starts wrapping below 700px, not just the wrapped-row case
+   this rule was originally written to describe. The backdrop now stays on
+   at every width for that reason -- and in every scroll state, which is the
+   same argument one step further on. A `.site-header.is-scrolled::before {
+   content: none; }` rule used to sit directly below this one and drop the
+   backdrop the moment the page scrolled, on the grounds that the real
+   site's header is see-through there and survives it. It survives it
+   because its pages are dark under the header; this portal's are not.
+   Measured in headless Chromium through the real composited stack: once
+   scrolled at 1600px, `.site-header__link` reads 1.04:1 over editor.html's
+   `--eona-gray-bg`, and 1.00:1 over index.html's white cards -- ink and
+   background the same colour, the whole nav gone, on every page of every
+   consumer whose pages are light. The width gate that rule leaned on
+   (site-header.js only adds `.is-scrolled` at >=1024px, where the header
+   never wraps) was answering the wrong question: wrapping was never what
+   made the links unreadable, the page behind them was, and at >=1024px
+   there is just as much light page behind them. So the strip is now
+   unconditional, and `tests/site_header_theme.rs` fails if anything
+   switches it back off. The cost is the one thing it buys the real site: a
+   scrolled header here is an opaque bar across the viewport, not a
+   see-through one, so page content no longer shows through behind the nav.
+
+   The fill is `--eona-surface-header` rather than `--eona-navy-deep`
+   directly, so a consumer can re-theme the menu without touching these
+   rules; tokens.css carries the whole paired set, and the reason it is
+   paired rather than a set of independent knobs. */
 .site-header::before {
   content: "";
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  height: 156px;
-  background: var(--eona-navy-deep);
+  position: absolute;
+  top: -2rem; left: 0; right: 0; bottom: 0;
+  background: var(--eona-surface-header);
   /* Without this, the standalone logo silently disappears behind this
      backdrop (confirmed empirically -- getBoundingClientRect() and
      computed opacity/visibility all said it should be showing, only
      elementFromPoint() at its own center gave it away, returning
      .site-header instead of the logo's <img>). Cause: this pseudo-element
-     is `position: fixed`, a *positioned* box, so CSS painting order puts
-     it in the same layer as -- and, being earlier in the generated-content
-     order, *underneath* -- any other positioned-or-equivalent sibling; but
-     `.site-header__pill` and `.site-header__lang` each carry their own
-     `backdrop-filter`, which (per spec) promotes an element into that same
-     positioned paint layer even without `position` of its own, so they
-     ended up above this backdrop by DOM-order coincidence while the
-     standalone logo -- a plain, unpromoted, non-positioned <a> -- painted
-     in the *earlier*, non-positioned layer, underneath it. `z-index: -1`
-     sidesteps the coincidence entirely: it forces this backdrop into the
-     negative-z-index layer, which paints before (behind) every other kind
-     of child of `.site-header` regardless of which of them happen to have
-     their own stacking context. Only became visible once this rule grew
-     from a 2rem sliver (which never overlapped the header's own content
-     box) to its current full-header-height -- see this rule's own comment
-     above for why. */
+     is a *positioned* box (`position: absolute`), so CSS painting order
+     puts it in the same layer as -- and, being earlier in the
+     generated-content order, *underneath* -- any other positioned-or-
+     equivalent sibling; but `.site-header__pill` and `.site-header__lang`
+     each carry their own `backdrop-filter`, which (per spec) promotes an
+     element into that same positioned paint layer even without `position`
+     of its own, so they ended up above this backdrop by DOM-order
+     coincidence while the standalone logo -- a plain, unpromoted,
+     non-positioned <a> -- painted in the *earlier*, non-positioned layer,
+     underneath it. `z-index: -1` sidesteps the coincidence entirely: it
+     forces this backdrop into the negative-z-index layer, which paints
+     before (behind) every other kind of child of `.site-header` regardless
+     of which of them happen to have their own stacking context. Only
+     became visible once this rule grew from a 2rem sliver (which never
+     overlapped the header's own content box) to its current full-header-
+     height -- see this rule's own comment above for why. */
   z-index: -1;
 }
-@media (max-width: 1023px) {
-  .site-header::before { content: none; }
-}
-.site-header.is-scrolled::before { content: none; }
 .site-header .site-header__wrap {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
 }
@@ -490,16 +535,27 @@ html > body { padding-top: 156px; }
 .site-header__pill {
   display: flex; align-items: center; justify-content: center; gap: 2px;
   flex: 1; max-width: 460px; margin: 0 auto;
-  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.14);
+  background: var(--eona-surface-header-chip); border: 1px solid var(--eona-border-header-chip);
   backdrop-filter: blur(var(--eona-blur, 16px));
   border-radius: var(--eona-radius-pill); padding: 6px;
 }
+/* Every colour in the rules that follow is a token, not a literal, and each
+   one resolves to exactly what this menu shipped before they existed -- navy
+   bar, white-at-75% ink, white current-page chip, verified pixel-identical at
+   the top of a page. The point is not the default, which is unchanged; it is
+   that a consumer whose header is not navy can now theme the menu by setting
+   `--eona-surface-header` and its paired ink on `:root` (or on one page's own
+   `.site-header`), instead of re-declaring `.site-header__link` in their own
+   stylesheet against this crate's internal class names -- which is the only
+   thing that worked before, and which quietly makes those names part of the
+   public API. tokens.css says which values are pairs, and why setting half of
+   a pair is exactly how this lands back at 1:1. */
 .site-header__link {
-  color: rgba(255,255,255,.75); font-size: 14px; font-weight: var(--eona-weight-medium);
+  color: var(--eona-text-on-header); font-size: 14px; font-weight: var(--eona-weight-medium);
   padding: 8px 16px; border-radius: var(--eona-radius-pill); white-space: nowrap;
 }
-.site-header__link:hover { background: rgba(255,255,255,.1); color: #fff; text-decoration: none; }
-.site-header__link[aria-current=page] { background: #fff; color: var(--eona-navy); }
+.site-header__link:hover { background: var(--eona-surface-header-chip); color: var(--eona-text-on-header-strong); text-decoration: none; }
+.site-header__link[aria-current=page] { background: var(--eona-surface-header-active); color: var(--eona-text-on-header-active); }
 .site-header__actions {
   display: flex; align-items: center; gap: 8px; flex: none;
 }
@@ -510,9 +566,9 @@ html > body { padding-top: 156px; }
    (already self-styled, `.pill-btn-glass-light`) sits next to it as its own
    chip rather than nesting inside this wrapper's. */
 .site-header__lang {
-  color: rgba(255,255,255,.75); font-size: 14px; font-weight: var(--eona-weight-medium);
+  color: var(--eona-text-on-header); font-size: 14px; font-weight: var(--eona-weight-medium);
   padding: 8px 16px; border-radius: var(--eona-radius-pill); white-space: nowrap;
-  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.14);
+  background: var(--eona-surface-header-chip); border: 1px solid var(--eona-border-header-chip);
   backdrop-filter: blur(var(--eona-blur, 16px));
 }
 
