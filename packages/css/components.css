@@ -275,17 +275,12 @@
 .eona-ui .site-header.is-scrolled { padding: 10px 0; }
 .eona-ui .site-header::before {
   content: "";
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  height: 156px;
-  background: var(--eona-navy-deep);
+  position: absolute;
+  top: -2rem; left: 0; right: 0; bottom: 0;
+  background: var(--eona-surface-header);
   
   z-index: -1;
 }
-@media (max-width: 1023px) {
-  .eona-ui .site-header::before { content: none; }
-}
-.eona-ui .site-header.is-scrolled::before { content: none; }
 .eona-ui .site-header .site-header__wrap {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
 }
@@ -294,23 +289,23 @@
 .eona-ui .site-header__pill {
   display: flex; align-items: center; justify-content: center; gap: 2px;
   flex: 1; max-width: 460px; margin: 0 auto;
-  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.14);
+  background: var(--eona-surface-header-chip); border: 1px solid var(--eona-border-header-chip);
   backdrop-filter: blur(var(--eona-blur, 16px));
   border-radius: var(--eona-radius-pill); padding: 6px;
 }
 .eona-ui .site-header__link {
-  color: rgba(255,255,255,.75); font-size: 14px; font-weight: var(--eona-weight-medium);
+  color: var(--eona-text-on-header); font-size: 14px; font-weight: var(--eona-weight-medium);
   padding: 8px 16px; border-radius: var(--eona-radius-pill); white-space: nowrap;
 }
-.eona-ui .site-header__link:hover { background: rgba(255,255,255,.1); color: #fff; text-decoration: none; }
-.eona-ui .site-header__link[aria-current=page] { background: #fff; color: var(--eona-navy); }
+.eona-ui .site-header__link:hover { background: var(--eona-surface-header-chip); color: var(--eona-text-on-header-strong); text-decoration: none; }
+.eona-ui .site-header__link[aria-current=page] { background: var(--eona-surface-header-active); color: var(--eona-text-on-header-active); }
 .eona-ui .site-header__actions {
   display: flex; align-items: center; gap: 8px; flex: none;
 }
 .eona-ui .site-header__lang {
-  color: rgba(255,255,255,.75); font-size: 14px; font-weight: var(--eona-weight-medium);
+  color: var(--eona-text-on-header); font-size: 14px; font-weight: var(--eona-weight-medium);
   padding: 8px 16px; border-radius: var(--eona-radius-pill); white-space: nowrap;
-  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.14);
+  background: var(--eona-surface-header-chip); border: 1px solid var(--eona-border-header-chip);
   backdrop-filter: blur(var(--eona-blur, 16px));
 }
 .eona-ui .site-header__logo--top,
