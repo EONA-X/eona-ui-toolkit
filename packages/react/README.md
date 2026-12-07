@@ -7,7 +7,7 @@ of truth is the Yew crate in this repository (`src/`): each component here was p
 rendering the Rust component with Yew's own server renderer and splicing the props back
 into the resulting markup, so the React and Yew renders are the same HTML by construction.
 
-Generated from src_hash `27ef5e6bd7e9fb42da4cd6d8ceee035ff1b208c68b89e6162e429f86c191805f`.
+Generated from src_hash `3dab09720a244403764e21f35e8aab143e52d331655e97b109367109e24d7785`.
 
 ## Documentation
 
@@ -83,7 +83,7 @@ snapshot test that diffs this package's SSR bytes against the Yew portal's:
    every `<img src>` it renders, and omits `src=""` entirely (with a warning) where Yew
    emits it.
 
-## Components (87)
+## Components (96)
 
 - `AccordionItem` — `src/molecules/accordion_item.rs:17`
 - `ActionMenu` — `src/molecules/action_menu.rs:49`
@@ -91,6 +91,9 @@ snapshot test that diffs this package's SSR bytes against the Yew portal's:
 - `Alert` — `src/molecules/alert.rs:74`
 - `AppMain` — `src/organisms/app_main.rs:13`
 - `AppMasthead` — `src/organisms/app_masthead.rs:26`
+- `AppModal` — `src/molecules/app_modal.rs:45`
+- `AppModalBody` — `src/molecules/app_modal_body.rs:11`
+- `AppModalFooter` — `src/molecules/app_modal_footer.rs:11`
 - `AppShell` — `src/organisms/app_shell.rs:45`
 - `AppSidebar` — `src/organisms/app_sidebar.rs:12`
 - `BadgeNum` — `src/atoms/badge_num.rs:11`
@@ -116,6 +119,7 @@ snapshot test that diffs this package's SSR bytes against the Yew portal's:
 - `DeclCard` — `src/molecules/decl_card.rs:17`
 - `DescriptionItem` — `src/atoms/description_item.rs:11`
 - `DescriptionList` — `src/molecules/description_list.rs:35`
+- `Drawer` — `src/molecules/drawer.rs:26`
 - `EmptyState` — `src/molecules/empty_state.rs:23`
 - `EvolutionBadge` — `src/atoms/evolution_badge.rs:23`
 - `FormActions` — `src/molecules/form_actions.rs:28`
@@ -142,10 +146,14 @@ snapshot test that diffs this package's SSR bytes against the Yew portal's:
 - `Pill` — `src/atoms/pill.rs:28`
 - `PillButton` — `src/atoms/pill_button.rs:37`
 - `PillarCard` — `src/molecules/pillar_card.rs:13`
+- `Popover` — `src/molecules/popover.rs:66`
+- `ProgressStep` — `src/atoms/progress_step.rs:71`
+- `ProgressStepper` — `src/molecules/progress_stepper.rs:31`
 - `PropsTable` — `src/molecules/props_table.rs:40`
 - `RefCard` — `src/molecules/ref_card.rs:14`
 - `RuleListItem` — `src/molecules/rule_list_item.rs:28`
 - `ScoreDonut` — `src/molecules/score_donut.rs:29`
+- `SearchInput` — `src/molecules/search_input.rs:37`
 - `SectionHead` — `src/molecules/section_head.rs:15`
 - `Select` — `src/atoms/select.rs:28`
 - `SelectOption` — `src/atoms/select_option.rs:15`
@@ -170,6 +178,7 @@ snapshot test that diffs this package's SSR bytes against the Yew portal's:
 - `ToastStack` — `src/molecules/toast_stack.rs:56`
 - `Toolbar` — `src/molecules/toolbar.rs:14`
 - `ToolbarGroup` — `src/molecules/toolbar_group.rs:28`
+- `Tooltip` — `src/molecules/tooltip.rs:22`
 - `TypeScaleRow` — `src/molecules/type_scale_row.rs:14`
 - `UsageExample` — `src/molecules/usage_example.rs:41`
 

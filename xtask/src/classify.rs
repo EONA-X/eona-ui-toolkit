@@ -1403,11 +1403,11 @@ mod tests {
             .filter(|c| !matches!(c.status, Status::Excluded { .. } | Status::WasmOnly { .. }))
             .map(|c| c.name.as_str())
             .collect();
-        assert_eq!(scope.len(), 90, "#809's list plus #822's charts and #1219's CodeTabs, plus #1462 app primitives (+45), #1463 progress (+3): {scope:?}");
+        assert_eq!(scope.len(), 96, "#809's list plus #822's charts and #1219's CodeTabs, plus #1462 app primitives (+45), #1463 progress (+3), overlay (+6): {scope:?}");
         assert_eq!(
             tk.components.iter().filter(|c| matches!(c.status, Status::Ok)).count(),
-            90,
-            "all 90 in scope now generate (#1462 app primitives +45, #1463 progress +3)"
+            96,
+            "all 96 in scope now generate (#1462 app primitives +45, #1463 progress +3, overlay +6)"
         );
 
         // No prop anywhere may reach the emitter as an unmappable type.

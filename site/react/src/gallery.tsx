@@ -10,6 +10,9 @@ import {
   Alert,
   AppMain,
   AppMasthead,
+  AppModal,
+  AppModalBody,
+  AppModalFooter,
   AppShell,
   AppSidebar,
   BadgeNum,
@@ -35,6 +38,7 @@ import {
   DeclCard,
   DescriptionItem,
   DescriptionList,
+  Drawer,
   EmptyState,
   EvolutionBadge,
   FormActions,
@@ -61,10 +65,14 @@ import {
   Pill,
   PillButton,
   PillarCard,
+  Popover,
+  ProgressStep,
+  ProgressStepper,
   PropsTable,
   RefCard,
   RuleListItem,
   ScoreDonut,
+  SearchInput,
   SectionHead,
   Select,
   SelectOption,
@@ -89,6 +97,7 @@ import {
   ToastStack,
   Toolbar,
   ToolbarGroup,
+  Tooltip,
   TypeScaleRow,
   UsageExample,
 } from '@eona-x/ui-toolkit-react';
@@ -177,6 +186,43 @@ export const entries: Entry[] = [
       >
         Children go here.
       </AppMasthead>
+    ),
+  },
+  {
+    name: "AppModal",
+    source: "src/molecules/app_modal.rs:45",
+    code: "import { AppModal } from '@eona-x/ui-toolkit-react';\n\n<AppModal\n  closeLabel=\"Close\"\n  dismissible={false}\n  id=\"example\"\n  open\n  size=\"small\"\n  title=\"Title\"\n>\n  Children go here.\n</AppModal>",
+    element: (
+      <AppModal
+        closeLabel="Close"
+        dismissible={false}
+        id="example"
+        open
+        size="small"
+        title="Title"
+      >
+        Children go here.
+      </AppModal>
+    ),
+  },
+  {
+    name: "AppModalBody",
+    source: "src/molecules/app_modal_body.rs:11",
+    code: "import { AppModalBody } from '@eona-x/ui-toolkit-react';\n\n<AppModalBody>\n  Children go here.\n</AppModalBody>",
+    element: (
+      <AppModalBody>
+        Children go here.
+      </AppModalBody>
+    ),
+  },
+  {
+    name: "AppModalFooter",
+    source: "src/molecules/app_modal_footer.rs:11",
+    code: "import { AppModalFooter } from '@eona-x/ui-toolkit-react';\n\n<AppModalFooter>\n  Children go here.\n</AppModalFooter>",
+    element: (
+      <AppModalFooter>
+        Children go here.
+      </AppModalFooter>
     ),
   },
   {
@@ -476,6 +522,16 @@ export const entries: Entry[] = [
     ),
   },
   {
+    name: "Drawer",
+    source: "src/molecules/drawer.rs:26",
+    code: "import { Drawer } from '@eona-x/ui-toolkit-react';\n\n<Drawer closeLabel=\"Close\" id=\"example\" inline open title=\"Title\">\n  Children go here.\n</Drawer>",
+    element: (
+      <Drawer closeLabel="Close" id="example" inline open title="Title">
+        Children go here.
+      </Drawer>
+    ),
+  },
+  {
     name: "EmptyState",
     source: "src/molecules/empty_state.rs:23",
     code: "import { EmptyState } from '@eona-x/ui-toolkit-react';\n\n<EmptyState body=\"Body\" compact icon=\"✓\" level=\"h3\" title=\"Title\">\n  Children go here.\n</EmptyState>",
@@ -741,6 +797,42 @@ export const entries: Entry[] = [
     ),
   },
   {
+    name: "Popover",
+    source: "src/molecules/popover.rs:66",
+    code: "import { Popover } from '@eona-x/ui-toolkit-react';\n\n<Popover\n  closeLabel=\"Close\"\n  id=\"example\"\n  open\n  placement=\"top\"\n  title=\"Title\"\n  trigger=\"help\"\n  triggerLabel=\"Trigger Label\"\n>\n  Children go here.\n</Popover>",
+    element: (
+      <Popover
+        closeLabel="Close"
+        id="example"
+        open
+        placement="top"
+        title="Title"
+        trigger="help"
+        triggerLabel="Trigger Label"
+      >
+        Children go here.
+      </Popover>
+    ),
+  },
+  {
+    name: "ProgressStep",
+    source: "src/atoms/progress_step.rs:71",
+    code: "import { ProgressStep } from '@eona-x/ui-toolkit-react';\n\n<ProgressStep description=\"Description\" state=\"current\" title=\"Title\" />",
+    element: (
+      <ProgressStep description="Description" state="current" title="Title" />
+    ),
+  },
+  {
+    name: "ProgressStepper",
+    source: "src/molecules/progress_stepper.rs:31",
+    code: "import { ProgressStepper } from '@eona-x/ui-toolkit-react';\n\n<ProgressStepper label=\"Label\" orientation=\"vertical\">\n  Children go here.\n</ProgressStepper>",
+    element: (
+      <ProgressStepper label="Label" orientation="vertical">
+        Children go here.
+      </ProgressStepper>
+    ),
+  },
+  {
     name: "PropsTable",
     source: "src/molecules/props_table.rs:40",
     code: "import { PropsTable } from '@eona-x/ui-toolkit-react';\n\n<PropsTable\n  component=\"Button\"\n  props={[{ name: \"Name\", ty: \"AttrValue\", doc: \"What the prop does.\" }]}\n/>",
@@ -784,6 +876,24 @@ export const entries: Entry[] = [
         caption="Caption"
         dashArray="Dash Array"
         label="Label"
+      />
+    ),
+  },
+  {
+    name: "SearchInput",
+    source: "src/molecules/search_input.rs:37",
+    code: "import { SearchInput } from '@eona-x/ui-toolkit-react';\n\n<SearchInput\n  clearLabel=\"Clear search\"\n  describedBy=\"Described By\"\n  disabled\n  id=\"example\"\n  label=\"Label\"\n  name=\"Name\"\n  placeholder=\"Search\"\n  submitLabel=\"Submit Label\"\n  value=\"An annotation value\"\n/>",
+    element: (
+      <SearchInput
+        clearLabel="Clear search"
+        describedBy="Described By"
+        disabled
+        id="example"
+        label="Label"
+        name="Name"
+        placeholder="Search"
+        submitLabel="Submit Label"
+        value="An annotation value"
       />
     ),
   },
@@ -1062,6 +1172,16 @@ export const entries: Entry[] = [
       <ToolbarGroup align="end">
         Children go here.
       </ToolbarGroup>
+    ),
+  },
+  {
+    name: "Tooltip",
+    source: "src/molecules/tooltip.rs:22",
+    code: "import { Tooltip } from '@eona-x/ui-toolkit-react';\n\n<Tooltip focusable={false} id=\"example\" placement=\"bottom\" text=\"Text\">\n  Children go here.\n</Tooltip>",
+    element: (
+      <Tooltip focusable={false} id="example" placement="bottom" text="Text">
+        Children go here.
+      </Tooltip>
     ),
   },
   {

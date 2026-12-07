@@ -1,7 +1,7 @@
 {
-  "src_hash": "27ef5e6bd7e9fb42da4cd6d8ceee035ff1b208c68b89e6162e429f86c191805f",
-  "checked": 87,
-  "emitted": 87,
+  "src_hash": "3dab09720a244403764e21f35e8aab143e52d331655e97b109367109e24d7785",
+  "checked": 96,
+  "emitted": 96,
   "passed": [
     "BadgeNum",
     "Button",
@@ -18,6 +18,7 @@
     "OntoBadge",
     "Pill",
     "PillButton",
+    "ProgressStep",
     "Select",
     "SelectOption",
     "SidebarNavItem",
@@ -34,6 +35,9 @@
     "ActionMenuItem",
     "Alert",
     "OntoAnnotation",
+    "AppModal",
+    "AppModalBody",
+    "AppModalFooter",
     "BgCheckItem",
     "Breadcrumb",
     "Callout",
@@ -45,6 +49,7 @@
     "DatasetCard",
     "DeclCard",
     "DescriptionList",
+    "Drawer",
     "EmptyState",
     "FormActions",
     "FormField",
@@ -63,10 +68,13 @@
     "PaletteGroup",
     "PersonalityCard",
     "PillarCard",
+    "Popover",
+    "ProgressStepper",
     "PropsTable",
     "RefCard",
     "RuleListItem",
     "ScoreDonut",
+    "SearchInput",
     "SectionHead",
     "ShapeCard",
     "SidebarNav",
@@ -78,6 +86,7 @@
     "ToastStack",
     "Toolbar",
     "ToolbarGroup",
+    "Tooltip",
     "TypeScaleRow",
     "UsageExample",
     "AppMain",
@@ -2833,6 +2842,377 @@
       "verdict": "pass"
     },
     {
+      "component": "AppModal",
+      "span": {
+        "file": "src/molecules/app_modal.rs",
+        "line": 45
+      },
+      "cells": 12,
+      "notes": [
+        {
+          "check": "sentinel-integrity",
+          "cell": "base",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/app_modal.rs",
+            "line": 22
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "base",
+          "alphabet": "primary",
+          "detail": "the sentinel for `close_label` (\\u{E000}2\\u{E001}) never reached the markup: in this cell the component does not render the prop at all, or renders something derived from it. Check 2 tells the two apart — if the alphabets agree, nothing derived is there and the emitter must simply not reference `close_label` in this cell",
+          "span": {
+            "file": "src/molecules/app_modal.rs",
+            "line": 32
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "base",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/app_modal.rs",
+            "line": 22
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "base",
+          "alphabet": "differential",
+          "detail": "the sentinel for `close_label` (\\u{F0000}0002aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) never reached the markup: in this cell the component does not render the prop at all, or renders something derived from it. Check 2 tells the two apart — if the alphabets agree, nothing derived is there and the emitter must simply not reference `close_label` in this cell",
+          "span": {
+            "file": "src/molecules/app_modal.rs",
+            "line": 32
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "open_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/app_modal.rs",
+            "line": 22
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "open_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `close_label` (\\u{E000}2\\u{E001}) never reached the markup: in this cell the component does not render the prop at all, or renders something derived from it. Check 2 tells the two apart — if the alphabets agree, nothing derived is there and the emitter must simply not reference `close_label` in this cell",
+          "span": {
+            "file": "src/molecules/app_modal.rs",
+            "line": 32
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "open_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/app_modal.rs",
+            "line": 22
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "open_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `close_label` (\\u{F0000}0002aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) never reached the markup: in this cell the component does not render the prop at all, or renders something derived from it. Check 2 tells the two apart — if the alphabets agree, nothing derived is there and the emitter must simply not reference `close_label` in this cell",
+          "span": {
+            "file": "src/molecules/app_modal.rs",
+            "line": 32
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "size_medium",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/app_modal.rs",
+            "line": 22
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "size_medium",
+          "alphabet": "primary",
+          "detail": "the sentinel for `close_label` (\\u{E000}2\\u{E001}) never reached the markup: in this cell the component does not render the prop at all, or renders something derived from it. Check 2 tells the two apart — if the alphabets agree, nothing derived is there and the emitter must simply not reference `close_label` in this cell",
+          "span": {
+            "file": "src/molecules/app_modal.rs",
+            "line": 32
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "size_medium",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/app_modal.rs",
+            "line": 22
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "size_medium",
+          "alphabet": "differential",
+          "detail": "the sentinel for `close_label` (\\u{F0000}0002aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) never reached the markup: in this cell the component does not render the prop at all, or renders something derived from it. Check 2 tells the two apart — if the alphabets agree, nothing derived is there and the emitter must simply not reference `close_label` in this cell",
+          "span": {
+            "file": "src/molecules/app_modal.rs",
+            "line": 32
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "open_true__size_medium",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/app_modal.rs",
+            "line": 22
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "open_true__size_medium",
+          "alphabet": "primary",
+          "detail": "the sentinel for `close_label` (\\u{E000}2\\u{E001}) never reached the markup: in this cell the component does not render the prop at all, or renders something derived from it. Check 2 tells the two apart — if the alphabets agree, nothing derived is there and the emitter must simply not reference `close_label` in this cell",
+          "span": {
+            "file": "src/molecules/app_modal.rs",
+            "line": 32
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "open_true__size_medium",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/app_modal.rs",
+            "line": 22
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "open_true__size_medium",
+          "alphabet": "differential",
+          "detail": "the sentinel for `close_label` (\\u{F0000}0002aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) never reached the markup: in this cell the component does not render the prop at all, or renders something derived from it. Check 2 tells the two apart — if the alphabets agree, nothing derived is there and the emitter must simply not reference `close_label` in this cell",
+          "span": {
+            "file": "src/molecules/app_modal.rs",
+            "line": 32
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "size_large",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/app_modal.rs",
+            "line": 22
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "size_large",
+          "alphabet": "primary",
+          "detail": "the sentinel for `close_label` (\\u{E000}2\\u{E001}) never reached the markup: in this cell the component does not render the prop at all, or renders something derived from it. Check 2 tells the two apart — if the alphabets agree, nothing derived is there and the emitter must simply not reference `close_label` in this cell",
+          "span": {
+            "file": "src/molecules/app_modal.rs",
+            "line": 32
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "size_large",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/app_modal.rs",
+            "line": 22
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "size_large",
+          "alphabet": "differential",
+          "detail": "the sentinel for `close_label` (\\u{F0000}0002aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) never reached the markup: in this cell the component does not render the prop at all, or renders something derived from it. Check 2 tells the two apart — if the alphabets agree, nothing derived is there and the emitter must simply not reference `close_label` in this cell",
+          "span": {
+            "file": "src/molecules/app_modal.rs",
+            "line": 32
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "open_true__size_large",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/app_modal.rs",
+            "line": 22
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "open_true__size_large",
+          "alphabet": "primary",
+          "detail": "the sentinel for `close_label` (\\u{E000}2\\u{E001}) never reached the markup: in this cell the component does not render the prop at all, or renders something derived from it. Check 2 tells the two apart — if the alphabets agree, nothing derived is there and the emitter must simply not reference `close_label` in this cell",
+          "span": {
+            "file": "src/molecules/app_modal.rs",
+            "line": 32
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "open_true__size_large",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/app_modal.rs",
+            "line": 22
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "open_true__size_large",
+          "alphabet": "differential",
+          "detail": "the sentinel for `close_label` (\\u{F0000}0002aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) never reached the markup: in this cell the component does not render the prop at all, or renders something derived from it. Check 2 tells the two apart — if the alphabets agree, nothing derived is there and the emitter must simply not reference `close_label` in this cell",
+          "span": {
+            "file": "src/molecules/app_modal.rs",
+            "line": 32
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "dismissible_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/app_modal.rs",
+            "line": 22
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "dismissible_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/app_modal.rs",
+            "line": 22
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "open_true__dismissible_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/app_modal.rs",
+            "line": 22
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "open_true__dismissible_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/app_modal.rs",
+            "line": 22
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "size_medium__dismissible_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/app_modal.rs",
+            "line": 22
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "size_medium__dismissible_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/app_modal.rs",
+            "line": 22
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "open_true__size_medium__dismissible_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/app_modal.rs",
+            "line": 22
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "open_true__size_medium__dismissible_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/app_modal.rs",
+            "line": 22
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "size_large__dismissible_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/app_modal.rs",
+            "line": 22
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "size_large__dismissible_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/app_modal.rs",
+            "line": 22
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "open_true__size_large__dismissible_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/app_modal.rs",
+            "line": 22
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "open_true__size_large__dismissible_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/app_modal.rs",
+            "line": 22
+          }
+        }
+      ],
+      "verdict": "pass"
+    },
+    {
       "component": "Breadcrumb",
       "span": {
         "file": "src/molecules/breadcrumb.rs",
@@ -3640,6 +4020,97 @@
           "span": {
             "file": "src/molecules/dataset_card.rs",
             "line": 51
+          }
+        }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "component": "Drawer",
+      "span": {
+        "file": "src/molecules/drawer.rs",
+        "line": 26
+      },
+      "cells": 4,
+      "notes": [
+        {
+          "check": "sentinel-integrity",
+          "cell": "base",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/drawer.rs",
+            "line": 5
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "base",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/drawer.rs",
+            "line": 5
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "open_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/drawer.rs",
+            "line": 5
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "open_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/drawer.rs",
+            "line": 5
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "inline_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/drawer.rs",
+            "line": 5
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "inline_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/drawer.rs",
+            "line": 5
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "open_true__inline_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/drawer.rs",
+            "line": 5
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "open_true__inline_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/drawer.rs",
+            "line": 5
           }
         }
       ],
@@ -4752,6 +5223,1297 @@
       "verdict": "pass"
     },
     {
+      "component": "Popover",
+      "span": {
+        "file": "src/molecules/popover.rs",
+        "line": 66
+      },
+      "cells": 32,
+      "notes": [
+        {
+          "check": "sentinel-integrity",
+          "cell": "base",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "base",
+          "alphabet": "primary",
+          "detail": "the sentinel for `trigger_label` (\\u{E000}1\\u{E001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "base",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "base",
+          "alphabet": "differential",
+          "detail": "the sentinel for `trigger_label` (\\u{F0000}0001aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help",
+          "alphabet": "primary",
+          "detail": "the sentinel for `trigger_label` (\\u{E000}1\\u{E001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help",
+          "alphabet": "differential",
+          "detail": "the sentinel for `trigger_label` (\\u{F0000}0001aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "title_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "title_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `trigger_label` (\\u{E000}1\\u{E001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "title_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "title_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `trigger_label` (\\u{F0000}0001aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__title_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__title_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `trigger_label` (\\u{E000}1\\u{E001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__title_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__title_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `trigger_label` (\\u{F0000}0001aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "placement_bottom",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "placement_bottom",
+          "alphabet": "primary",
+          "detail": "the sentinel for `trigger_label` (\\u{E000}1\\u{E001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "placement_bottom",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "placement_bottom",
+          "alphabet": "differential",
+          "detail": "the sentinel for `trigger_label` (\\u{F0000}0001aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__placement_bottom",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__placement_bottom",
+          "alphabet": "primary",
+          "detail": "the sentinel for `trigger_label` (\\u{E000}1\\u{E001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__placement_bottom",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__placement_bottom",
+          "alphabet": "differential",
+          "detail": "the sentinel for `trigger_label` (\\u{F0000}0001aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "title_some__placement_bottom",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "title_some__placement_bottom",
+          "alphabet": "primary",
+          "detail": "the sentinel for `trigger_label` (\\u{E000}1\\u{E001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "title_some__placement_bottom",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "title_some__placement_bottom",
+          "alphabet": "differential",
+          "detail": "the sentinel for `trigger_label` (\\u{F0000}0001aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__title_some__placement_bottom",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__title_some__placement_bottom",
+          "alphabet": "primary",
+          "detail": "the sentinel for `trigger_label` (\\u{E000}1\\u{E001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__title_some__placement_bottom",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__title_some__placement_bottom",
+          "alphabet": "differential",
+          "detail": "the sentinel for `trigger_label` (\\u{F0000}0001aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "placement_left",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "placement_left",
+          "alphabet": "primary",
+          "detail": "the sentinel for `trigger_label` (\\u{E000}1\\u{E001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "placement_left",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "placement_left",
+          "alphabet": "differential",
+          "detail": "the sentinel for `trigger_label` (\\u{F0000}0001aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__placement_left",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__placement_left",
+          "alphabet": "primary",
+          "detail": "the sentinel for `trigger_label` (\\u{E000}1\\u{E001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__placement_left",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__placement_left",
+          "alphabet": "differential",
+          "detail": "the sentinel for `trigger_label` (\\u{F0000}0001aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "title_some__placement_left",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "title_some__placement_left",
+          "alphabet": "primary",
+          "detail": "the sentinel for `trigger_label` (\\u{E000}1\\u{E001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "title_some__placement_left",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "title_some__placement_left",
+          "alphabet": "differential",
+          "detail": "the sentinel for `trigger_label` (\\u{F0000}0001aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__title_some__placement_left",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__title_some__placement_left",
+          "alphabet": "primary",
+          "detail": "the sentinel for `trigger_label` (\\u{E000}1\\u{E001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__title_some__placement_left",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__title_some__placement_left",
+          "alphabet": "differential",
+          "detail": "the sentinel for `trigger_label` (\\u{F0000}0001aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "placement_right",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "placement_right",
+          "alphabet": "primary",
+          "detail": "the sentinel for `trigger_label` (\\u{E000}1\\u{E001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "placement_right",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "placement_right",
+          "alphabet": "differential",
+          "detail": "the sentinel for `trigger_label` (\\u{F0000}0001aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__placement_right",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__placement_right",
+          "alphabet": "primary",
+          "detail": "the sentinel for `trigger_label` (\\u{E000}1\\u{E001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__placement_right",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__placement_right",
+          "alphabet": "differential",
+          "detail": "the sentinel for `trigger_label` (\\u{F0000}0001aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "title_some__placement_right",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "title_some__placement_right",
+          "alphabet": "primary",
+          "detail": "the sentinel for `trigger_label` (\\u{E000}1\\u{E001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "title_some__placement_right",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "title_some__placement_right",
+          "alphabet": "differential",
+          "detail": "the sentinel for `trigger_label` (\\u{F0000}0001aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__title_some__placement_right",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__title_some__placement_right",
+          "alphabet": "primary",
+          "detail": "the sentinel for `trigger_label` (\\u{E000}1\\u{E001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__title_some__placement_right",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__title_some__placement_right",
+          "alphabet": "differential",
+          "detail": "the sentinel for `trigger_label` (\\u{F0000}0001aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "open_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "open_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `trigger_label` (\\u{E000}1\\u{E001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "open_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "open_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `trigger_label` (\\u{F0000}0001aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__open_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__open_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `trigger_label` (\\u{E000}1\\u{E001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__open_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__open_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `trigger_label` (\\u{F0000}0001aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "title_some__open_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "title_some__open_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `trigger_label` (\\u{E000}1\\u{E001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "title_some__open_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "title_some__open_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `trigger_label` (\\u{F0000}0001aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__title_some__open_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__title_some__open_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `trigger_label` (\\u{E000}1\\u{E001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__title_some__open_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__title_some__open_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `trigger_label` (\\u{F0000}0001aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "placement_bottom__open_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "placement_bottom__open_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `trigger_label` (\\u{E000}1\\u{E001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "placement_bottom__open_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "placement_bottom__open_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `trigger_label` (\\u{F0000}0001aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__placement_bottom__open_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__placement_bottom__open_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `trigger_label` (\\u{E000}1\\u{E001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__placement_bottom__open_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__placement_bottom__open_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `trigger_label` (\\u{F0000}0001aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "title_some__placement_bottom__open_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "title_some__placement_bottom__open_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `trigger_label` (\\u{E000}1\\u{E001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "title_some__placement_bottom__open_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "title_some__placement_bottom__open_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `trigger_label` (\\u{F0000}0001aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__title_some__placement_bottom__open_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__title_some__placement_bottom__open_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `trigger_label` (\\u{E000}1\\u{E001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__title_some__placement_bottom__open_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__title_some__placement_bottom__open_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `trigger_label` (\\u{F0000}0001aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "placement_left__open_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "placement_left__open_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `trigger_label` (\\u{E000}1\\u{E001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "placement_left__open_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "placement_left__open_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `trigger_label` (\\u{F0000}0001aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__placement_left__open_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__placement_left__open_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `trigger_label` (\\u{E000}1\\u{E001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__placement_left__open_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__placement_left__open_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `trigger_label` (\\u{F0000}0001aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "title_some__placement_left__open_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "title_some__placement_left__open_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `trigger_label` (\\u{E000}1\\u{E001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "title_some__placement_left__open_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "title_some__placement_left__open_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `trigger_label` (\\u{F0000}0001aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__title_some__placement_left__open_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__title_some__placement_left__open_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `trigger_label` (\\u{E000}1\\u{E001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__title_some__placement_left__open_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__title_some__placement_left__open_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `trigger_label` (\\u{F0000}0001aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "placement_right__open_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "placement_right__open_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `trigger_label` (\\u{E000}1\\u{E001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "placement_right__open_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "placement_right__open_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `trigger_label` (\\u{F0000}0001aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__placement_right__open_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__placement_right__open_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `trigger_label` (\\u{E000}1\\u{E001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__placement_right__open_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__placement_right__open_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `trigger_label` (\\u{F0000}0001aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "title_some__placement_right__open_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "title_some__placement_right__open_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `trigger_label` (\\u{E000}1\\u{E001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "title_some__placement_right__open_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "title_some__placement_right__open_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `trigger_label` (\\u{F0000}0001aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__title_some__placement_right__open_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__title_some__placement_right__open_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `trigger_label` (\\u{E000}1\\u{E001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__title_some__placement_right__open_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 41
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "trigger_help__title_some__placement_right__open_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `trigger_label` (\\u{F0000}0001aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/popover.rs",
+            "line": 43
+          }
+        }
+      ],
+      "verdict": "pass"
+    },
+    {
       "component": "ScoreDonut",
       "span": {
         "file": "src/molecules/score_donut.rs",
@@ -4877,6 +6639,1297 @@
           "span": {
             "file": "src/molecules/score_donut.rs",
             "line": 25
+          }
+        }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "component": "SearchInput",
+      "span": {
+        "file": "src/molecules/search_input.rs",
+        "line": 37
+      },
+      "cells": 64,
+      "notes": [
+        {
+          "check": "sentinel-integrity",
+          "cell": "base",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "base",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "value_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "value_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__value_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__value_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "label_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "label_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__label_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__label_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "value_some__label_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "value_some__label_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__value_some__label_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__value_some__label_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "described_by_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "described_by_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__described_by_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__described_by_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "value_some__described_by_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "value_some__described_by_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__value_some__described_by_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__value_some__described_by_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "label_some__described_by_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "label_some__described_by_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__label_some__described_by_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__label_some__described_by_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "value_some__label_some__described_by_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "value_some__label_some__described_by_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__value_some__label_some__described_by_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__value_some__label_some__described_by_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "disabled_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "disabled_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__disabled_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__disabled_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "value_some__disabled_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "value_some__disabled_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__value_some__disabled_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__value_some__disabled_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "label_some__disabled_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "label_some__disabled_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__label_some__disabled_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__label_some__disabled_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "value_some__label_some__disabled_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "value_some__label_some__disabled_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__value_some__label_some__disabled_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__value_some__label_some__disabled_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "described_by_some__disabled_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "described_by_some__disabled_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__described_by_some__disabled_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__described_by_some__disabled_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "value_some__described_by_some__disabled_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "value_some__described_by_some__disabled_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__value_some__described_by_some__disabled_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__value_some__described_by_some__disabled_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "label_some__described_by_some__disabled_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "label_some__described_by_some__disabled_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__label_some__described_by_some__disabled_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__label_some__described_by_some__disabled_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "value_some__label_some__described_by_some__disabled_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "value_some__label_some__described_by_some__disabled_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__value_some__label_some__described_by_some__disabled_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__value_some__label_some__described_by_some__disabled_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "submit_label_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "submit_label_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__submit_label_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__submit_label_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "value_some__submit_label_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "value_some__submit_label_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__value_some__submit_label_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__value_some__submit_label_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "label_some__submit_label_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "label_some__submit_label_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__label_some__submit_label_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__label_some__submit_label_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "value_some__label_some__submit_label_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "value_some__label_some__submit_label_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__value_some__label_some__submit_label_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__value_some__label_some__submit_label_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "described_by_some__submit_label_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "described_by_some__submit_label_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__described_by_some__submit_label_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__described_by_some__submit_label_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "value_some__described_by_some__submit_label_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "value_some__described_by_some__submit_label_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__value_some__described_by_some__submit_label_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__value_some__described_by_some__submit_label_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "label_some__described_by_some__submit_label_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "label_some__described_by_some__submit_label_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__label_some__described_by_some__submit_label_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__label_some__described_by_some__submit_label_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "value_some__label_some__described_by_some__submit_label_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "value_some__label_some__described_by_some__submit_label_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__value_some__label_some__described_by_some__submit_label_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__value_some__label_some__described_by_some__submit_label_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "disabled_true__submit_label_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "disabled_true__submit_label_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__disabled_true__submit_label_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__disabled_true__submit_label_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "value_some__disabled_true__submit_label_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "value_some__disabled_true__submit_label_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__value_some__disabled_true__submit_label_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__value_some__disabled_true__submit_label_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "label_some__disabled_true__submit_label_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "label_some__disabled_true__submit_label_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__label_some__disabled_true__submit_label_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__label_some__disabled_true__submit_label_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "value_some__label_some__disabled_true__submit_label_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "value_some__label_some__disabled_true__submit_label_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__value_some__label_some__disabled_true__submit_label_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__value_some__label_some__disabled_true__submit_label_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "described_by_some__disabled_true__submit_label_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "described_by_some__disabled_true__submit_label_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__described_by_some__disabled_true__submit_label_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__described_by_some__disabled_true__submit_label_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "value_some__described_by_some__disabled_true__submit_label_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "value_some__described_by_some__disabled_true__submit_label_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__value_some__described_by_some__disabled_true__submit_label_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__value_some__described_by_some__disabled_true__submit_label_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "label_some__described_by_some__disabled_true__submit_label_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "label_some__described_by_some__disabled_true__submit_label_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__label_some__described_by_some__disabled_true__submit_label_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__label_some__described_by_some__disabled_true__submit_label_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "value_some__label_some__described_by_some__disabled_true__submit_label_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "value_some__label_some__described_by_some__disabled_true__submit_label_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__value_some__label_some__described_by_some__disabled_true__submit_label_some",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "name_some__value_some__label_some__described_by_some__disabled_true__submit_label_some",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 3 times, each one whole, so the component renders the prop verbatim in 3 places and `splice` must write the JSX expression into all 3",
+          "span": {
+            "file": "src/molecules/search_input.rs",
+            "line": 6
           }
         }
       ],
@@ -5881,6 +8934,177 @@
           "span": {
             "file": "src/molecules/toast.rs",
             "line": 14
+          }
+        }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "component": "Tooltip",
+      "span": {
+        "file": "src/molecules/tooltip.rs",
+        "line": 22
+      },
+      "cells": 8,
+      "notes": [
+        {
+          "check": "sentinel-integrity",
+          "cell": "base",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/tooltip.rs",
+            "line": 7
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "base",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/tooltip.rs",
+            "line": 7
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "placement_bottom",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/tooltip.rs",
+            "line": 7
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "placement_bottom",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/tooltip.rs",
+            "line": 7
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "placement_left",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/tooltip.rs",
+            "line": 7
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "placement_left",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/tooltip.rs",
+            "line": 7
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "placement_right",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/tooltip.rs",
+            "line": 7
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "placement_right",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/tooltip.rs",
+            "line": 7
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "focusable_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/tooltip.rs",
+            "line": 7
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "focusable_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/tooltip.rs",
+            "line": 7
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "placement_bottom__focusable_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/tooltip.rs",
+            "line": 7
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "placement_bottom__focusable_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/tooltip.rs",
+            "line": 7
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "placement_left__focusable_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/tooltip.rs",
+            "line": 7
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "placement_left__focusable_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/tooltip.rs",
+            "line": 7
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "placement_right__focusable_true",
+          "alphabet": "primary",
+          "detail": "the sentinel for `id` (\\u{E000}0\\u{E001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/tooltip.rs",
+            "line": 7
+          }
+        },
+        {
+          "check": "sentinel-integrity",
+          "cell": "placement_right__focusable_true",
+          "alphabet": "differential",
+          "detail": "the sentinel for `id` (\\u{F0000}0000aZ0kQ9#mX/bY1nR8#pW/cV2jT7#hU/dS3gN6#fM/eL4iK5#oJ/fT6hP8#qW/gU7iO9#rX/\\u{F0001}) appears 2 times, each one whole, so the component renders the prop verbatim in 2 places and `splice` must write the JSX expression into all 2",
+          "span": {
+            "file": "src/molecules/tooltip.rs",
+            "line": 7
           }
         }
       ],

@@ -42,7 +42,7 @@ re-reads Rust.
 
 ### What is generated, and what is not
 
-38 of the crate's 42 components are in scope: a component is generated iff it is
+96 of the crate's 105 components are in scope: a component is generated iff it is
 presentational **and** takes props. Every exclusion is recorded in the IR as
 `Status::Excluded` with the rule as its reason — nothing is silently dropped.
 
@@ -59,8 +59,9 @@ relative path. The name-keyed `build.rs OUT_DIR type` rule was deleted with
 `BeeNest`; the registered-struct check in `classify` guards that shape more
 generally, and the crate has no `build.rs` left.
 
-Of the 38 that remain, 34 are emitted and 33 are exported. The four that are not
-emitted, and the one that is emitted but withheld from `index.ts`, each carry an
+Of the 105, 4 are excluded and 5 are `wasm-only` (the charts), which leaves 96. All
+96 are emitted, none is quarantined, and all 96 are exported. A component that is
+not emitted, or is emitted but withheld from `index.ts`, would carry an
 `abi/overrides.toml` entry: see **Handling a quarantine**.
 
 The scope arithmetic moved with the crate and is worth restating, because the
@@ -68,7 +69,9 @@ numbers in #809 were taken before it: the toolkit carried 76 components when tha
 issue was written. 34 of them left — 18 zero-prop page sections and the 8 BeeNest
 variants to `developer.eona-x.eu/crates/site`, the 8 stateful ontology components
 to `eona-vocabulary-ui`. **Every one of them was already `Status::Excluded`**, so
-the in-scope set did not move: 38 before, 38 after, 34 emitted, 33 exported. That
+the in-scope set did not move: 38 before, 38 after, 34 emitted, 33 exported (the
+figures of that time; phases 0 and 0b of #1462/#1463 have since taken the crate to 105
+components and 96 in scope). That
 is why the move is checkable — regenerating against the slimmed tree reproduces
 every `.tsx` byte for byte, and only `index.ts`'s `srcHash` and its "out of scope
 by rule" tally change.
@@ -107,7 +110,7 @@ Two files, because they are read by different things:
 
 - **`abi/examples.json`** is the reviewable half: sorted by component, pretty
   printed, no timestamps, byte-diffed by `check` exactly like the ABI. It is
-  **total** — all 42 components, excluded ones included.
+  **total** — all 105 components, excluded ones included.
 - **`bridge/examples.rs`** is the consumable half: `&'static str` tables the
   toolkit can pull in with `#[path = "../bridge/examples.rs"] mod`. It exists
   because the toolkit's whole dependency set is `yew`, so nothing in the crate

@@ -9,7 +9,7 @@
 //! (xtask/src/parse.rs), and a generated file inside `src/` would be an input
 //! to the hash of the document that describes it.
 //!
-//! src_hash 27ef5e6bd7e9fb42da4cd6d8ceee035ff1b208c68b89e6162e429f86c191805f
+//! src_hash 3dab09720a244403764e21f35e8aab143e52d331655e97b109367109e24d7785
 
 /// One stack's half of a component's snippet.
 ///
@@ -214,6 +214,87 @@ pub static SNIPPETS: &[Snippet] = &[
 >
   Children go here.
 </AppMasthead>"#,
+        },
+    },
+    Snippet {
+        component: r#"AppModal"#,
+        source: r#"src/molecules/app_modal.rs:45"#,
+        yew_uses: r#"use eona_ui_toolkit::{AppModal, ModalSize};"#,
+        yew: r#"<AppModal
+    close_label="Close"
+    dismissible={false}
+    id="example"
+    open={true}
+    size={ModalSize::Small}
+    title="Title"
+>
+    { "Children go here." }
+</AppModal>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { AppModal } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<AppModal
+  closeLabel="Close"
+  dismissible={false}
+  id="example"
+  open
+  size="small"
+  title="Title"
+>
+  Children go here.
+</AppModal>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { AppModal } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<AppModal
+  closeLabel="Close"
+  dismissible={false}
+  id="example"
+  open
+  size="small"
+  title="Title"
+>
+  Children go here.
+</AppModal>"#,
+        },
+    },
+    Snippet {
+        component: r#"AppModalBody"#,
+        source: r#"src/molecules/app_modal_body.rs:11"#,
+        yew_uses: r#"use eona_ui_toolkit::AppModalBody;"#,
+        yew: r#"<AppModalBody>
+    { "Children go here." }
+</AppModalBody>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { AppModalBody } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<AppModalBody>
+  Children go here.
+</AppModalBody>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { AppModalBody } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<AppModalBody>
+  Children go here.
+</AppModalBody>"#,
+        },
+    },
+    Snippet {
+        component: r#"AppModalFooter"#,
+        source: r#"src/molecules/app_modal_footer.rs:11"#,
+        yew_uses: r#"use eona_ui_toolkit::AppModalFooter;"#,
+        yew: r#"<AppModalFooter>
+    { "Children go here." }
+</AppModalFooter>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { AppModalFooter } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<AppModalFooter>
+  Children go here.
+</AppModalFooter>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { AppModalFooter } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<AppModalFooter>
+  Children go here.
+</AppModalFooter>"#,
         },
     },
     Snippet {
@@ -947,6 +1028,32 @@ use eona_ui_toolkit::demo::DemoPage;"#,
         },
     },
     Snippet {
+        component: r#"Drawer"#,
+        source: r#"src/molecules/drawer.rs:26"#,
+        yew_uses: r#"use eona_ui_toolkit::Drawer;"#,
+        yew: r#"<Drawer
+    close_label="Close"
+    id="example"
+    inline={true}
+    open={true}
+    title="Title"
+>
+    { "Children go here." }
+</Drawer>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { Drawer } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<Drawer closeLabel="Close" id="example" inline open title="Title">
+  Children go here.
+</Drawer>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { Drawer } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<Drawer closeLabel="Close" id="example" inline open title="Title">
+  Children go here.
+</Drawer>"#,
+        },
+    },
+    Snippet {
         component: r#"EmptyState"#,
         source: r#"src/molecules/empty_state.rs:23"#,
         yew_uses: r#"use eona_ui_toolkit::{EmptyState, HeadingLevel};"#,
@@ -1551,6 +1658,88 @@ use eona_ui_toolkit::ontology::LiteralValue;"#,
         },
     },
     Snippet {
+        component: r#"Popover"#,
+        source: r#"src/molecules/popover.rs:66"#,
+        yew_uses: r#"use eona_ui_toolkit::{OverlayPlacement, Popover, PopoverTrigger};"#,
+        yew: r#"<Popover
+    close_label="Close"
+    id="example"
+    open={true}
+    placement={OverlayPlacement::Top}
+    title="Title"
+    trigger={PopoverTrigger::Help}
+    trigger_label="Trigger Label"
+>
+    { "Children go here." }
+</Popover>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { Popover } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<Popover
+  closeLabel="Close"
+  id="example"
+  open
+  placement="top"
+  title="Title"
+  trigger="help"
+  triggerLabel="Trigger Label"
+>
+  Children go here.
+</Popover>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { Popover } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<Popover
+  closeLabel="Close"
+  id="example"
+  open
+  placement="top"
+  title="Title"
+  trigger="help"
+  triggerLabel="Trigger Label"
+>
+  Children go here.
+</Popover>"#,
+        },
+    },
+    Snippet {
+        component: r#"ProgressStep"#,
+        source: r#"src/atoms/progress_step.rs:71"#,
+        yew_uses: r#"use eona_ui_toolkit::{ProgressStep, StepState};"#,
+        yew: r#"<ProgressStep
+    description="Description"
+    state={StepState::Current}
+    title="Title"
+/>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { ProgressStep } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<ProgressStep description="Description" state="current" title="Title" />"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { ProgressStep } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<ProgressStep description="Description" state="current" title="Title" />"#,
+        },
+    },
+    Snippet {
+        component: r#"ProgressStepper"#,
+        source: r#"src/molecules/progress_stepper.rs:31"#,
+        yew_uses: r#"use eona_ui_toolkit::{ProgressStepper, StepperOrientation};"#,
+        yew: r#"<ProgressStepper label="Label" orientation={StepperOrientation::Vertical}>
+    { "Children go here." }
+</ProgressStepper>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { ProgressStepper } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<ProgressStepper label="Label" orientation="vertical">
+  Children go here.
+</ProgressStepper>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { ProgressStepper } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<ProgressStepper label="Label" orientation="vertical">
+  Children go here.
+</ProgressStepper>"#,
+        },
+    },
+    Snippet {
         component: r#"PropsTable"#,
         source: r#"src/molecules/props_table.rs:40"#,
         yew_uses: r#"use eona_ui_toolkit::{PropSpec, PropsTable};"#,
@@ -1649,6 +1838,50 @@ use eona_ui_toolkit::chart::ScoreBand;"#,
   caption="Caption"
   dashArray="Dash Array"
   label="Label"
+/>"#,
+        },
+    },
+    Snippet {
+        component: r#"SearchInput"#,
+        source: r#"src/molecules/search_input.rs:37"#,
+        yew_uses: r#"use eona_ui_toolkit::SearchInput;"#,
+        yew: r#"<SearchInput
+    clear_label="Clear search"
+    described_by="Described By"
+    disabled={true}
+    id="example"
+    label="Label"
+    name="Name"
+    placeholder="Search"
+    submit_label="Submit Label"
+    value="An annotation value"
+/>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { SearchInput } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<SearchInput
+  clearLabel="Clear search"
+  describedBy="Described By"
+  disabled
+  id="example"
+  label="Label"
+  name="Name"
+  placeholder="Search"
+  submitLabel="Submit Label"
+  value="An annotation value"
+/>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { SearchInput } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<SearchInput
+  clearLabel="Clear search"
+  describedBy="Described By"
+  disabled
+  id="example"
+  label="Label"
+  name="Name"
+  placeholder="Search"
+  submitLabel="Submit Label"
+  value="An annotation value"
 />"#,
         },
     },
@@ -2270,6 +2503,31 @@ use yew::prelude::*;"#,
             code: r#"<ToolbarGroup align="end">
   Children go here.
 </ToolbarGroup>"#,
+        },
+    },
+    Snippet {
+        component: r#"Tooltip"#,
+        source: r#"src/molecules/tooltip.rs:22"#,
+        yew_uses: r#"use eona_ui_toolkit::{OverlayPlacement, Tooltip};"#,
+        yew: r#"<Tooltip
+    focusable={false}
+    id="example"
+    placement={OverlayPlacement::Bottom}
+    text="Text"
+>
+    { "Children go here." }
+</Tooltip>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { Tooltip } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<Tooltip focusable={false} id="example" placement="bottom" text="Text">
+  Children go here.
+</Tooltip>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { Tooltip } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<Tooltip focusable={false} id="example" placement="bottom" text="Text">
+  Children go here.
+</Tooltip>"#,
         },
     },
     Snippet {

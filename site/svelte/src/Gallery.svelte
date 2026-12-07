@@ -8,6 +8,9 @@
     Alert,
     AppMain,
     AppMasthead,
+    AppModal,
+    AppModalBody,
+    AppModalFooter,
     AppShell,
     AppSidebar,
     BadgeNum,
@@ -33,6 +36,7 @@
     DeclCard,
     DescriptionItem,
     DescriptionList,
+    Drawer,
     EmptyState,
     EvolutionBadge,
     FormActions,
@@ -59,10 +63,14 @@
     Pill,
     PillButton,
     PillarCard,
+    Popover,
+    ProgressStep,
+    ProgressStepper,
     PropsTable,
     RefCard,
     RuleListItem,
     ScoreDonut,
+    SearchInput,
     SectionHead,
     Select,
     SelectOption,
@@ -87,6 +95,7 @@
     ToastStack,
     Toolbar,
     ToolbarGroup,
+    Tooltip,
     TypeScaleRow,
     UsageExample,
   } from '@eona-x/ui-toolkit-svelte';
@@ -145,6 +154,31 @@
   >
     Children go here.
   </AppMasthead>
+</Entry>
+
+<Entry name="AppModal" source="src/molecules/app_modal.rs:45" code={"import { AppModal } from '@eona-x/ui-toolkit-svelte';\n\n<AppModal\n  closeLabel=\"Close\"\n  dismissible={false}\n  id=\"example\"\n  open\n  size=\"small\"\n  title=\"Title\"\n>\n  Children go here.\n</AppModal>"}>
+  <AppModal
+    closeLabel="Close"
+    dismissible={false}
+    id="example"
+    open
+    size="small"
+    title="Title"
+  >
+    Children go here.
+  </AppModal>
+</Entry>
+
+<Entry name="AppModalBody" source="src/molecules/app_modal_body.rs:11" code={"import { AppModalBody } from '@eona-x/ui-toolkit-svelte';\n\n<AppModalBody>\n  Children go here.\n</AppModalBody>"}>
+  <AppModalBody>
+    Children go here.
+  </AppModalBody>
+</Entry>
+
+<Entry name="AppModalFooter" source="src/molecules/app_modal_footer.rs:11" code={"import { AppModalFooter } from '@eona-x/ui-toolkit-svelte';\n\n<AppModalFooter>\n  Children go here.\n</AppModalFooter>"}>
+  <AppModalFooter>
+    Children go here.
+  </AppModalFooter>
 </Entry>
 
 <Entry name="AppShell" source="src/organisms/app_shell.rs:45" code={"import { AppShell } from '@eona-x/ui-toolkit-svelte';\n\n<AppShell\n  contained\n  mainId=\"main\"\n  sidebar=\"expanded\"\n  skipLabel=\"Skip to content\"\n>\n  Children go here.\n</AppShell>"}>
@@ -343,6 +377,12 @@
   </DescriptionList>
 </Entry>
 
+<Entry name="Drawer" source="src/molecules/drawer.rs:26" code={"import { Drawer } from '@eona-x/ui-toolkit-svelte';\n\n<Drawer closeLabel=\"Close\" id=\"example\" inline open title=\"Title\">\n  Children go here.\n</Drawer>"}>
+  <Drawer closeLabel="Close" id="example" inline open title="Title">
+    Children go here.
+  </Drawer>
+</Entry>
+
 <Entry name="EmptyState" source="src/molecules/empty_state.rs:23" code={"import { EmptyState } from '@eona-x/ui-toolkit-svelte';\n\n<EmptyState body=\"Body\" compact icon=\"✓\" level=\"h3\" title=\"Title\">\n  Children go here.\n</EmptyState>"}>
   <EmptyState body="Body" compact icon="✓" level="h3" title="Title">
     Children go here.
@@ -504,6 +544,30 @@
   />
 </Entry>
 
+<Entry name="Popover" source="src/molecules/popover.rs:66" code={"import { Popover } from '@eona-x/ui-toolkit-svelte';\n\n<Popover\n  closeLabel=\"Close\"\n  id=\"example\"\n  open\n  placement=\"top\"\n  title=\"Title\"\n  trigger=\"help\"\n  triggerLabel=\"Trigger Label\"\n>\n  Children go here.\n</Popover>"}>
+  <Popover
+    closeLabel="Close"
+    id="example"
+    open
+    placement="top"
+    title="Title"
+    trigger="help"
+    triggerLabel="Trigger Label"
+  >
+    Children go here.
+  </Popover>
+</Entry>
+
+<Entry name="ProgressStep" source="src/atoms/progress_step.rs:71" code={"import { ProgressStep } from '@eona-x/ui-toolkit-svelte';\n\n<ProgressStep description=\"Description\" state=\"current\" title=\"Title\" />"}>
+  <ProgressStep description="Description" state="current" title="Title" />
+</Entry>
+
+<Entry name="ProgressStepper" source="src/molecules/progress_stepper.rs:31" code={"import { ProgressStepper } from '@eona-x/ui-toolkit-svelte';\n\n<ProgressStepper label=\"Label\" orientation=\"vertical\">\n  Children go here.\n</ProgressStepper>"}>
+  <ProgressStepper label="Label" orientation="vertical">
+    Children go here.
+  </ProgressStepper>
+</Entry>
+
 <Entry name="PropsTable" source="src/molecules/props_table.rs:40" code={"import { PropsTable } from '@eona-x/ui-toolkit-svelte';\n\n<PropsTable\n  component=\"Button\"\n  props={[{ name: \"Name\", ty: \"AttrValue\", doc: \"What the prop does.\" }]}\n/>"}>
   <PropsTable
     component="Button"
@@ -532,6 +596,20 @@
     caption="Caption"
     dashArray="Dash Array"
     label="Label"
+  />
+</Entry>
+
+<Entry name="SearchInput" source="src/molecules/search_input.rs:37" code={"import { SearchInput } from '@eona-x/ui-toolkit-svelte';\n\n<SearchInput\n  clearLabel=\"Clear search\"\n  describedBy=\"Described By\"\n  disabled\n  id=\"example\"\n  label=\"Label\"\n  name=\"Name\"\n  placeholder=\"Search\"\n  submitLabel=\"Submit Label\"\n  value=\"An annotation value\"\n/>"}>
+  <SearchInput
+    clearLabel="Clear search"
+    describedBy="Described By"
+    disabled
+    id="example"
+    label="Label"
+    name="Name"
+    placeholder="Search"
+    submitLabel="Submit Label"
+    value="An annotation value"
   />
 </Entry>
 
@@ -712,6 +790,12 @@
   <ToolbarGroup align="end">
     Children go here.
   </ToolbarGroup>
+</Entry>
+
+<Entry name="Tooltip" source="src/molecules/tooltip.rs:22" code={"import { Tooltip } from '@eona-x/ui-toolkit-svelte';\n\n<Tooltip focusable={false} id=\"example\" placement=\"bottom\" text=\"Text\">\n  Children go here.\n</Tooltip>"}>
+  <Tooltip focusable={false} id="example" placement="bottom" text="Text">
+    Children go here.
+  </Tooltip>
 </Entry>
 
 <Entry name="TypeScaleRow" source="src/molecules/type_scale_row.rs:14" code={"import { TypeScaleRow } from '@eona-x/ui-toolkit-svelte';\n\n<TypeScaleRow role=\"Role\" spec=\"Spec\">\n  {#snippet sample()}<span>Slot content.</span>{/snippet}\n</TypeScaleRow>"}>

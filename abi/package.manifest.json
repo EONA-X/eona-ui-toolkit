@@ -1,6 +1,6 @@
 {
-  "srcHash": "27ef5e6bd7e9fb42da4cd6d8ceee035ff1b208c68b89e6162e429f86c191805f",
-  "generatorHash": "fb25baa7933ae32fcaecc8d0ee0468adb6d34e617a847fb5316c24fe6f39e8b1",
+  "srcHash": "3dab09720a244403764e21f35e8aab143e52d331655e97b109367109e24d7785",
+  "generatorHash": "40ee953b1f3bce2b1f43190565d1a544a3f26d94718a514c85316a7960d0723e",
   "dir": "packages/react",
   "exported": [
     "AccordionItem",
@@ -9,6 +9,9 @@
     "Alert",
     "AppMain",
     "AppMasthead",
+    "AppModal",
+    "AppModalBody",
+    "AppModalFooter",
     "AppShell",
     "AppSidebar",
     "BadgeNum",
@@ -34,6 +37,7 @@
     "DeclCard",
     "DescriptionItem",
     "DescriptionList",
+    "Drawer",
     "EmptyState",
     "EvolutionBadge",
     "FormActions",
@@ -60,10 +64,14 @@
     "Pill",
     "PillButton",
     "PillarCard",
+    "Popover",
+    "ProgressStep",
+    "ProgressStepper",
     "PropsTable",
     "RefCard",
     "RuleListItem",
     "ScoreDonut",
+    "SearchInput",
     "SectionHead",
     "Select",
     "SelectOption",
@@ -88,13 +96,14 @@
     "ToastStack",
     "Toolbar",
     "ToolbarGroup",
+    "Tooltip",
     "TypeScaleRow",
     "UsageExample"
   ],
   "files": [
     {
       "path": "README.md",
-      "sha256": "fa592b8b609faef6b5ccf3b7eda08e923d93af309cd24138608a3333122b9dc1"
+      "sha256": "ba3e1cb66ff3e4654e5ea19a102cdeb12eda8afb9e0eb89bfba073352e5c3678"
     },
     {
       "path": "package.json",
@@ -123,6 +132,18 @@
     {
       "path": "src/AppMasthead.tsx",
       "sha256": "67efe56a81cb0a2ff76a63487f72d7e85b1b3b4e7f077244665b4e249d293443"
+    },
+    {
+      "path": "src/AppModal.tsx",
+      "sha256": "26551ee0c7c667c42f5a5919c09d11e13720cbe6773eb4168a31b3bef6fdd9df"
+    },
+    {
+      "path": "src/AppModalBody.tsx",
+      "sha256": "bddc11abf1a0cedca39e9a529d4acb27006af7c1ccf028d9ed960e7da283ad44"
+    },
+    {
+      "path": "src/AppModalFooter.tsx",
+      "sha256": "d62b2702559fb644c801ee0ba7135daafafea4524fc052b324a18e255c561e2c"
     },
     {
       "path": "src/AppShell.tsx",
@@ -223,6 +244,10 @@
     {
       "path": "src/DescriptionList.tsx",
       "sha256": "d00835dd10c82057000dac1124f47d17851c79c22325ec9c74d260591a325ddf"
+    },
+    {
+      "path": "src/Drawer.tsx",
+      "sha256": "a793d8edc03524bbf6acba2c0a79ad91e3c0f53be2aced1e23f2d0e472d5bc51"
     },
     {
       "path": "src/EmptyState.tsx",
@@ -329,6 +354,18 @@
       "sha256": "e856f80ce9632f59cdf08969ac7a1d0b58543aef5a3fa89290487341341038fa"
     },
     {
+      "path": "src/Popover.tsx",
+      "sha256": "4b70067a75b62eafcf23df01e41072dbdf48cd9c026cd4f558afcf9de9462303"
+    },
+    {
+      "path": "src/ProgressStep.tsx",
+      "sha256": "a96c3cafa74452df9e83f045b83bb1108492e40b4ec590a6ca880befd503e0a2"
+    },
+    {
+      "path": "src/ProgressStepper.tsx",
+      "sha256": "9ea9f6eb5dfe965f685a36e372e2a274fa873fc4fb1edeb545439b2315b701ff"
+    },
+    {
       "path": "src/PropsTable.tsx",
       "sha256": "68d7d56d6f2dc90953ae5e65f2c3e70009c53ef15278180a261e283fff7c7b99"
     },
@@ -343,6 +380,10 @@
     {
       "path": "src/ScoreDonut.tsx",
       "sha256": "0243f4f4d767aed3733d343d798fe2d50fc9c6aa1611b2bdbc94891518206b10"
+    },
+    {
+      "path": "src/SearchInput.tsx",
+      "sha256": "139aed4932b2feac0bd5bc78998650b6ca14b5b47b57c6b1a41aa84aea82c4c3"
     },
     {
       "path": "src/SectionHead.tsx",
@@ -441,6 +482,10 @@
       "sha256": "34e108b47fa66bd940338879d7081d8efd3495c13044f60b39cad01b70d6c53c"
     },
     {
+      "path": "src/Tooltip.tsx",
+      "sha256": "d70fc9e56a54762778be5c4896dc86e9d0aac1ebd5e5a70e1707bcd6517fa067"
+    },
+    {
       "path": "src/TypeScaleRow.tsx",
       "sha256": "c2ec372edfd661d41d3b78e54b023174417bbcb98a3bfa86d26cf525f72f3cf2"
     },
@@ -450,7 +495,7 @@
     },
     {
       "path": "src/index.ts",
-      "sha256": "1cfd54eeb329fc810bcf6d21849f2dd9f301b35bcddd0a3b9b7754364ae2e110"
+      "sha256": "c0739f6f3663f2b632fd8049591be57eeb35d70856547f93796998938e78362c"
     },
     {
       "path": "src/types.ts",

@@ -24,7 +24,11 @@ pub struct DrawerProps {
 /// `aria-expanded` on the opener, and closes on `[data-dismiss="drawer"]`.
 #[function_component(Drawer)]
 pub fn drawer(props: &DrawerProps) -> Html {
-    let class = if props.inline { "eona-drawer eona-drawer--inline" } else { "eona-drawer" };
+    let class = if props.inline {
+        "eona-drawer eona-drawer--inline"
+    } else {
+        "eona-drawer"
+    };
     html! {
         <aside class={class} id={props.id.clone()} aria-labelledby={format!("{}-title", props.id)} hidden={!props.open}>
             <header class="eona-drawer__header">

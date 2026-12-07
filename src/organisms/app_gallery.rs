@@ -3,16 +3,18 @@ use yew::prelude::*;
 use crate::atoms::{
     Button, ButtonVariant, Checkbox, CopyableValue, DataTableBody, DataTableCell,
     DataTableCellKind, DataTableHead, DataTableHeading, DataTableRow, DataTableSort,
-    DescriptionItem, Select, SelectOption, SidebarNavItem, Skeleton, SkeletonShape, SkeletonWidth,
-    Spinner, SpinnerSize, StatusLabel, StatusTone, Switch, TabPanel, TextInput, TextInputKind,
-    Textarea,
+    DescriptionItem, ProgressStep, Select, SelectOption, SidebarNavItem, Skeleton, SkeletonShape,
+    SkeletonWidth, Spinner, SpinnerSize, StatusLabel, StatusTone, StepState, Switch, TabPanel,
+    TextInput, TextInputKind, Textarea,
 };
 use crate::molecules::{
-    ActionMenu, ActionMenuItem, Alert, AlertVariant, Breadcrumb, BreadcrumbItem, DescriptionLayout,
-    DescriptionList, EmptyState, FormActions, FormActionsAlign, FormField, FormSection, MenuAlign,
-    MenuToggle, PageHeader, Pagination, PaginationItem, PaginationItemKind, SectionHead,
-    SidebarNav, SidebarNavGroup, TabItem, Tabs, Toast, ToastPosition, ToastStack, Toolbar,
-    ToolbarAlign, ToolbarGroup,
+    ActionMenu, ActionMenuItem, Alert, AlertVariant, AppModal, AppModalBody, AppModalFooter,
+    Breadcrumb, BreadcrumbItem, DescriptionLayout, DescriptionList, Drawer, EmptyState,
+    FormActions, FormActionsAlign, FormField, FormSection, MenuAlign, MenuToggle, ModalSize,
+    OverlayPlacement, PageHeader, Pagination, PaginationItem, PaginationItemKind, Popover,
+    PopoverTrigger, ProgressStepper, SearchInput, SectionHead, SidebarNav, SidebarNavGroup,
+    StepperOrientation, TabItem, Tabs, Toast, ToastPosition, ToastStack, Toolbar, ToolbarAlign,
+    ToolbarGroup, Tooltip,
 };
 use crate::organisms::{
     AppMain, AppMasthead, AppShell, AppSidebar, DataTable, DataTableStatus, ShellSidebar,
@@ -37,8 +39,8 @@ fn crumb(label: &'static str, href: Option<&'static str>, current: bool) -> Brea
     }
 }
 
-/// Application primitives (#1462 phase 0): shell, data, forms, feedback and
-/// navigation. Gallery controls are inert: hosts attach behaviour through the
+/// Application primitives (#1462 phase 0, #1463 phase 0b): shell, data, forms, feedback,
+/// navigation, progress and overlays. Gallery controls are inert: hosts attach behaviour through the
 /// class names and `data-*` hooks; only native `<details>` works here.
 pub(crate) fn app_primitives() -> Html {
     html! { <>
@@ -47,6 +49,8 @@ pub(crate) fn app_primitives() -> Html {
         { app_forms_section() }
         { app_feedback_section() }
         { app_nav_section() }
+        { app_progress_section() }
+        { app_overlay_section() }
     </> }
 }
 
@@ -351,6 +355,105 @@ fn app_nav_section() -> Html {
                             <ActionMenuItem label="Open" action="open" />
                         </ActionMenu>
                     </div>
+                </> }) }
+            </div>
+        </section>
+    }
+}
+
+fn app_progress_section() -> Html {
+    html! {
+        <section class="block" id="app-progress">
+            <div class="wrap">
+                <SectionHead number="A6" kicker="application" title="Progress and search" />
+                <p class="section-intro">
+                    { "A stepper for negotiation and transfer status, and a search field with a clear button. \
+                       The host maps its states to StepState; it clears the field on a click on \
+                       data-clear and refocuses the input." }
+                </p>
+                { usage_example("usage-app-progress", &["ProgressStepper", "ProgressStep", "SearchInput"], r##"<ProgressStepper label="Contract negotiation progress">
+    <ProgressStep title="Requested" state={StepState::Success} />
+    <ProgressStep title="Offered" state={StepState::Current} description="Waiting for the provider" />
+    <ProgressStep title="Agreed" />
+</ProgressStepper>
+<SearchInput id="gallery-search" label="Search assets" value="flight" submit_label="Search" />"##, html! { <>
+                    <ProgressStepper label="Contract negotiation progress">
+                        <ProgressStep title="Requested" state={StepState::Success} />
+                        <ProgressStep title="Offered" state={StepState::Current} description="Waiting for the provider" />
+                        <ProgressStep title="Agreed" />
+                        <ProgressStep title="Finalized" />
+                    </ProgressStepper>
+                    <ProgressStepper label="Transfer failed" orientation={StepperOrientation::Vertical}>
+                        <ProgressStep title="Requested" state={StepState::Success} />
+                        <ProgressStep title="Started" state={StepState::Danger} description="Terminated by the provider" />
+                        <ProgressStep title="Completed" />
+                    </ProgressStepper>
+                    <ProgressStepper label="Transfer suspended">
+                        <ProgressStep title="Started" state={StepState::Warning} description="Suspended" />
+                        <ProgressStep title="Completed" />
+                    </ProgressStepper>
+                    <div style="max-width:420px;">
+                        <SearchInput id="gallery-search" label="Search assets" value="flight" submit_label="Search" />
+                        <SearchInput id="gallery-search-empty" label="Search policies" />
+                    </div>
+                </> }) }
+            </div>
+        </section>
+    }
+}
+
+fn app_overlay_section() -> Html {
+    html! {
+        <section class="block" id="app-overlay">
+            <div class="wrap">
+                <SectionHead number="A7" kicker="application" title="Overlays" />
+                <p class="section-intro">
+                    { "Popover, tooltip, drawer and application modal. The host toggles hidden and \
+                       aria-expanded on data-popover-toggle, data-drawer-toggle and data-modal-open, and closes \
+                       on data-dismiss. Tooltips work with CSS alone. The modal is closed here because it \
+                       covers the page." }
+                </p>
+                { usage_example("usage-app-overlay", &["Popover", "Tooltip", "Drawer", "AppModal", "AppModalBody", "AppModalFooter", "Button"], r##"<Popover id="gallery-popover" trigger_label="What is a contract?" title="Contract" open=true>
+    { "An agreement between a provider and a consumer." }
+</Popover>
+<Tooltip id="gallery-tip" text="Copy the identifier">{ "Asset id" }</Tooltip>
+<div class="eona-drawer-frame">
+    <div>{ "Main content" }</div>
+    <Drawer id="gallery-drawer" title="Asset details" open=true inline=true>{ "…" }</Drawer>
+</div>
+<AppModal id="gallery-modal" title="Delete asset" size={ModalSize::Small}>
+    <AppModalBody>{ "This cannot be undone." }</AppModalBody>
+    <AppModalFooter>
+        <Button label="Cancel" variant={ButtonVariant::Secondary} />
+        <Button label="Delete" variant={ButtonVariant::Danger} />
+    </AppModalFooter>
+</AppModal>"##, html! { <>
+                    <div class="gallery-row" style="padding-bottom:120px;">
+                        <Popover id="gallery-popover" trigger_label="What is a contract?" title="Contract" open=true>
+                            { "An agreement between a provider and a consumer." }
+                        </Popover>
+                        <Popover id="gallery-popover-help" trigger_label="Help" trigger={PopoverTrigger::Help} placement={OverlayPlacement::Right}>
+                            { "Closed until the host opens it." }
+                        </Popover>
+                        <Tooltip id="gallery-tip" text="Copy the identifier">{ "Asset id" }</Tooltip>
+                        <Tooltip id="gallery-tip-bottom" text="Opens below" placement={OverlayPlacement::Bottom}>{ "Hover or focus me" }</Tooltip>
+                    </div>
+                    <div class="eona-drawer-frame" style="min-height:220px;">
+                        <div><p>{ "Main content stays beside the inline drawer." }</p></div>
+                        <Drawer id="gallery-drawer" title="Asset details" open=true inline=true>
+                            <p>{ "Flight schedule, 12 000 records." }</p>
+                        </Drawer>
+                    </div>
+                    <div class="gallery-row">
+                        <button type="button" class="btn btn-secondary" data-modal-open="gallery-modal" aria-controls="gallery-modal" aria-haspopup="dialog">{ "Delete asset" }</button>
+                    </div>
+                    <AppModal id="gallery-modal" title="Delete asset" size={ModalSize::Small}>
+                        <AppModalBody><p>{ "This cannot be undone." }</p></AppModalBody>
+                        <AppModalFooter>
+                            <Button label="Cancel" variant={ButtonVariant::Secondary} />
+                            <Button label="Delete" variant={ButtonVariant::Danger} />
+                        </AppModalFooter>
+                    </AppModal>
                 </> }) }
             </div>
         </section>

@@ -8,7 +8,7 @@ pub struct TooltipProps {
     pub text: AttrValue,
     #[prop_or(OverlayPlacement::Top)]
     pub placement: OverlayPlacement,
-    /// Puts `tabindex="0"` on the anchor. Set false when `children` is itself focusable;
+    /// Renders the anchor as a `<button>` (focusable, no tabindex). Set false when `children` is itself focusable;
     /// then the host puts `aria-describedby` on that control.
     #[prop_or(true)]
     pub focusable: bool,
@@ -22,7 +22,7 @@ pub struct TooltipProps {
 pub fn tooltip(props: &TooltipProps) -> Html {
     let anchor = if props.focusable {
         html! {
-            <span class="eona-tooltip__anchor" tabindex="0" aria-describedby={props.id.clone()}>{ for props.children.iter() }</span>
+            <button type="button" class="eona-tooltip__anchor" aria-describedby={props.id.clone()}>{ for props.children.iter() }</button>
         }
     } else {
         html! {
