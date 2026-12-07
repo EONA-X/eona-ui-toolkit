@@ -7,6 +7,14 @@ mod ontology_section;
 mod simple_footer;
 mod site_header;
 
+mod app_main;
+mod app_masthead;
+mod app_shell;
+mod app_sidebar;
+pub use app_main::{AppMain, AppMainProps};
+pub use app_masthead::{AppMasthead, AppMastheadProps};
+pub use app_shell::{AppShell, AppShellProps, ShellSidebar};
+pub use app_sidebar::{AppSidebar, AppSidebarProps};
 pub use components_gallery::ComponentsGallery;
 pub use hero::{Hero, HeroVariant};
 pub use hero_filter::HeroFilter;

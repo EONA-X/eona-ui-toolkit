@@ -1446,6 +1446,210 @@ section.block-alt { background: var(--eona-gray-bg); }
 .chart-switch .pill-btn[aria-pressed="true"] { background: var(--eona-navy); color: #fff; }
 
 /* ==== app:shell (eona-x/backlog#1462) ==== */
+.eona-shell {
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+  grid-template-rows: 64px minmax(0, 1fr);
+  grid-template-areas: "mast mast" "side main";
+  min-height: 100vh;
+  background: var(--eona-surface-page);
+  color: var(--eona-text-primary);
+}
+.eona-shell[data-sidebar="collapsed"] { grid-template-columns: 0 minmax(0, 1fr); }
+.eona-shell[data-sidebar="collapsed"] .eona-shell__sidebar { display: none; }
+.eona-shell--contained { min-height: 0; height: 100%; position: relative; overflow: auto; }
+.eona-shell--contained .eona-shell__masthead,
+.eona-shell--contained .eona-shell__sidebar { position: static; }
+.eona-shell--contained .eona-shell__sidebar { height: auto; }
+
+.eona-shell__skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+}
+.eona-shell__skip:focus {
+  left: 0;
+  z-index: 40;
+  padding: var(--eona-space-2) var(--eona-space-3);
+  background: var(--eona-gold);
+  color: var(--eona-navy);
+  border-radius: var(--eona-radius-sm);
+}
+
+.eona-shell__masthead {
+  grid-area: mast;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: var(--eona-space-3);
+  padding: 0 var(--eona-space-4);
+  background: var(--eona-navy);
+  color: var(--eona-white);
+  border-bottom: 3px solid var(--eona-gold);
+}
+.eona-shell__toggle {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  border-radius: var(--eona-radius-sm);
+  cursor: pointer;
+}
+.eona-shell__toggle:hover { background: color-mix(in srgb, var(--eona-white) 12%, transparent); }
+.eona-shell__toggle:focus-visible { outline: 2px solid var(--eona-gold); outline-offset: 2px; }
+.eona-shell__toggle-bars {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: currentColor;
+  box-shadow: 0 -6px 0 currentColor, 0 6px 0 currentColor;
+}
+.eona-shell__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--eona-space-2);
+  color: inherit;
+  text-decoration: none;
+  font-weight: var(--eona-weight-semibold);
+  font-size: 1.05rem;
+}
+.eona-shell__brand:focus-visible { outline: 2px solid var(--eona-gold); outline-offset: 2px; }
+.eona-shell__logo { height: 32px; width: auto; }
+.eona-shell__product { flex: none; }
+.eona-shell__actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--eona-space-3);
+  font-size: 14px;
+}
+.eona-shell__actions a,
+.eona-shell__actions button { color: inherit; }
+.eona-shell__actions a:focus-visible,
+.eona-shell__actions button:focus-visible { outline: 2px solid var(--eona-gold); outline-offset: 2px; }
+
+.eona-shell__sidebar {
+  grid-area: side;
+  position: sticky;
+  top: 64px;
+  height: calc(100vh - 64px);
+  overflow-y: auto;
+  padding: var(--eona-space-3) 0;
+  background: var(--eona-surface-raised);
+  border-right: 1px solid var(--eona-border-subtle);
+}
+.eona-shell__main {
+  grid-area: main;
+  min-width: 0;
+  padding: var(--eona-space-5);
+}
+.eona-shell__main:focus { outline: none; }
+
+@media (max-width: 1023px) {
+  .eona-shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "mast" "main";
+  }
+  .eona-shell[data-sidebar="collapsed"] { grid-template-columns: minmax(0, 1fr); }
+  .eona-shell__sidebar {
+    display: none;
+    position: fixed;
+    top: 64px;
+    left: 0;
+    bottom: 0;
+    width: 264px;
+    height: auto;
+    z-index: 25;
+    box-shadow: var(--eona-shadow-surface);
+  }
+  .eona-shell[data-sidebar="expanded"] .eona-shell__sidebar { display: block; }
+  .eona-shell--contained .eona-shell__sidebar { position: absolute; }
+  .eona-shell__main { padding: var(--eona-space-3); }
+}
+
+.eona-sidenav__group + .eona-sidenav__group {
+  border-top: 1px solid var(--eona-border-subtle);
+  margin-top: var(--eona-space-2);
+  padding-top: var(--eona-space-2);
+}
+.eona-sidenav__title {
+  margin: var(--eona-space-2) 0 var(--eona-space-1);
+  padding: 0 var(--eona-space-4);
+  font-size: 11px;
+  font-weight: var(--eona-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--eona-text-muted);
+}
+.eona-sidenav__list { list-style: none; margin: 0; padding: 0; }
+.eona-sidenav__item { margin: 0; padding: 0; }
+.eona-sidenav__label { min-width: 0; }
+.eona-sidenav__link {
+  display: flex;
+  align-items: center;
+  gap: var(--eona-space-2);
+  padding: 10px var(--eona-space-4);
+  color: var(--eona-text-primary);
+  font-size: 14px;
+  font-weight: var(--eona-weight-medium);
+  text-decoration: none;
+}
+.eona-sidenav__link:hover { background: color-mix(in srgb, var(--eona-accent) 8%, transparent); }
+.eona-sidenav__link[aria-current="page"] {
+  box-shadow: inset 3px 0 0 var(--eona-gold);
+  background: color-mix(in srgb, var(--eona-accent) 12%, transparent);
+  font-weight: var(--eona-weight-semibold);
+}
+.eona-sidenav__link:focus-visible { outline: 2px solid var(--eona-accent); outline-offset: -2px; }
+.eona-sidenav__icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  background-color: currentColor;
+  -webkit-mask: var(--eona-icon) center / contain no-repeat;
+  mask: var(--eona-icon) center / contain no-repeat;
+}
+
+.eona-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--eona-space-3);
+  margin-bottom: var(--eona-space-4);
+}
+.eona-page-header__text { min-width: 0; }
+.eona-page-header__title {
+  margin: 0;
+  font-size: var(--eona-size-h1);
+  font-weight: var(--eona-weight-semibold);
+  color: var(--eona-text-primary);
+}
+.eona-page-header__description {
+  margin: var(--eona-space-1) 0 0;
+  max-width: 72ch;
+  color: var(--eona-text-muted);
+}
+.eona-page-header__actions { display: flex; gap: var(--eona-space-2); }
+.eona-page-header__actions:empty { display: none; }
+
+.eona-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--eona-space-2) var(--eona-space-3);
+  padding: var(--eona-space-2) 0;
+  margin-bottom: var(--eona-space-3);
+}
+.eona-toolbar__group { display: flex; align-items: center; gap: var(--eona-space-2); }
+.eona-toolbar__group--end { margin-left: auto; }
 /* ==== /app:shell ==== */
 
 /* ==== app:data (eona-x/backlog#1462) ==== */
