@@ -1,6 +1,6 @@
 {
-  "srcHash": "27ef5e6bd7e9fb42da4cd6d8ceee035ff1b208c68b89e6162e429f86c191805f",
-  "generatorHash": "fb25baa7933ae32fcaecc8d0ee0468adb6d34e617a847fb5316c24fe6f39e8b1",
+  "srcHash": "3dab09720a244403764e21f35e8aab143e52d331655e97b109367109e24d7785",
+  "generatorHash": "40ee953b1f3bce2b1f43190565d1a544a3f26d94718a514c85316a7960d0723e",
   "dir": "packages/svelte",
   "exported": [
     "AccordionItem",
@@ -9,6 +9,9 @@
     "Alert",
     "AppMain",
     "AppMasthead",
+    "AppModal",
+    "AppModalBody",
+    "AppModalFooter",
     "AppShell",
     "AppSidebar",
     "BadgeNum",
@@ -34,6 +37,7 @@
     "DeclCard",
     "DescriptionItem",
     "DescriptionList",
+    "Drawer",
     "EmptyState",
     "EvolutionBadge",
     "FormActions",
@@ -60,10 +64,14 @@
     "Pill",
     "PillButton",
     "PillarCard",
+    "Popover",
+    "ProgressStep",
+    "ProgressStepper",
     "PropsTable",
     "RefCard",
     "RuleListItem",
     "ScoreDonut",
+    "SearchInput",
     "SectionHead",
     "Select",
     "SelectOption",
@@ -88,13 +96,14 @@
     "ToastStack",
     "Toolbar",
     "ToolbarGroup",
+    "Tooltip",
     "TypeScaleRow",
     "UsageExample"
   ],
   "files": [
     {
       "path": "README.md",
-      "sha256": "d82774c4775e678f2098236a0ed97ca246a8d6a4544bc3b8a69025573b8fb0e5"
+      "sha256": "895d926040ab1c6a6688498ed018c67135aaee5c56a3d98d71e93896087cc961"
     },
     {
       "path": "package.json",
@@ -123,6 +132,18 @@
     {
       "path": "src/AppMasthead.svelte",
       "sha256": "24bd0b3fa9fe6454b5fa4814a61274ec295a323a247d1b6b5e2c4c0ba55c022b"
+    },
+    {
+      "path": "src/AppModal.svelte",
+      "sha256": "f5b02e2b7ae3221a06e1649dd563c60fb5a47fd4ff06a9b64dab424cd881cfde"
+    },
+    {
+      "path": "src/AppModalBody.svelte",
+      "sha256": "ea801c11f32f64a1d0cdfd9c9ae84ab976ec15b6d7f77184bcdec03c69c90ff0"
+    },
+    {
+      "path": "src/AppModalFooter.svelte",
+      "sha256": "44cd4faef269ee7fda7cd9e3d08a7dcba61d455d55028a04ce41e5dba620b861"
     },
     {
       "path": "src/AppShell.svelte",
@@ -223,6 +244,10 @@
     {
       "path": "src/DescriptionList.svelte",
       "sha256": "dd0001f02bcb00146b18dd39d392dd1e44775439861dda8cdeb6d94ee2ffea9e"
+    },
+    {
+      "path": "src/Drawer.svelte",
+      "sha256": "9724d8c5acfaf9e6c5de426e354f5063cbc11e3cafd49f65b54859697edf41c2"
     },
     {
       "path": "src/EmptyState.svelte",
@@ -329,6 +354,18 @@
       "sha256": "329065bf2f3412454de3b0eb69c62f15d69ae99cfbe55b6f9d0f6a1fa553be60"
     },
     {
+      "path": "src/Popover.svelte",
+      "sha256": "c23033925cc9123b72ec0db540bc5df7bf11c98429a1878b93271f50115d9245"
+    },
+    {
+      "path": "src/ProgressStep.svelte",
+      "sha256": "c21a938ac6443909068b3777e12354724d18882f2e299d64e2f93d2495f8f793"
+    },
+    {
+      "path": "src/ProgressStepper.svelte",
+      "sha256": "768b220503c412951e5f575f58fd43f7c8f3fdf0ae505edfe65a23de6b78f4d8"
+    },
+    {
       "path": "src/PropsTable.svelte",
       "sha256": "127926ba38eb2be3ead437f2f05a8d20bc8e29438464491ca0d2117dab8ec498"
     },
@@ -343,6 +380,10 @@
     {
       "path": "src/ScoreDonut.svelte",
       "sha256": "686b30425bf89b7bdd5f0468cf2bb73df0435cafc8003b30a4756220734953a5"
+    },
+    {
+      "path": "src/SearchInput.svelte",
+      "sha256": "8db7ef38f0e9eb8f94eeb4387ef62649f77e433958666879aa94d47eca426996"
     },
     {
       "path": "src/SectionHead.svelte",
@@ -441,6 +482,10 @@
       "sha256": "dd8c773c7d7e7b15fff43c592488cbf49557c5a02eb748cf3bf4fc56e502a664"
     },
     {
+      "path": "src/Tooltip.svelte",
+      "sha256": "46e2666d0fc05460647d64e327520b34cb687ef3a28921c11165383d3f8e94bd"
+    },
+    {
       "path": "src/TypeScaleRow.svelte",
       "sha256": "51bbc120610813e8f2f79faa4a1c8ea47c7b7bf45a542052aef8e1752f6afaee"
     },
@@ -450,7 +495,7 @@
     },
     {
       "path": "src/index.ts",
-      "sha256": "888c7b83761b85a918205b9de2a322bbc5819d3257caf64cc4a2a72439c4303a"
+      "sha256": "2ec536766ecc7f40c0af1d24a3416c02ec1b2e3f85a5c3c155da746178f49e6a"
     },
     {
       "path": "src/types.ts",

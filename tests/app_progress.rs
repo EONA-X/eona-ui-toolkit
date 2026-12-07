@@ -38,16 +38,48 @@ fn block() -> &'static str {
 async fn progress_step_every_state() {
     type Case = (fn() -> Html, &'static str, &'static str, &'static str, bool);
     let cases: [Case; 5] = [
-        (|| html! { <ProgressStep title="T" state={StepState::Pending} /> }, "pending", "", " (pending)", false),
-        (|| html! { <ProgressStep title="T" state={StepState::Current} /> }, "current", "", " (current)", true),
-        (|| html! { <ProgressStep title="T" state={StepState::Success} /> }, "success", "\u{2713}", " (completed)", false),
-        (|| html! { <ProgressStep title="T" state={StepState::Danger} /> }, "danger", "\u{2715}", " (failed)", true),
-        (|| html! { <ProgressStep title="T" state={StepState::Warning} /> }, "warning", "!", " (needs attention)", true),
+        (
+            || html! { <ProgressStep title="T" state={StepState::Pending} /> },
+            "pending",
+            "",
+            " (pending)",
+            false,
+        ),
+        (
+            || html! { <ProgressStep title="T" state={StepState::Current} /> },
+            "current",
+            "",
+            " (current)",
+            true,
+        ),
+        (
+            || html! { <ProgressStep title="T" state={StepState::Success} /> },
+            "success",
+            "\u{2713}",
+            " (completed)",
+            false,
+        ),
+        (
+            || html! { <ProgressStep title="T" state={StepState::Danger} /> },
+            "danger",
+            "\u{2715}",
+            " (failed)",
+            true,
+        ),
+        (
+            || html! { <ProgressStep title="T" state={StepState::Warning} /> },
+            "warning",
+            "!",
+            " (needs attention)",
+            true,
+        ),
     ];
     for (f, name, glyph, word, current) in cases {
         let h = render(f).await;
         assert!(
-            h.contains(&format!("class=\"eona-stepper__step eona-stepper__step--{name}\"")),
+            h.contains(&format!(
+                "class=\"eona-stepper__step eona-stepper__step--{name}\""
+            )),
             "{h}"
         );
         assert!(
@@ -66,39 +98,57 @@ async fn progress_step_every_state() {
         assert!(!h.contains("eona-stepper__description"), "{h}");
     }
     let h = render(|| html! { <ProgressStep title="T" description="D" /> }).await;
-    assert!(h.contains(r#"<p class="eona-stepper__description">D</p>"#), "{h}");
-    assert!(h.contains("eona-stepper__step--pending"), "default is pending: {h}");
+    assert!(
+        h.contains(r#"<p class="eona-stepper__description">D</p>"#),
+        "{h}"
+    );
+    assert!(
+        h.contains("eona-stepper__step--pending"),
+        "default is pending: {h}"
+    );
 }
 
 #[tokio::test]
 async fn stepper_orientations() {
-    let h = render(|| html! {
-        <ProgressStepper label="L">
-            <ProgressStep title="One" /><ProgressStep title="Two" />
-        </ProgressStepper>
+    let h = render(|| {
+        html! {
+            <ProgressStepper label="L">
+                <ProgressStep title="One" /><ProgressStep title="Two" />
+            </ProgressStepper>
+        }
     })
     .await;
-    assert!(h.contains(r#"<ol aria-label="L" class="eona-stepper">"#), "{h}");
+    assert!(
+        h.contains(r#"<ol aria-label="L" class="eona-stepper">"#),
+        "{h}"
+    );
     assert!(h.find("One").unwrap() < h.find("Two").unwrap(), "{h}");
-    let h = render(|| html! {
-        <ProgressStepper label="L" orientation={StepperOrientation::Vertical} />
+    let h = render(|| {
+        html! {
+            <ProgressStepper label="L" orientation={StepperOrientation::Vertical} />
+        }
     })
     .await;
-    assert!(h.contains(r#"class="eona-stepper eona-stepper--vertical""#), "{h}");
+    assert!(
+        h.contains(r#"class="eona-stepper eona-stepper--vertical""#),
+        "{h}"
+    );
 }
 
 #[tokio::test]
 async fn edc_happy_path_render() {
-    let h = render(|| html! {
-        <ProgressStepper label="Contract negotiation progress">
-            <ProgressStep title="Initial" state={StepState::Success} />
-            <ProgressStep title="Requested" state={StepState::Success} />
-            <ProgressStep title="Offered" state={StepState::Success} />
-            <ProgressStep title="Accepted" state={StepState::Success} />
-            <ProgressStep title="Agreed" state={StepState::Current} />
-            <ProgressStep title="Verified" />
-            <ProgressStep title="Finalized" />
-        </ProgressStepper>
+    let h = render(|| {
+        html! {
+            <ProgressStepper label="Contract negotiation progress">
+                <ProgressStep title="Initial" state={StepState::Success} />
+                <ProgressStep title="Requested" state={StepState::Success} />
+                <ProgressStep title="Offered" state={StepState::Success} />
+                <ProgressStep title="Accepted" state={StepState::Success} />
+                <ProgressStep title="Agreed" state={StepState::Current} />
+                <ProgressStep title="Verified" />
+                <ProgressStep title="Finalized" />
+            </ProgressStepper>
+        }
     })
     .await;
     assert_eq!(h.matches("<li ").count(), 7, "{h}");
@@ -108,9 +158,18 @@ async fn edc_happy_path_render() {
 #[tokio::test]
 async fn search_input_default() {
     let h = render(|| html! { <SearchInput id="q" /> }).await;
-    assert!(h.contains(r#"<div class="eona-search"><div class="eona-search__field">"#), "{h}");
-    assert!(h.contains(r#"<span aria-hidden="true" class="eona-search__icon"></span>"#), "{h}");
-    assert!(h.contains(r#"class="eona-input eona-search__input""#), "{h}");
+    assert!(
+        h.contains(r#"<div class="eona-search"><div class="eona-search__field">"#),
+        "{h}"
+    );
+    assert!(
+        h.contains(r#"<span aria-hidden="true" class="eona-search__icon"></span>"#),
+        "{h}"
+    );
+    assert!(
+        h.contains(r#"class="eona-input eona-search__input""#),
+        "{h}"
+    );
     assert!(h.contains(r#"id="q""#), "{h}");
     assert!(h.contains(r#"type="search""#), "{h}");
     assert!(h.contains(r#"placeholder="Search""#), "{h}");
@@ -125,9 +184,11 @@ async fn search_input_default() {
 
 #[tokio::test]
 async fn search_input_options() {
-    let h = render(|| html! {
-        <SearchInput id="q" name="n" value="v" label="Search assets" described_by="q-help"
-            placeholder="Find" clear_label="Reset" disabled=true />
+    let h = render(|| {
+        html! {
+            <SearchInput id="q" name="n" value="v" label="Search assets" described_by="q-help"
+                placeholder="Find" clear_label="Reset" disabled=true />
+        }
     })
     .await;
     assert!(h.contains(r#"name="n""#), "{h}");
@@ -136,7 +197,11 @@ async fn search_input_options() {
     assert!(h.contains(r#"aria-describedby="q-help""#), "{h}");
     assert!(h.contains(r#"placeholder="Find""#), "{h}");
     assert!(h.contains(r#"aria-label="Reset""#), "{h}");
-    assert_eq!(h.matches("disabled=\"disabled\"").count(), 2, "input and clear: {h}");
+    assert_eq!(
+        h.matches("disabled=\"disabled\"").count(),
+        2,
+        "input and clear: {h}"
+    );
     let h = render(|| html! { <SearchInput id="q" submit_label="Go" /> }).await;
     assert!(h.contains(r#"class="btn btn-secondary""#), "{h}");
     assert!(h.contains(r#"type="submit""#), "{h}");
@@ -146,10 +211,12 @@ async fn search_input_options() {
 
 #[tokio::test]
 async fn search_input_in_form_field() {
-    let h = render(|| html! {
-        <FormField id="q" label="Search" help="Hint">
-            <SearchInput id="q" described_by="q-help" />
-        </FormField>
+    let h = render(|| {
+        html! {
+            <FormField id="q" label="Search" help="Hint">
+                <SearchInput id="q" described_by="q-help" />
+            </FormField>
+        }
     })
     .await;
     assert!(h.contains(r#"for="q""#), "{h}");
@@ -161,16 +228,19 @@ async fn search_input_in_form_field() {
 #[tokio::test]
 async fn every_emitted_class_is_defined_in_components_css() {
     let pages = [
-        render(|| html! { <>
-            <ProgressStepper label="a">
-                <ProgressStep title="a" description="d" state={StepState::Pending} />
-                <ProgressStep title="a" state={StepState::Current} />
-                <ProgressStep title="a" state={StepState::Success} />
-                <ProgressStep title="a" state={StepState::Danger} />
-                <ProgressStep title="a" state={StepState::Warning} />
-            </ProgressStepper>
-            <ProgressStepper label="b" orientation={StepperOrientation::Vertical} />
-        </> }).await,
+        render(|| {
+            html! { <>
+                <ProgressStepper label="a">
+                    <ProgressStep title="a" description="d" state={StepState::Pending} />
+                    <ProgressStep title="a" state={StepState::Current} />
+                    <ProgressStep title="a" state={StepState::Success} />
+                    <ProgressStep title="a" state={StepState::Danger} />
+                    <ProgressStep title="a" state={StepState::Warning} />
+                </ProgressStepper>
+                <ProgressStepper label="b" orientation={StepperOrientation::Vertical} />
+            </> }
+        })
+        .await,
         render(|| html! { <SearchInput id="q" submit_label="Go" /> }).await,
     ];
     let mut classes = std::collections::BTreeSet::new();
@@ -200,13 +270,21 @@ fn css_block_is_token_only() {
     for (i, &c) in bytes.iter().enumerate() {
         if c == b'#' {
             let n = bytes.get(i + 1).copied().unwrap_or(b' ');
-            assert!(!n.is_ascii_hexdigit(), "hex colour near {:?}", &b[i..(i + 8).min(b.len())]);
+            assert!(
+                !n.is_ascii_hexdigit(),
+                "hex colour near {:?}",
+                &b[i..(i + 8).min(b.len())]
+            );
         }
     }
     for bad in ["rgb(", "rgba(", "hsl(", " white", " black"] {
         assert!(!b.contains(bad), "literal colour {bad}");
     }
-    for need in [":focus-visible", ":placeholder-shown", "@media (max-width: 720px)"] {
+    for need in [
+        ":focus-visible",
+        ":placeholder-shown",
+        "@media (max-width: 720px)",
+    ] {
         assert!(b.contains(need), "missing {need}");
     }
 }
