@@ -93,6 +93,61 @@ async fn page_glue_selectors_still_match_the_rendered_markup() {
     }
 }
 
+#[tokio::test]
+async fn app_glue_selectors_match_the_rendered_markup() {
+    let html = page_html().await;
+
+    // Same two-sided contract as above, for the application primitives
+    // (#1462, #1463) wired by the second section of assets/demo-page.js.
+    let contracts = [
+        ("data-copy", "Copyable copy button"),
+        ("data-tab", "Tabs and TabPanel pairing"),
+        ("data-dismiss=\"alert\"", "Alert and Toast dismiss"),
+        ("data-dismiss=\"popover\"", "Popover close"),
+        ("data-dismiss=\"drawer\"", "Drawer close"),
+        ("data-dismiss=\"modal\"", "AppModal close"),
+        ("data-shell-toggle", "AppMasthead sidebar toggle"),
+        ("data-sidebar", "AppShell sidebar state"),
+        ("data-sort", "Table sort buttons"),
+        ("aria-sort", "Table sort state"),
+        ("data-page", "Pagination buttons"),
+        ("eona-pagination__edge", "Pagination Previous/Next items"),
+        ("data-clear", "SearchInput clear"),
+        ("data-popover-toggle", "Popover trigger"),
+        ("data-drawer-toggle", "Drawer toggle"),
+        ("data-modal-open", "AppModal opener"),
+        ("eona-drawer--inline", "inline Drawer (kept open on Escape)"),
+        ("eona-modal__dialog", "AppModal focus trap"),
+        ("eona-menu", "ActionMenu close"),
+        ("eona-tooltip", "Tooltip Escape dismissal"),
+    ];
+    for (hook, what) in contracts {
+        // The dismiss values are quoted strings in the script, next to
+        // `data-dismiss`, not attribute selectors.
+        let in_js = match hook.strip_prefix("data-dismiss=") {
+            Some(value) => DEMO_JS.contains("data-dismiss") && DEMO_JS.contains(value),
+            None => DEMO_JS.contains(hook),
+        };
+        assert!(in_js, "demo-page.js no longer selects `{hook}`, so {what} is dead");
+        assert!(
+            html.contains(hook),
+            "nothing on the demo page emits `{hook}` any more, so demo-page.js's \
+             {what} handler binds to nothing"
+        );
+    }
+}
+
+#[test]
+fn app_glue_sets_state_attributes_the_css_reads() {
+    for attr in ["data-copied", "data-dismissed"] {
+        assert!(DEMO_JS.contains(attr), "demo-page.js no longer sets `{attr}`");
+        assert!(
+            eona_ui_toolkit::COMPONENTS_CSS.contains(&format!("[{attr}]")),
+            "components.css no longer reads `[{attr}]`"
+        );
+    }
+}
+
 #[test]
 fn page_glue_disables_copy_and_remembers_the_stack() {
     // Neither shows up in the server-rendered markup: the script sets one and
