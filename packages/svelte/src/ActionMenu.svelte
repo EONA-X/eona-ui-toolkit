@@ -28,12 +28,12 @@
   });
 </script>
 
-<details id={p.id} class={p.align === "end" ? "eona-menu eona-menu--end" : "eona-menu"} open={p.open}
-  ><summary class={p.toggle === "kebab" ? "eona-menu__toggle eona-menu__toggle--kebab" : "eona-menu__toggle"} aria-label={p.toggle === "kebab" ? p.label : undefined}
+<details id={p.id} class={p.align === "end" ? "eona-action-menu eona-action-menu--end" : "eona-action-menu"} open={p.open}
+  ><summary class={p.toggle === "kebab" ? "eona-action-menu__toggle eona-action-menu__toggle--kebab" : "eona-action-menu__toggle"} aria-label={p.toggle === "kebab" ? p.label : undefined}
     >{#if p.toggle === "kebab"}<span aria-hidden="true"
       >⋮</span
-    >{:else}{p.label}<span aria-hidden="true" class="eona-menu__caret"></span>{/if}</summary
-  ><ul class="eona-menu__list"
+    >{:else}{p.label}<span aria-hidden="true" class="eona-action-menu__caret"></span>{/if}</summary
+  ><ul class="eona-action-menu__list"
     >{@render p.children?.()}</ul
   ></details
 >

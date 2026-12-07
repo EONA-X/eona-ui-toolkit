@@ -97,24 +97,24 @@ async fn menu_label_default() {
         html! { <ActionMenu id="m" label="Filter" ><ActionMenuItem label="One" action="one" /></ActionMenu> }
     })
     .await;
-    assert!(h.contains(r#"<details id="m" class="eona-menu">"#), "{h}");
+    assert!(h.contains(r#"<details id="m" class="eona-action-menu">"#), "{h}");
     assert!(
-        h.contains(r#"<summary class="eona-menu__toggle">Filter<span aria-hidden="true" class="eona-menu__caret">"#),
+        h.contains(r#"<summary class="eona-action-menu__toggle">Filter<span aria-hidden="true" class="eona-action-menu__caret">"#),
         "{h}"
     );
-    assert!(h.contains(r#"class="eona-menu__caret""#), "{h}");
+    assert!(h.contains(r#"class="eona-action-menu__caret""#), "{h}");
     assert!(!h.contains("aria-label"), "{h}");
     assert!(!h.contains(" open"), "{h}");
-    assert!(h.contains(r#"<ul class="eona-menu__list">"#));
-    assert!(h.contains(r#"<li class="eona-menu__entry">"#));
+    assert!(h.contains(r#"<ul class="eona-action-menu__list">"#));
+    assert!(h.contains(r#"<li class="eona-action-menu__entry">"#));
     assert!(
         h.contains(
-            r#"<button type="button" data-action="one" class="eona-menu__item">One</button>"#
+            r#"<button type="button" data-action="one" class="eona-action-menu__item">One</button>"#
         ),
         "{h}"
     );
     assert!(!h.contains("role=\"menu"), "{h}");
-    assert!(!h.contains("aria-pressed") && !h.contains("eona-menu__check"));
+    assert!(!h.contains("aria-pressed") && !h.contains("eona-action-menu__check"));
 }
 
 #[tokio::test]
@@ -123,15 +123,15 @@ async fn menu_kebab_end_open() {
         html! { <ActionMenu id="m" label="Row actions" toggle={MenuToggle::Kebab} align={MenuAlign::End} open=true ><ActionMenuItem label="One" action="one" /></ActionMenu> }
     })
     .await;
-    assert!(h.contains(r#"class="eona-menu eona-menu--end""#), "{h}");
+    assert!(h.contains(r#"class="eona-action-menu eona-action-menu--end""#), "{h}");
     assert!(h.contains(" open"), "{h}");
     assert!(
-        h.contains(r#"eona-menu__toggle eona-menu__toggle--kebab"#),
+        h.contains(r#"eona-action-menu__toggle eona-action-menu__toggle--kebab"#),
         "{h}"
     );
     assert!(h.contains(r#"aria-label="Row actions""#), "{h}");
     assert!(h.contains("⋮"), "{h}");
-    assert!(!h.contains("eona-menu__caret"), "{h}");
+    assert!(!h.contains("eona-action-menu__caret"), "{h}");
 }
 
 #[tokio::test]
@@ -147,7 +147,7 @@ async fn menu_item_variants() {
     })
     .await;
     assert!(
-        h.contains(r#"<a href="/v" data-action="view" class="eona-menu__item">View</a>"#),
+        h.contains(r#"<a href="/v" data-action="view" class="eona-action-menu__item">View</a>"#),
         "{h}"
     );
     assert!(!h.contains(r#"href="/e""#), "{h}");
@@ -160,12 +160,12 @@ async fn menu_item_variants() {
         "{h}"
     );
     assert_eq!(
-        h.matches(r#"<span aria-hidden="true" class="eona-menu__check">"#)
+        h.matches(r#"<span aria-hidden="true" class="eona-action-menu__check">"#)
             .count(),
         2,
         "{h}"
     );
-    assert!(h.contains("eona-menu__item eona-menu__item--danger"), "{h}");
+    assert!(h.contains("eona-action-menu__item eona-action-menu__item--danger"), "{h}");
     assert!(!h.contains("role=\"menu"), "{h}");
 }
 
@@ -226,16 +226,16 @@ fn emitted_classes_are_defined() {
         "eona-tabs__list",
         "eona-tabs__tab",
         "eona-tabs__panel",
-        "eona-menu",
-        "eona-menu--end",
-        "eona-menu__toggle",
-        "eona-menu__toggle--kebab",
-        "eona-menu__caret",
-        "eona-menu__list",
-        "eona-menu__entry",
-        "eona-menu__item",
-        "eona-menu__item--danger",
-        "eona-menu__check",
+        "eona-action-menu",
+        "eona-action-menu--end",
+        "eona-action-menu__toggle",
+        "eona-action-menu__toggle--kebab",
+        "eona-action-menu__caret",
+        "eona-action-menu__list",
+        "eona-action-menu__entry",
+        "eona-action-menu__item",
+        "eona-action-menu__item--danger",
+        "eona-action-menu__check",
         "eona-breadcrumb",
         "eona-breadcrumb__list",
         "eona-breadcrumb__item",

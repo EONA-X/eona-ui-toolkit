@@ -1,5 +1,5 @@
 {
-  "srcHash": "9e10e16a4e9b53b32cfb93b8d295a4db5fea0668123465ac96812cf82bfac9f0",
+  "srcHash": "27ef5e6bd7e9fb42da4cd6d8ceee035ff1b208c68b89e6162e429f86c191805f",
   "generatorHash": "fb25baa7933ae32fcaecc8d0ee0468adb6d34e617a847fb5316c24fe6f39e8b1",
   "dir": "packages/svelte",
   "exported": [
@@ -94,7 +94,7 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "933979878e6135790ca6f38161c3976ce5cb9319109ac2e07c9e5a3549690d49"
+      "sha256": "d82774c4775e678f2098236a0ed97ca246a8d6a4544bc3b8a69025573b8fb0e5"
     },
     {
       "path": "package.json",
@@ -106,11 +106,11 @@
     },
     {
       "path": "src/ActionMenu.svelte",
-      "sha256": "9c3e117676af09d806aad039b29fbcfc841fea0b638862d00023c2b12ab79b64"
+      "sha256": "e7ce528bf9d9c0a3335ef1641748fb98e1ff54197daa33e144895e6979531d4c"
     },
     {
       "path": "src/ActionMenuItem.svelte",
-      "sha256": "1ae595e2d5b666846c5bd351edf11ba8ee2cfa08c9ca45f3edc1f059a9bc5926"
+      "sha256": "12c204c58b7f315063d7c1525ec2dcd52f937b30a1418bca6db76f7491c4c83f"
     },
     {
       "path": "src/Alert.svelte",
@@ -450,7 +450,7 @@
     },
     {
       "path": "src/index.ts",
-      "sha256": "f0e3e25ecd5fbd2187df2d0514cb568f4114506817e630ba5c454a31a2c8b104"
+      "sha256": "888c7b83761b85a918205b9de2a322bbc5819d3257caf64cc4a2a72439c4303a"
     },
     {
       "path": "src/types.ts",

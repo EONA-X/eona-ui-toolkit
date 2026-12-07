@@ -29,58 +29,58 @@ export function ActionMenuItem($props: ActionMenuItemProps) {
     danger: $props.danger ?? false,
   };
   return (
-    <li className="eona-menu__entry">
+    <li className="eona-action-menu__entry">
       {props.danger ? props.disabled ? (
-        <button type="button" data-action={props.action} disabled className="eona-menu__item eona-menu__item--danger" aria-pressed={["checked", "unchecked"].includes(props.check) ? props.check === "unchecked" ? "false" : "true" : undefined}>
+        <button type="button" data-action={props.action} disabled className="eona-action-menu__item eona-action-menu__item--danger" aria-pressed={["checked", "unchecked"].includes(props.check) ? props.check === "unchecked" ? "false" : "true" : undefined}>
           {props.check === "checked" ? (
-            <span aria-hidden="true" className="eona-menu__check" />
+            <span aria-hidden="true" className="eona-action-menu__check" />
           ) : props.check === "unchecked" && (
-            <span aria-hidden="true" className="eona-menu__check" />
+            <span aria-hidden="true" className="eona-action-menu__check" />
           )}
           {props.label}
         </button>
       ) : props.href != null ? (
-        <a href={props.href} data-action={props.action} className="eona-menu__item eona-menu__item--danger">
+        <a href={props.href} data-action={props.action} className="eona-action-menu__item eona-action-menu__item--danger">
           {props.check === "checked" ? (
-            <span aria-hidden="true" className="eona-menu__check" />
+            <span aria-hidden="true" className="eona-action-menu__check" />
           ) : props.check === "unchecked" && (
-            <span aria-hidden="true" className="eona-menu__check" />
+            <span aria-hidden="true" className="eona-action-menu__check" />
           )}
           {props.label}
         </a>
       ) : (
-        <button type="button" data-action={props.action} className="eona-menu__item eona-menu__item--danger" aria-pressed={["checked", "unchecked"].includes(props.check) ? props.check === "unchecked" ? "false" : "true" : undefined}>
+        <button type="button" data-action={props.action} className="eona-action-menu__item eona-action-menu__item--danger" aria-pressed={["checked", "unchecked"].includes(props.check) ? props.check === "unchecked" ? "false" : "true" : undefined}>
           {props.check === "checked" ? (
-            <span aria-hidden="true" className="eona-menu__check" />
+            <span aria-hidden="true" className="eona-action-menu__check" />
           ) : props.check === "unchecked" && (
-            <span aria-hidden="true" className="eona-menu__check" />
+            <span aria-hidden="true" className="eona-action-menu__check" />
           )}
           {props.label}
         </button>
       ) : props.disabled ? (
-        <button type="button" data-action={props.action} disabled className="eona-menu__item" aria-pressed={["checked", "unchecked"].includes(props.check) ? props.check === "unchecked" ? "false" : "true" : undefined}>
+        <button type="button" data-action={props.action} disabled className="eona-action-menu__item" aria-pressed={["checked", "unchecked"].includes(props.check) ? props.check === "unchecked" ? "false" : "true" : undefined}>
           {props.check === "checked" ? (
-            <span aria-hidden="true" className="eona-menu__check" />
+            <span aria-hidden="true" className="eona-action-menu__check" />
           ) : props.check === "unchecked" && (
-            <span aria-hidden="true" className="eona-menu__check" />
+            <span aria-hidden="true" className="eona-action-menu__check" />
           )}
           {props.label}
         </button>
       ) : props.href != null ? (
-        <a href={props.href} data-action={props.action} className="eona-menu__item">
+        <a href={props.href} data-action={props.action} className="eona-action-menu__item">
           {props.check === "checked" ? (
-            <span aria-hidden="true" className="eona-menu__check" />
+            <span aria-hidden="true" className="eona-action-menu__check" />
           ) : props.check === "unchecked" && (
-            <span aria-hidden="true" className="eona-menu__check" />
+            <span aria-hidden="true" className="eona-action-menu__check" />
           )}
           {props.label}
         </a>
       ) : (
-        <button type="button" data-action={props.action} className="eona-menu__item" aria-pressed={["checked", "unchecked"].includes(props.check) ? props.check === "unchecked" ? "false" : "true" : undefined}>
+        <button type="button" data-action={props.action} className="eona-action-menu__item" aria-pressed={["checked", "unchecked"].includes(props.check) ? props.check === "unchecked" ? "false" : "true" : undefined}>
           {props.check === "checked" ? (
-            <span aria-hidden="true" className="eona-menu__check" />
+            <span aria-hidden="true" className="eona-action-menu__check" />
           ) : props.check === "unchecked" && (
-            <span aria-hidden="true" className="eona-menu__check" />
+            <span aria-hidden="true" className="eona-action-menu__check" />
           )}
           {props.label}
         </button>

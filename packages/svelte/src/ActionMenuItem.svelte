@@ -32,18 +32,18 @@
   });
 </script>
 
-<li class="eona-menu__entry"
-  >{#if p.danger}{#if p.disabled}<button type="button" data-action={p.action} disabled class="eona-menu__item eona-menu__item--danger" aria-pressed={["checked", "unchecked"].includes(p.check) ? p.check === "unchecked" ? "false" : "true" : undefined}
-    >{#if p.check === "checked"}<span aria-hidden="true" class="eona-menu__check"></span>{:else}{#if p.check === "unchecked"}<span aria-hidden="true" class="eona-menu__check"></span>{/if}{/if}{p.label}</button
-  >{:else}{#if p.href != null}<a href={p.href} data-action={p.action} class="eona-menu__item eona-menu__item--danger"
-    >{#if p.check === "checked"}<span aria-hidden="true" class="eona-menu__check"></span>{:else}{#if p.check === "unchecked"}<span aria-hidden="true" class="eona-menu__check"></span>{/if}{/if}{p.label}</a
-  >{:else}<button type="button" data-action={p.action} class="eona-menu__item eona-menu__item--danger" aria-pressed={["checked", "unchecked"].includes(p.check) ? p.check === "unchecked" ? "false" : "true" : undefined}
-    >{#if p.check === "checked"}<span aria-hidden="true" class="eona-menu__check"></span>{:else}{#if p.check === "unchecked"}<span aria-hidden="true" class="eona-menu__check"></span>{/if}{/if}{p.label}</button
-  >{/if}{/if}{:else}{#if p.disabled}<button type="button" data-action={p.action} disabled class="eona-menu__item" aria-pressed={["checked", "unchecked"].includes(p.check) ? p.check === "unchecked" ? "false" : "true" : undefined}
-    >{#if p.check === "checked"}<span aria-hidden="true" class="eona-menu__check"></span>{:else}{#if p.check === "unchecked"}<span aria-hidden="true" class="eona-menu__check"></span>{/if}{/if}{p.label}</button
-  >{:else}{#if p.href != null}<a href={p.href} data-action={p.action} class="eona-menu__item"
-    >{#if p.check === "checked"}<span aria-hidden="true" class="eona-menu__check"></span>{:else}{#if p.check === "unchecked"}<span aria-hidden="true" class="eona-menu__check"></span>{/if}{/if}{p.label}</a
-  >{:else}<button type="button" data-action={p.action} class="eona-menu__item" aria-pressed={["checked", "unchecked"].includes(p.check) ? p.check === "unchecked" ? "false" : "true" : undefined}
-    >{#if p.check === "checked"}<span aria-hidden="true" class="eona-menu__check"></span>{:else}{#if p.check === "unchecked"}<span aria-hidden="true" class="eona-menu__check"></span>{/if}{/if}{p.label}</button
+<li class="eona-action-menu__entry"
+  >{#if p.danger}{#if p.disabled}<button type="button" data-action={p.action} disabled class="eona-action-menu__item eona-action-menu__item--danger" aria-pressed={["checked", "unchecked"].includes(p.check) ? p.check === "unchecked" ? "false" : "true" : undefined}
+    >{#if p.check === "checked"}<span aria-hidden="true" class="eona-action-menu__check"></span>{:else}{#if p.check === "unchecked"}<span aria-hidden="true" class="eona-action-menu__check"></span>{/if}{/if}{p.label}</button
+  >{:else}{#if p.href != null}<a href={p.href} data-action={p.action} class="eona-action-menu__item eona-action-menu__item--danger"
+    >{#if p.check === "checked"}<span aria-hidden="true" class="eona-action-menu__check"></span>{:else}{#if p.check === "unchecked"}<span aria-hidden="true" class="eona-action-menu__check"></span>{/if}{/if}{p.label}</a
+  >{:else}<button type="button" data-action={p.action} class="eona-action-menu__item eona-action-menu__item--danger" aria-pressed={["checked", "unchecked"].includes(p.check) ? p.check === "unchecked" ? "false" : "true" : undefined}
+    >{#if p.check === "checked"}<span aria-hidden="true" class="eona-action-menu__check"></span>{:else}{#if p.check === "unchecked"}<span aria-hidden="true" class="eona-action-menu__check"></span>{/if}{/if}{p.label}</button
+  >{/if}{/if}{:else}{#if p.disabled}<button type="button" data-action={p.action} disabled class="eona-action-menu__item" aria-pressed={["checked", "unchecked"].includes(p.check) ? p.check === "unchecked" ? "false" : "true" : undefined}
+    >{#if p.check === "checked"}<span aria-hidden="true" class="eona-action-menu__check"></span>{:else}{#if p.check === "unchecked"}<span aria-hidden="true" class="eona-action-menu__check"></span>{/if}{/if}{p.label}</button
+  >{:else}{#if p.href != null}<a href={p.href} data-action={p.action} class="eona-action-menu__item"
+    >{#if p.check === "checked"}<span aria-hidden="true" class="eona-action-menu__check"></span>{:else}{#if p.check === "unchecked"}<span aria-hidden="true" class="eona-action-menu__check"></span>{/if}{/if}{p.label}</a
+  >{:else}<button type="button" data-action={p.action} class="eona-action-menu__item" aria-pressed={["checked", "unchecked"].includes(p.check) ? p.check === "unchecked" ? "false" : "true" : undefined}
+    >{#if p.check === "checked"}<span aria-hidden="true" class="eona-action-menu__check"></span>{:else}{#if p.check === "unchecked"}<span aria-hidden="true" class="eona-action-menu__check"></span>{/if}{/if}{p.label}</button
   >{/if}{/if}{/if}</li
 >
