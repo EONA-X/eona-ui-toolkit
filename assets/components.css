@@ -2251,9 +2251,10 @@ th[aria-sort="descending"] { color: var(--eona-text-primary); }
 /* Tooltip */
 .eona-tooltip { position: relative; display: inline-flex; }
 .eona-tooltip__anchor { display: inline-flex; align-items: center; gap: 4px; font: inherit; color: inherit; background: transparent; border: 0; padding: 0; margin: 0; text-align: inherit; cursor: help; }
-.eona-tooltip__bubble { position: absolute; z-index: 60; width: max-content; max-width: 280px; padding: 6px 10px; border-radius: var(--eona-radius-sm); background: var(--eona-surface-inverse); color: var(--eona-text-on-inverse); font-size: 13px; line-height: 1.35; overflow-wrap: anywhere; pointer-events: none; visibility: hidden; opacity: 0; transition: opacity .12s ease .3s; }
+.eona-tooltip__bubble { position: absolute; z-index: 60; width: max-content; max-width: 280px; padding: 6px 10px; border-radius: var(--eona-radius-sm); background: var(--eona-surface-inverse); color: var(--eona-text-on-inverse); font-size: 13px; line-height: 1.35; overflow-wrap: anywhere; visibility: hidden; opacity: 0; transition: opacity .12s ease .3s; }
 .eona-tooltip:hover .eona-tooltip__bubble, .eona-tooltip:focus-within .eona-tooltip__bubble { visibility: visible; opacity: 1; }
 .eona-tooltip[data-dismissed] .eona-tooltip__bubble { visibility: hidden; opacity: 0; }
+.eona-tooltip__bubble::before { content: ""; position: absolute; inset: -8px; }
 .eona-tooltip__bubble::after { content: ""; position: absolute; border: 5px solid transparent; }
 .eona-tooltip--top .eona-tooltip__bubble { bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); }
 .eona-tooltip--top .eona-tooltip__bubble::after { top: 100%; left: calc(50% - 5px); border-top-color: var(--eona-surface-inverse); }

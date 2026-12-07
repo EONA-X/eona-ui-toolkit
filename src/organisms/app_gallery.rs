@@ -445,6 +445,12 @@ fn app_overlay_section() -> Html {
                         </Drawer>
                     </div>
                     <div class="gallery-row">
+                        <button type="button" class="btn btn-secondary" data-drawer-toggle="gallery-drawer-overlay" aria-controls="gallery-drawer-overlay" aria-expanded="false">{ "Open drawer" }</button>
+                    </div>
+                    <Drawer id="gallery-drawer-overlay" title="Filters">
+                        <p>{ "Overlay drawer, closed until the opener is used." }</p>
+                    </Drawer>
+                    <div class="gallery-row">
                         <button type="button" class="btn btn-secondary" data-modal-open="gallery-modal" aria-controls="gallery-modal" aria-haspopup="dialog">{ "Delete asset" }</button>
                     </div>
                     <AppModal id="gallery-modal" title="Delete asset" size={ModalSize::Small}>
