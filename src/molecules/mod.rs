@@ -1,6 +1,8 @@
 mod accordion_item;
+mod action_menu;
 mod annotation;
 mod bg_check_item;
+mod breadcrumb;
 mod callout;
 mod case_card;
 mod code_tabs;
@@ -24,13 +26,18 @@ mod score_donut;
 mod section_head;
 mod shape_card;
 mod swatch;
+mod tabs;
 mod text_field;
 mod type_scale_row;
 mod usage_example;
 
 pub use accordion_item::AccordionItem;
+pub use action_menu::{
+    ActionMenu, ActionMenuItem, ActionMenuProps, MenuAlign, MenuItemCheck, MenuToggle,
+};
 pub use annotation::{OntoAnnotation, OntoAnnotationProps};
 pub use bg_check_item::BgCheckItem;
+pub use breadcrumb::{Breadcrumb, BreadcrumbItem, BreadcrumbProps};
 pub use callout::Callout;
 pub use case_card::CaseCard;
 pub use code_tabs::CodeTabs;
@@ -54,6 +61,7 @@ pub use score_donut::ScoreDonut;
 pub use section_head::SectionHead;
 pub use shape_card::ShapeCard;
 pub use swatch::{Swatch, contrast_color};
+pub use tabs::{TabItem, Tabs, TabsProps};
 pub use text_field::{TextField, TextFieldKind};
 pub use type_scale_row::TypeScaleRow;
 pub use usage_example::UsageExample;
