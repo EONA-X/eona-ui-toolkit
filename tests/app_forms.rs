@@ -68,7 +68,10 @@ async fn button_flags() {
     lacks(&s, "disabled");
     let s = render(|| html! { <Button label="a" variant={ButtonVariant::Danger} compact=true /> })
         .await;
-    has(&s, r#"class="btn btn-danger btn-compact""#);
+    has(&s, r#"class="btn btn-danger""#);
+    has(&s, r#"data-size="compact""#);
+    let s = render(|| html! { <Button label="a" /> }).await;
+    lacks(&s, "data-size");
     let s = render(|| html! { <Button label="a" action="cancel" /> }).await;
     has(&s, r#"data-action="cancel""#);
     let s = render(|| html! { <Button label="a" /> }).await;
@@ -200,25 +203,15 @@ async fn textarea_value_placement() {
 }
 
 // ---- Select ----
-fn opts() -> Vec<SelectOption> {
-    vec![
-        SelectOption {
-            value: "a".into(),
-            label: "Alpha".into(),
-            selected: true,
-            disabled: false,
-        },
-        SelectOption {
-            value: "b".into(),
-            label: "Beta".into(),
-            selected: false,
-            disabled: true,
-        },
-    ]
+fn opts() -> Html {
+    html! { <>
+        <SelectOption value="a" label="Alpha" selected=true />
+        <SelectOption value="b" label="Beta" disabled=true />
+    </> }
 }
 #[tokio::test]
 async fn select_options_and_placeholder() {
-    let s = render(|| html! { <Select id="s" name="p" options={opts()} placeholder="Pick" required=true invalid=true described_by="s-help" /> }).await;
+    let s = render(|| html! { <Select id="s" name="p" placeholder="Pick" required=true invalid=true described_by="s-help">{ opts() }</Select> }).await;
     has(&s, r#"class="eona-input eona-select""#);
     has(&s, r#"aria-invalid="true""#);
     has(&s, r#"aria-describedby="s-help""#);
@@ -232,7 +225,7 @@ async fn select_options_and_placeholder() {
         r#"<option value="a" selected="selected">Alpha</option>"#,
     );
     has(&s, r#"<option value="b" disabled="disabled">Beta</option>"#);
-    let s = render(|| html! { <Select id="s" options={Vec::new()} /> }).await;
+    let s = render(|| html! { <Select id="s" /> }).await;
     lacks(&s, "<option");
     has(&s, "</select>");
 }
@@ -327,7 +320,7 @@ async fn every_emitted_class_is_defined() {
         render(|| html! { <Button label="a" variant={ButtonVariant::Danger} compact=true /> }).await,
         render(|| html! { <FormField id="x" label="L" required=true help="h" error="e"><TextInput id="x" mono=true /></FormField> }).await,
         render(|| html! { <Textarea id="a" mono=true /> }).await,
-        render(|| html! { <Select id="s" options={opts()} /> }).await,
+        render(|| html! { <Select id="s">{ opts() }</Select> }).await,
         render(|| html! { <Checkbox id="c" label="l" /> }).await,
         render(|| html! { <Switch id="w" label="l" label_hidden=true /> }).await,
         render(|| html! { <FormSection title="t" description="d">{"x"}</FormSection> }).await,

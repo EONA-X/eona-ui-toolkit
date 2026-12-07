@@ -1726,8 +1726,8 @@ th[aria-sort="descending"] { color: var(--eona-text-primary); }
   justify-content: flex-end; font-size: 14px;
 }
 .eona-pagination__summary { margin: 0; color: var(--eona-text-muted); font-variant-numeric: tabular-nums; }
-.eona-pagination__extra:empty { display: none; }
 .eona-pagination__list { display: flex; gap: var(--eona-space-1); list-style: none; margin: 0; padding: 0; }
+.eona-pagination__edge { flex: none; }
 .eona-pagination__link {
   min-width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center;
   padding: 0 10px; border-radius: var(--eona-radius-pill);
@@ -1802,7 +1802,7 @@ th[aria-sort="descending"] { color: var(--eona-text-primary); }
 .btn-plain:hover { background: color-mix(in srgb, var(--eona-accent) 10%, transparent); text-decoration: none; }
 .btn-danger { background: var(--eona-critical); color: var(--eona-surface-raised); }
 .btn-danger:hover { filter: brightness(1.1); text-decoration: none; }
-.btn-compact { padding: 6px 14px; font-size: 13px; }
+.btn[data-size="compact"] { padding: 6px 14px; font-size: 13px; }
 .btn:disabled { opacity: .45; cursor: not-allowed; pointer-events: none; }
 .btn:focus-visible { outline: 2px solid var(--eona-accent); outline-offset: 2px; }
 

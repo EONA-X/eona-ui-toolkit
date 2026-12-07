@@ -1,9 +1,10 @@
 //! Data bundle of the application primitives (eona-x/backlog#1462, phase 0).
 
 use eona_ui_toolkit::{
-    CopyableValue, DataTable, DataTableCell, DataTableCellKind, DataTableColumn, DataTableRow,
-    DataTableSort, DataTableStatus, DescriptionItem, DescriptionLayout, DescriptionList,
-    EmptyState, Pagination, PaginationLink, COMPONENTS_CSS,
+    CopyableValue, DataTable, DataTableBody, DataTableCell, DataTableCellKind, DataTableHead,
+    DataTableHeading, DataTableRow, DataTableSort, DataTableStatus, DescriptionItem,
+    DescriptionLayout, DescriptionList, EmptyState, Pagination, PaginationItem, PaginationItemKind,
+    COMPONENTS_CSS,
 };
 use yew::prelude::*;
 
@@ -27,32 +28,15 @@ async fn render(f: fn() -> Html) -> String {
         .await
 }
 
-fn col(name: &str, sort: DataTableSort) -> DataTableColumn {
-    DataTableColumn {
-        name: name.to_owned().into(),
-        label: name.to_uppercase().into(),
-        sort,
-        numeric: false,
-        label_hidden: false,
-    }
-}
-
-fn link(label: &str, page: &str) -> PaginationLink {
-    PaginationLink {
-        label: label.to_owned().into(),
-        page: page.to_owned().into(),
-        href: None,
-        current: false,
-        disabled: false,
-    }
-}
-
 // ---------- DataTable ----------
 
 #[tokio::test]
 async fn table_default() {
     let h = render(|| {
-        html! { <DataTable columns={vec![col("a", DataTableSort::NotSortable)]}><tr><td>{"x"}</td></tr></DataTable> }
+        html! { <DataTable>
+            <DataTableHead><DataTableHeading name="a" label="A" /></DataTableHead>
+            <DataTableBody><tr><td>{"x"}</td></tr></DataTableBody>
+        </DataTable> }
     })
     .await;
     assert!(
@@ -75,12 +59,12 @@ async fn table_default() {
 #[tokio::test]
 async fn table_sort_variants() {
     let h = render(|| {
-        html! { <DataTable columns={vec![
-            col("u", DataTableSort::Unsorted),
-            col("asc", DataTableSort::Ascending),
-            col("desc", DataTableSort::Descending),
-            col("n", DataTableSort::NotSortable),
-        ]}></DataTable> }
+        html! { <DataTable><DataTableHead>
+            <DataTableHeading name="u" label="U" sort={DataTableSort::Unsorted} />
+            <DataTableHeading name="asc" label="ASC" sort={DataTableSort::Ascending} />
+            <DataTableHeading name="desc" label="DESC" sort={DataTableSort::Descending} />
+            <DataTableHeading name="n" label="N" />
+        </DataTableHead></DataTable> }
     })
     .await;
     assert!(h.contains(r#"aria-sort="none" class="eona-table__th"><button type="button" data-sort="u" class="eona-table__sort">U<span aria-hidden="true" class="eona-table__sort-icon"></span></button>"#), "{h}");
@@ -93,12 +77,10 @@ async fn table_sort_variants() {
 #[tokio::test]
 async fn table_numeric_and_hidden_label() {
     let h = render(|| {
-        let mut c = col("n", DataTableSort::NotSortable);
-        c.numeric = true;
-        let mut s = col("act", DataTableSort::Unsorted);
-        s.numeric = true;
-        s.label_hidden = true;
-        html! { <DataTable columns={vec![c, s]}></DataTable> }
+        html! { <DataTable><DataTableHead>
+            <DataTableHeading name="n" label="N" numeric=true />
+            <DataTableHeading name="act" label="ACT" sort={DataTableSort::Unsorted} numeric=true label_hidden=true />
+        </DataTableHead></DataTable> }
     })
     .await;
     assert!(
@@ -110,12 +92,17 @@ async fn table_numeric_and_hidden_label() {
         "{h}"
     );
     assert!(h.contains(r#"<span class="sr-only">ACT</span>"#), "{h}");
+    // A hidden label on a sortable column keeps the sort button around the span.
+    assert!(
+        h.contains(r#"data-sort="act" class="eona-table__sort"><span class="sr-only">ACT</span>"#),
+        "{h}"
+    );
 }
 
 #[tokio::test]
 async fn table_caption_compact() {
     let h = render(|| {
-        html! { <DataTable columns={vec![]} caption="Negotiations" compact=true></DataTable> }
+        html! { <DataTable caption="Negotiations" compact=true></DataTable> }
     })
     .await;
     assert!(
@@ -130,16 +117,10 @@ async fn table_caption_compact() {
 
 #[tokio::test]
 async fn table_status() {
-    let l = render(
-        || html! { <DataTable columns={vec![]} status={DataTableStatus::Loading}></DataTable> },
-    )
-    .await;
+    let l = render(|| html! { <DataTable status={DataTableStatus::Loading}></DataTable> }).await;
     assert!(l.contains(r#"aria-busy="true""#), "{l}");
     assert!(l.contains(r#"<p role="status" class="eona-table__status eona-table__status--loading">Loading…</p>"#), "{l}");
-    let e = render(
-        || html! { <DataTable columns={vec![]} status={DataTableStatus::Empty}></DataTable> },
-    )
-    .await;
+    let e = render(|| html! { <DataTable status={DataTableStatus::Empty}></DataTable> }).await;
     assert!(
         e.contains(
             r#"<p role="status" class="eona-table__status eona-table__status--empty">No items</p>"#
@@ -147,10 +128,12 @@ async fn table_status() {
         "{e}"
     );
     assert!(!e.contains("aria-busy"));
-    let t = render(|| html! { <DataTable columns={vec![]} status={DataTableStatus::Empty} status_text="Nothing"></DataTable> }).await;
+    let t = render(
+        || html! { <DataTable status={DataTableStatus::Empty} status_text="Nothing"></DataTable> },
+    )
+    .await;
     assert!(t.contains(">Nothing</p>") && !t.contains("No items"), "{t}");
-    let r =
-        render(|| html! { <DataTable columns={vec![]} status_text="Nothing"></DataTable> }).await;
+    let r = render(|| html! { <DataTable status_text="Nothing"></DataTable> }).await;
     assert!(
         !r.contains("role=\"status\"") && !r.contains("Nothing"),
         "{r}"
@@ -206,9 +189,10 @@ async fn cells() {
 #[tokio::test]
 async fn pagination_default_and_disabled() {
     let h = render(|| {
-        let mut prev = link("Previous", "prev");
-        prev.disabled = true;
-        html! { <Pagination summary="1 – 10" previous={prev} next={link("Next", "next")} pages={vec![]}></Pagination> }
+        html! { <Pagination summary="1 – 10">
+            <PaginationItem label="Previous" page="prev" kind={PaginationItemKind::Previous} disabled=true />
+            <PaginationItem label="Next" page="next" kind={PaginationItemKind::Next} />
+        </Pagination> }
     })
     .await;
     assert!(
@@ -216,27 +200,25 @@ async fn pagination_default_and_disabled() {
         "{h}"
     );
     assert!(h.contains(r#"<p class="eona-pagination__summary">1 – 10</p>"#));
-    assert!(h.contains(r#"<div class="eona-pagination__extra"></div>"#));
-    assert!(h.contains(r#"<li><button type="button" data-page="prev" disabled="disabled" class="eona-pagination__link eona-pagination__link--prev">Previous</button></li>"#), "{h}");
-    assert!(h.contains(r#"<li><button type="button" data-page="next" class="eona-pagination__link eona-pagination__link--next">Next</button></li>"#), "{h}");
-    assert_eq!(h.matches("<li>").count(), 2);
+    assert!(h.contains(r#"<li class="eona-pagination__edge"><button type="button" data-page="prev" disabled="disabled" class="eona-pagination__link eona-pagination__link--prev">Previous</button></li>"#), "{h}");
+    assert!(h.contains(r#"<li class="eona-pagination__edge"><button type="button" data-page="next" class="eona-pagination__link eona-pagination__link--next">Next</button></li>"#), "{h}");
+    assert_eq!(h.matches("<li").count(), 2);
 }
 
 #[tokio::test]
 async fn pagination_pages() {
     let h = render(|| {
-        let mut cur = link("2", "2");
-        cur.current = true;
-        let mut a = link("3", "3");
-        a.href = Some("?p=3".into());
-        let mut ac = link("4", "4");
-        ac.href = Some("?p=4".into());
-        ac.current = true;
-        html! { <Pagination label="Offers" summary="s" previous={link("P", "p")} next={link("N", "n")} pages={vec![cur, a, ac]}><span id="pp">{"per page"}</span></Pagination> }
+        html! { <Pagination label="Offers" summary="s">
+            <PaginationItem label="P" page="p" kind={PaginationItemKind::Previous} />
+            <PaginationItem label="2" page="2" current=true />
+            <PaginationItem label="3" page="3" href="?p=3" />
+            <PaginationItem label="4" page="4" href="?p=4" current=true />
+            <PaginationItem label="N" page="n" kind={PaginationItemKind::Next} />
+        </Pagination> }
     })
     .await;
     assert!(h.contains(r#"aria-label="Offers""#));
-    assert!(h.contains(r#"<button type="button" data-page="2" aria-current="page" class="eona-pagination__link">2</button>"#), "{h}");
+    assert!(h.contains(r#"<li><button type="button" data-page="2" aria-current="page" class="eona-pagination__link">2</button></li>"#), "{h}");
     assert!(
         h.contains(r#"<a href="?p=3" class="eona-pagination__link">3</a>"#),
         "{h}"
@@ -245,19 +227,15 @@ async fn pagination_pages() {
         h.contains(r#"<a href="?p=4" aria-current="page" class="eona-pagination__link">4</a>"#),
         "{h}"
     );
-    assert!(
-        h.contains(r#"<div class="eona-pagination__extra"><span id="pp">per page</span></div>"#)
-    );
-    assert_eq!(h.matches("<li>").count(), 5);
+    assert_eq!(h.matches("<li").count(), 5);
 }
 
 #[tokio::test]
 async fn pagination_disabled_wins_over_href() {
     let h = render(|| {
-        let mut p = link("P", "p");
-        p.disabled = true;
-        p.href = Some("/x".into());
-        html! { <Pagination summary="s" previous={p} next={link("N", "n")} pages={vec![]}></Pagination> }
+        html! { <Pagination summary="s">
+            <PaginationItem label="P" page="p" kind={PaginationItemKind::Previous} href="/x" disabled=true />
+        </Pagination> }
     })
     .await;
     assert!(!h.contains("<a "), "{h}");
@@ -327,7 +305,9 @@ async fn copyable() {
 async fn every_emitted_class_is_defined_in_components_css() {
     let pages = [
         render(|| html! {
-            <DataTable columns={vec![col("a", DataTableSort::Unsorted)]} compact=true caption="c" status={DataTableStatus::Loading}>
+            <DataTable compact=true caption="c" status={DataTableStatus::Loading}>
+                <DataTableHead><DataTableHeading name="a" label="A" sort={DataTableSort::Unsorted} /></DataTableHead>
+                <DataTableBody>
                 <DataTableRow row_id="1">
                     <DataTableCell kind={DataTableCellKind::RowHeader}>{"a"}</DataTableCell>
                     <DataTableCell kind={DataTableCellKind::Numeric}>{"a"}</DataTableCell>
@@ -335,10 +315,11 @@ async fn every_emitted_class_is_defined_in_components_css() {
                     <DataTableCell kind={DataTableCellKind::Actions}>{"a"}</DataTableCell>
                     <DataTableCell>{"a"}</DataTableCell>
                 </DataTableRow>
+                </DataTableBody>
             </DataTable>
         }).await,
-        render(|| html! { <DataTable columns={vec![]} status={DataTableStatus::Empty}></DataTable> }).await,
-        render(|| html! { <Pagination summary="s" previous={link("P", "p")} next={link("N", "n")} pages={vec![link("1", "1")]}>{"x"}</Pagination> }).await,
+        render(|| html! { <DataTable status={DataTableStatus::Empty}></DataTable> }).await,
+        render(|| html! { <Pagination summary="s"><PaginationItem label="P" page="p" kind={PaginationItemKind::Previous} /><PaginationItem label="1" page="1" /><PaginationItem label="N" page="n" kind={PaginationItemKind::Next} /></Pagination> }).await,
         render(|| html! { <DescriptionList layout={DescriptionLayout::Horizontal} compact=true><DescriptionItem term="a">{"b"}</DescriptionItem></DescriptionList> }).await,
         render(|| html! { <DescriptionList layout={DescriptionLayout::Columns}></DescriptionList> }).await,
         render(|| html! { <EmptyState title="t" body="b" icon="/i.svg" compact=true>{"x"}</EmptyState> }).await,

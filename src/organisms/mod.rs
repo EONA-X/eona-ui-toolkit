@@ -8,6 +8,7 @@ mod ontology_section;
 mod simple_footer;
 mod site_header;
 
+mod app_gallery;
 mod app_main;
 mod app_masthead;
 mod app_shell;
@@ -17,7 +18,7 @@ pub use app_masthead::{AppMasthead, AppMastheadProps};
 pub use app_shell::{AppShell, AppShellProps, ShellSidebar};
 pub use app_sidebar::{AppSidebar, AppSidebarProps};
 pub use components_gallery::ComponentsGallery;
-pub use data_table::{DataTable, DataTableColumn, DataTableProps, DataTableSort, DataTableStatus};
+pub use data_table::{DataTable, DataTableProps, DataTableStatus};
 pub use hero::{Hero, HeroVariant};
 pub use hero_filter::HeroFilter;
 pub use integration_section::IntegrationSection;

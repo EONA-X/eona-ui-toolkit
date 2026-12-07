@@ -9,7 +9,7 @@
 //! (xtask/src/parse.rs), and a generated file inside `src/` would be an input
 //! to the hash of the document that describes it.
 //!
-//! src_hash 322fbbacaa320346dec85302f8099332033211b18edaa586e265597e824b9625
+//! src_hash 2891010ae4df18199a1a986b5a951e1befc685ff124076d75b842ab8f2e6eb01
 
 /// One stack's half of a component's snippet.
 ///
@@ -54,6 +54,221 @@ pub static SNIPPETS: &[Snippet] = &[
             code: r#"<AccordionItem open title="Title">
   Children go here.
 </AccordionItem>"#,
+        },
+    },
+    Snippet {
+        component: r#"ActionMenu"#,
+        source: r#"src/molecules/action_menu.rs:49"#,
+        yew_uses: r#"use eona_ui_toolkit::{ActionMenu, MenuAlign, MenuToggle};"#,
+        yew: r#"<ActionMenu
+    align={MenuAlign::End}
+    id="example"
+    label="Label"
+    open={true}
+    toggle={MenuToggle::Kebab}
+>
+    { "Children go here." }
+</ActionMenu>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { ActionMenu } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<ActionMenu align="end" id="example" label="Label" open toggle="kebab">
+  Children go here.
+</ActionMenu>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { ActionMenu } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<ActionMenu align="end" id="example" label="Label" open toggle="kebab">
+  Children go here.
+</ActionMenu>"#,
+        },
+    },
+    Snippet {
+        component: r#"ActionMenuItem"#,
+        source: r#"src/molecules/action_menu_item.rs:42"#,
+        yew_uses: r#"use eona_ui_toolkit::{ActionMenuItem, MenuItemCheck};"#,
+        yew: r##"<ActionMenuItem
+    action="Action"
+    check={MenuItemCheck::Checked}
+    danger={true}
+    disabled={true}
+    href="#"
+    label="Label"
+/>"##,
+        svelte: StackSnippet::Available {
+            import: r#"import { ActionMenuItem } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r##"<ActionMenuItem
+  action="Action"
+  check="checked"
+  danger
+  disabled
+  href="#"
+  label="Label"
+/>"##,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { ActionMenuItem } from '@eona-x/ui-toolkit-react';"#,
+            code: r##"<ActionMenuItem
+  action="Action"
+  check="checked"
+  danger
+  disabled
+  href="#"
+  label="Label"
+/>"##,
+        },
+    },
+    Snippet {
+        component: r#"Alert"#,
+        source: r#"src/molecules/alert.rs:74"#,
+        yew_uses: r#"use eona_ui_toolkit::{Alert, AlertVariant};"#,
+        yew: r#"<Alert
+    compact={true}
+    dismiss_label="Dismiss"
+    dismissible={true}
+    title="Title"
+    variant={AlertVariant::Success}
+>
+    { "Children go here." }
+</Alert>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { Alert } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<Alert
+  compact
+  dismissLabel="Dismiss"
+  dismissible
+  title="Title"
+  variant="success"
+>
+  Children go here.
+</Alert>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { Alert } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<Alert
+  compact
+  dismissLabel="Dismiss"
+  dismissible
+  title="Title"
+  variant="success"
+>
+  Children go here.
+</Alert>"#,
+        },
+    },
+    Snippet {
+        component: r#"AppMain"#,
+        source: r#"src/organisms/app_main.rs:13"#,
+        yew_uses: r#"use eona_ui_toolkit::AppMain;"#,
+        yew: r#"<AppMain id="main">
+    { "Children go here." }
+</AppMain>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { AppMain } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<AppMain id="main">
+  Children go here.
+</AppMain>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { AppMain } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<AppMain id="main">
+  Children go here.
+</AppMain>"#,
+        },
+    },
+    Snippet {
+        component: r#"AppMasthead"#,
+        source: r#"src/organisms/app_masthead.rs:23"#,
+        yew_uses: r#"use eona_ui_toolkit::AppMasthead;"#,
+        yew: r#"<AppMasthead
+    home_href="/"
+    logo_src="logo/logo-transparent.svg"
+    product="Product"
+    sidebar_expanded={false}
+    sidebar_id="Sidebar Id"
+    toggle_label="Toggle navigation"
+>
+    { "Children go here." }
+</AppMasthead>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { AppMasthead } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<AppMasthead
+  homeHref="/"
+  logoSrc="logo/logo-transparent.svg"
+  product="Product"
+  sidebarExpanded={false}
+  sidebarId="Sidebar Id"
+  toggleLabel="Toggle navigation"
+>
+  Children go here.
+</AppMasthead>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { AppMasthead } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<AppMasthead
+  homeHref="/"
+  logoSrc="logo/logo-transparent.svg"
+  product="Product"
+  sidebarExpanded={false}
+  sidebarId="Sidebar Id"
+  toggleLabel="Toggle navigation"
+>
+  Children go here.
+</AppMasthead>"#,
+        },
+    },
+    Snippet {
+        component: r#"AppShell"#,
+        source: r#"src/organisms/app_shell.rs:41"#,
+        yew_uses: r#"use eona_ui_toolkit::{AppShell, ShellSidebar};"#,
+        yew: r#"<AppShell
+    contained={true}
+    main_id="main"
+    sidebar={ShellSidebar::Expanded}
+    skip_label="Skip to content"
+>
+    { "Children go here." }
+</AppShell>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { AppShell } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<AppShell
+  contained
+  mainId="main"
+  sidebar="expanded"
+  skipLabel="Skip to content"
+>
+  Children go here.
+</AppShell>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { AppShell } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<AppShell
+  contained
+  mainId="main"
+  sidebar="expanded"
+  skipLabel="Skip to content"
+>
+  Children go here.
+</AppShell>"#,
+        },
+    },
+    Snippet {
+        component: r#"AppSidebar"#,
+        source: r#"src/organisms/app_sidebar.rs:12"#,
+        yew_uses: r#"use eona_ui_toolkit::AppSidebar;"#,
+        yew: r#"<AppSidebar id="example">
+    { "Children go here." }
+</AppSidebar>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { AppSidebar } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<AppSidebar id="example">
+  Children go here.
+</AppSidebar>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { AppSidebar } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<AppSidebar id="example">
+  Children go here.
+</AppSidebar>"#,
         },
     },
     Snippet {
@@ -118,17 +333,64 @@ pub static SNIPPETS: &[Snippet] = &[
         },
     },
     Snippet {
+        component: r#"Breadcrumb"#,
+        source: r#"src/molecules/breadcrumb.rs:23"#,
+        yew_uses: r#"use eona_ui_toolkit::{Breadcrumb, BreadcrumbItem};"#,
+        yew: r#"<Breadcrumb
+    items={vec![BreadcrumbItem { label: "Label".into(), href: None, current: false }]}
+    label="Breadcrumb"
+/>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { Breadcrumb } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<Breadcrumb
+  items={[{ label: "Label", current: false }]}
+  label="Breadcrumb"
+/>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { Breadcrumb } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<Breadcrumb
+  items={[{ label: "Label", current: false }]}
+  label="Breadcrumb"
+/>"#,
+        },
+    },
+    Snippet {
         component: r#"Button"#,
-        source: r#"src/atoms/button.rs:30"#,
+        source: r#"src/atoms/button.rs:50"#,
         yew_uses: r#"use eona_ui_toolkit::{Button, ButtonVariant};"#,
-        yew: r##"<Button href="#" label="Label" variant={ButtonVariant::Ghost} />"##,
+        yew: r##"<Button
+    action="Action"
+    compact={true}
+    disabled={true}
+    href="#"
+    label="Label"
+    submit={true}
+    variant={ButtonVariant::Ghost}
+/>"##,
         svelte: StackSnippet::Available {
             import: r#"import { Button } from '@eona-x/ui-toolkit-svelte';"#,
-            code: r##"<Button href="#" label="Label" variant="ghost" />"##,
+            code: r##"<Button
+  action="Action"
+  compact
+  disabled
+  href="#"
+  label="Label"
+  submit
+  variant="ghost"
+/>"##,
         },
         react: StackSnippet::Available {
             import: r#"import { Button } from '@eona-x/ui-toolkit-react';"#,
-            code: r##"<Button href="#" label="Label" variant="ghost" />"##,
+            code: r##"<Button
+  action="Action"
+  compact
+  disabled
+  href="#"
+  label="Label"
+  submit
+  variant="ghost"
+/>"##,
         },
     },
     Snippet {
@@ -157,6 +419,44 @@ pub static SNIPPETS: &[Snippet] = &[
         react: StackSnippet::Available {
             import: r#"import { CaseCard } from '@eona-x/ui-toolkit-react';"#,
             code: r##"<CaseCard href="#" tag="Tag" title="Title" />"##,
+        },
+    },
+    Snippet {
+        component: r#"Checkbox"#,
+        source: r#"src/atoms/checkbox.rs:22"#,
+        yew_uses: r#"use eona_ui_toolkit::Checkbox;"#,
+        yew: r#"<Checkbox
+    checked={true}
+    described_by="Described By"
+    disabled={true}
+    id="example"
+    label="Label"
+    name="Name"
+    value="An annotation value"
+/>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { Checkbox } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<Checkbox
+  checked
+  describedBy="Described By"
+  disabled
+  id="example"
+  label="Label"
+  name="Name"
+  value="An annotation value"
+/>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { Checkbox } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<Checkbox
+  checked
+  describedBy="Described By"
+  disabled
+  id="example"
+  label="Label"
+  name="Name"
+  value="An annotation value"
+/>"#,
         },
     },
     Snippet {
@@ -225,6 +525,38 @@ pub static SNIPPETS: &[Snippet] = &[
         },
     },
     Snippet {
+        component: r#"CopyableValue"#,
+        source: r#"src/atoms/copyable_value.rs:19"#,
+        yew_uses: r#"use eona_ui_toolkit::CopyableValue;"#,
+        yew: r#"<CopyableValue
+    copy_label="Copy"
+    copyable={false}
+    label="Label"
+    truncate={false}
+    value="An annotation value"
+/>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { CopyableValue } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<CopyableValue
+  copyLabel="Copy"
+  copyable={false}
+  label="Label"
+  truncate={false}
+  value="An annotation value"
+/>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { CopyableValue } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<CopyableValue
+  copyLabel="Copy"
+  copyable={false}
+  label="Label"
+  truncate={false}
+  value="An annotation value"
+/>"#,
+        },
+    },
+    Snippet {
         component: r#"CubeMetricTile"#,
         source: r#"src/charts/cube_metric.rs:26"#,
         yew_uses: r#"use eona_ui_toolkit::charts::cube_metric::CubeMetricTile;"#,
@@ -262,6 +594,153 @@ pub static SNIPPETS: &[Snippet] = &[
             why: r#"not in the React package — data-driven chart: parses JSON-LD and renders in the browser via WebAssembly"#,
             disposition: r#"Svelte: CubeChart from @eona-x/ui-toolkit-svelte/wasm; React: not planned (eona-x/backlog#1219)"#,
             tracked_by: r#"eona-x/backlog#1219"#,
+        },
+    },
+    Snippet {
+        component: r#"DataTable"#,
+        source: r#"src/organisms/data_table.rs:31"#,
+        yew_uses: r#"use eona_ui_toolkit::{DataTable, DataTableStatus};"#,
+        yew: r#"<DataTable
+    caption="Caption"
+    compact={true}
+    status={DataTableStatus::Loading}
+    status_text="Status Text"
+>
+    { "Children go here." }
+</DataTable>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { DataTable } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<DataTable
+  caption="Caption"
+  compact
+  status="loading"
+  statusText="Status Text"
+>
+  Children go here.
+</DataTable>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { DataTable } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<DataTable
+  caption="Caption"
+  compact
+  status="loading"
+  statusText="Status Text"
+>
+  Children go here.
+</DataTable>"#,
+        },
+    },
+    Snippet {
+        component: r#"DataTableBody"#,
+        source: r#"src/atoms/data_table_body.rs:12"#,
+        yew_uses: r#"use eona_ui_toolkit::DataTableBody;"#,
+        yew: r#"<DataTableBody>
+    { "Children go here." }
+</DataTableBody>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { DataTableBody } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<DataTableBody>
+  Children go here.
+</DataTableBody>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { DataTableBody } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<DataTableBody>
+  Children go here.
+</DataTableBody>"#,
+        },
+    },
+    Snippet {
+        component: r#"DataTableCell"#,
+        source: r#"src/atoms/data_table_cell.rs:36"#,
+        yew_uses: r#"use eona_ui_toolkit::{DataTableCell, DataTableCellKind};"#,
+        yew: r#"<DataTableCell kind={DataTableCellKind::Numeric} label="Label">
+    { "Children go here." }
+</DataTableCell>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { DataTableCell } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<DataTableCell kind="numeric" label="Label">
+  Children go here.
+</DataTableCell>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { DataTableCell } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<DataTableCell kind="numeric" label="Label">
+  Children go here.
+</DataTableCell>"#,
+        },
+    },
+    Snippet {
+        component: r#"DataTableHead"#,
+        source: r#"src/atoms/data_table_head.rs:12"#,
+        yew_uses: r#"use eona_ui_toolkit::DataTableHead;"#,
+        yew: r#"<DataTableHead>
+    { "Children go here." }
+</DataTableHead>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { DataTableHead } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<DataTableHead>
+  Children go here.
+</DataTableHead>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { DataTableHead } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<DataTableHead>
+  Children go here.
+</DataTableHead>"#,
+        },
+    },
+    Snippet {
+        component: r#"DataTableHeading"#,
+        source: r#"src/atoms/data_table_heading.rs:37"#,
+        yew_uses: r#"use eona_ui_toolkit::{DataTableHeading, DataTableSort};"#,
+        yew: r#"<DataTableHeading
+    label="Label"
+    label_hidden={true}
+    name="Name"
+    numeric={true}
+    sort={DataTableSort::Unsorted}
+/>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { DataTableHeading } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<DataTableHeading
+  label="Label"
+  labelHidden
+  name="Name"
+  numeric
+  sort="unsorted"
+/>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { DataTableHeading } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<DataTableHeading
+  label="Label"
+  labelHidden
+  name="Name"
+  numeric
+  sort="unsorted"
+/>"#,
+        },
+    },
+    Snippet {
+        component: r#"DataTableRow"#,
+        source: r#"src/atoms/data_table_row.rs:13"#,
+        yew_uses: r#"use eona_ui_toolkit::DataTableRow;"#,
+        yew: r#"<DataTableRow row_id="Row Id">
+    { "Children go here." }
+</DataTableRow>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { DataTableRow } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<DataTableRow rowId="Row Id">
+  Children go here.
+</DataTableRow>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { DataTableRow } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<DataTableRow rowId="Row Id">
+  Children go here.
+</DataTableRow>"#,
         },
     },
     Snippet {
@@ -368,6 +847,66 @@ use eona_ui_toolkit::demo::DemoPage;"#,
         },
     },
     Snippet {
+        component: r#"DescriptionItem"#,
+        source: r#"src/atoms/description_item.rs:11"#,
+        yew_uses: r#"use eona_ui_toolkit::DescriptionItem;"#,
+        yew: r#"<DescriptionItem term="Term">
+    { "Children go here." }
+</DescriptionItem>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { DescriptionItem } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<DescriptionItem term="Term">
+  Children go here.
+</DescriptionItem>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { DescriptionItem } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<DescriptionItem term="Term">
+  Children go here.
+</DescriptionItem>"#,
+        },
+    },
+    Snippet {
+        component: r#"DescriptionList"#,
+        source: r#"src/molecules/description_list.rs:35"#,
+        yew_uses: r#"use eona_ui_toolkit::{DescriptionLayout, DescriptionList};"#,
+        yew: r#"<DescriptionList compact={true} layout={DescriptionLayout::Horizontal}>
+    { "Children go here." }
+</DescriptionList>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { DescriptionList } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<DescriptionList compact layout="horizontal">
+  Children go here.
+</DescriptionList>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { DescriptionList } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<DescriptionList compact layout="horizontal">
+  Children go here.
+</DescriptionList>"#,
+        },
+    },
+    Snippet {
+        component: r#"EmptyState"#,
+        source: r#"src/molecules/empty_state.rs:19"#,
+        yew_uses: r#"use eona_ui_toolkit::EmptyState;"#,
+        yew: r#"<EmptyState body="Body" compact={true} icon="✓" title="Title">
+    { "Children go here." }
+</EmptyState>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { EmptyState } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<EmptyState body="Body" compact icon="✓" title="Title">
+  Children go here.
+</EmptyState>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { EmptyState } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<EmptyState body="Body" compact icon="✓" title="Title">
+  Children go here.
+</EmptyState>"#,
+        },
+    },
+    Snippet {
         component: r#"EvolutionBadge"#,
         source: r#"src/atoms/evolution_badge.rs:23"#,
         yew_uses: r#"use eona_ui_toolkit::EvolutionBadge;
@@ -380,6 +919,72 @@ use eona_ui_toolkit::chart::Trend;"#,
         react: StackSnippet::Available {
             import: r#"import { EvolutionBadge } from '@eona-x/ui-toolkit-react';"#,
             code: r#"<EvolutionBadge trend="up" value="An annotation value" />"#,
+        },
+    },
+    Snippet {
+        component: r#"FormActions"#,
+        source: r#"src/molecules/form_actions.rs:28"#,
+        yew_uses: r#"use eona_ui_toolkit::{FormActions, FormActionsAlign};"#,
+        yew: r#"<FormActions align={FormActionsAlign::End}>
+    { "Children go here." }
+</FormActions>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { FormActions } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<FormActions align="end">
+  Children go here.
+</FormActions>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { FormActions } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<FormActions align="end">
+  Children go here.
+</FormActions>"#,
+        },
+    },
+    Snippet {
+        component: r#"FormField"#,
+        source: r#"src/molecules/form_field.rs:25"#,
+        yew_uses: r#"use eona_ui_toolkit::FormField;"#,
+        yew: r#"<FormField
+    error="Error"
+    help="Help"
+    id="example"
+    label="Label"
+    required={true}
+>
+    { "Children go here." }
+</FormField>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { FormField } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<FormField error="Error" help="Help" id="example" label="Label" required>
+  Children go here.
+</FormField>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { FormField } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<FormField error="Error" help="Help" id="example" label="Label" required>
+  Children go here.
+</FormField>"#,
+        },
+    },
+    Snippet {
+        component: r#"FormSection"#,
+        source: r#"src/molecules/form_section.rs:14"#,
+        yew_uses: r#"use eona_ui_toolkit::FormSection;"#,
+        yew: r#"<FormSection description="Description" title="Title">
+    { "Children go here." }
+</FormSection>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { FormSection } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<FormSection description="Description" title="Title">
+  Children go here.
+</FormSection>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { FormSection } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<FormSection description="Description" title="Title">
+  Children go here.
+</FormSection>"#,
         },
     },
     Snippet {
@@ -697,6 +1302,81 @@ use eona_ui_toolkit::ontology::LiteralValue;"#,
         },
     },
     Snippet {
+        component: r#"PageHeader"#,
+        source: r#"src/molecules/page_header.rs:14"#,
+        yew_uses: r#"use eona_ui_toolkit::PageHeader;"#,
+        yew: r#"<PageHeader description="Description" title="Title">
+    { "Children go here." }
+</PageHeader>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { PageHeader } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<PageHeader description="Description" title="Title">
+  Children go here.
+</PageHeader>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { PageHeader } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<PageHeader description="Description" title="Title">
+  Children go here.
+</PageHeader>"#,
+        },
+    },
+    Snippet {
+        component: r#"Pagination"#,
+        source: r#"src/molecules/pagination.rs:18"#,
+        yew_uses: r#"use eona_ui_toolkit::Pagination;"#,
+        yew: r#"<Pagination label="Pagination" summary="Summary">
+    { "Children go here." }
+</Pagination>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { Pagination } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<Pagination label="Pagination" summary="Summary">
+  Children go here.
+</Pagination>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { Pagination } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<Pagination label="Pagination" summary="Summary">
+  Children go here.
+</Pagination>"#,
+        },
+    },
+    Snippet {
+        component: r#"PaginationItem"#,
+        source: r#"src/molecules/pagination_item.rs:30"#,
+        yew_uses: r#"use eona_ui_toolkit::{PaginationItem, PaginationItemKind};"#,
+        yew: r##"<PaginationItem
+    current={true}
+    disabled={true}
+    href="#"
+    kind={PaginationItemKind::Previous}
+    label="Label"
+    page="Page"
+/>"##,
+        svelte: StackSnippet::Available {
+            import: r#"import { PaginationItem } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r##"<PaginationItem
+  current
+  disabled
+  href="#"
+  kind="previous"
+  label="Label"
+  page="Page"
+/>"##,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { PaginationItem } from '@eona-x/ui-toolkit-react';"#,
+            code: r##"<PaginationItem
+  current
+  disabled
+  href="#"
+  kind="previous"
+  label="Label"
+  page="Page"
+/>"##,
+        },
+    },
+    Snippet {
         component: r#"PaletteGroup"#,
         source: r#"src/molecules/palette_group.rs:43"#,
         yew_uses: r#"use eona_ui_toolkit::{ColorSpec, PaletteGroup};"#,
@@ -921,6 +1601,69 @@ use eona_ui_toolkit::chart::ScoreBand;"#,
         },
     },
     Snippet {
+        component: r#"Select"#,
+        source: r#"src/atoms/select.rs:28"#,
+        yew_uses: r#"use eona_ui_toolkit::Select;"#,
+        yew: r#"<Select
+    described_by="Described By"
+    disabled={true}
+    id="example"
+    invalid={true}
+    name="Name"
+    placeholder="Placeholder"
+    required={true}
+>
+    { "Children go here." }
+</Select>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { Select } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<Select
+  describedBy="Described By"
+  disabled
+  id="example"
+  invalid
+  name="Name"
+  placeholder="Placeholder"
+  required
+>
+  Children go here.
+</Select>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { Select } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<Select
+  describedBy="Described By"
+  disabled
+  id="example"
+  invalid
+  name="Name"
+  placeholder="Placeholder"
+  required
+>
+  Children go here.
+</Select>"#,
+        },
+    },
+    Snippet {
+        component: r#"SelectOption"#,
+        source: r#"src/atoms/select_option.rs:15"#,
+        yew_uses: r#"use eona_ui_toolkit::SelectOption;"#,
+        yew: r#"<SelectOption
+    disabled={true}
+    label="Label"
+    selected={true}
+    value="An annotation value"
+/>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { SelectOption } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<SelectOption disabled label="Label" selected value="An annotation value" />"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { SelectOption } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<SelectOption disabled label="Label" selected value="An annotation value" />"#,
+        },
+    },
+    Snippet {
         component: r#"ShapeCard"#,
         source: r#"src/molecules/shape_card.rs:12"#,
         yew_uses: r#"use eona_ui_toolkit::ShapeCard;
@@ -943,6 +1686,60 @@ use yew::prelude::*;"#,
   description="Description"
   title="Title"
 />"#,
+        },
+    },
+    Snippet {
+        component: r#"SidebarNav"#,
+        source: r#"src/molecules/sidebar_nav.rs:12"#,
+        yew_uses: r#"use eona_ui_toolkit::SidebarNav;"#,
+        yew: r#"<SidebarNav label="Main navigation">
+    { "Children go here." }
+</SidebarNav>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { SidebarNav } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<SidebarNav label="Main navigation">
+  Children go here.
+</SidebarNav>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { SidebarNav } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<SidebarNav label="Main navigation">
+  Children go here.
+</SidebarNav>"#,
+        },
+    },
+    Snippet {
+        component: r#"SidebarNavGroup"#,
+        source: r#"src/molecules/sidebar_nav_group.rs:13"#,
+        yew_uses: r#"use eona_ui_toolkit::SidebarNavGroup;"#,
+        yew: r#"<SidebarNavGroup title="Title">
+    { "Children go here." }
+</SidebarNavGroup>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { SidebarNavGroup } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<SidebarNavGroup title="Title">
+  Children go here.
+</SidebarNavGroup>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { SidebarNavGroup } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<SidebarNavGroup title="Title">
+  Children go here.
+</SidebarNavGroup>"#,
+        },
+    },
+    Snippet {
+        component: r#"SidebarNavItem"#,
+        source: r#"src/atoms/sidebar_nav_item.rs:16"#,
+        yew_uses: r#"use eona_ui_toolkit::SidebarNavItem;"#,
+        yew: r##"<SidebarNavItem active={true} href="#" icon="✓" label="Label" />"##,
+        svelte: StackSnippet::Available {
+            import: r#"import { SidebarNavItem } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r##"<SidebarNavItem active href="#" icon="✓" label="Label" />"##,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { SidebarNavItem } from '@eona-x/ui-toolkit-react';"#,
+            code: r##"<SidebarNavItem active href="#" icon="✓" label="Label" />"##,
         },
     },
     Snippet {
@@ -986,6 +1783,37 @@ use yew::prelude::*;"#,
         },
     },
     Snippet {
+        component: r#"Skeleton"#,
+        source: r#"src/atoms/skeleton.rs:51"#,
+        yew_uses: r#"use eona_ui_toolkit::{Skeleton, SkeletonShape, SkeletonWidth};"#,
+        yew: r#"<Skeleton
+    shape={SkeletonShape::Block}
+    width={SkeletonWidth::ThreeQuarters}
+/>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { Skeleton } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<Skeleton shape="block" width="three-quarters" />"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { Skeleton } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<Skeleton shape="block" width="three-quarters" />"#,
+        },
+    },
+    Snippet {
+        component: r#"Spinner"#,
+        source: r#"src/atoms/spinner.rs:30"#,
+        yew_uses: r#"use eona_ui_toolkit::{Spinner, SpinnerSize};"#,
+        yew: r#"<Spinner label="Loading…" size={SpinnerSize::Small} />"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { Spinner } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<Spinner label="Loading…" size="small" />"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { Spinner } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<Spinner label="Loading…" size="small" />"#,
+        },
+    },
+    Snippet {
         component: r#"StackedBarChart"#,
         source: r#"src/charts/stacked.rs:22"#,
         yew_uses: r#"use eona_ui_toolkit::charts::stacked::StackedBarChart;"#,
@@ -998,6 +1826,20 @@ use yew::prelude::*;"#,
             why: r#"not in the React package — data-driven chart: parses JSON-LD and renders in the browser via WebAssembly"#,
             disposition: r#"Svelte: CubeChart from @eona-x/ui-toolkit-svelte/wasm; React: not planned (eona-x/backlog#1219)"#,
             tracked_by: r#"eona-x/backlog#1219"#,
+        },
+    },
+    Snippet {
+        component: r#"StatusLabel"#,
+        source: r#"src/atoms/status_label.rs:53"#,
+        yew_uses: r#"use eona_ui_toolkit::{StatusLabel, StatusTone};"#,
+        yew: r#"<StatusLabel compact={true} label="Label" tone={StatusTone::Info} />"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { StatusLabel } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<StatusLabel compact label="Label" tone="info" />"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { StatusLabel } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<StatusLabel compact label="Label" tone="info" />"#,
         },
     },
     Snippet {
@@ -1030,6 +1872,96 @@ use yew::prelude::*;"#,
   usage="Primary brand colour"
   variants="Variants"
 />"##,
+        },
+    },
+    Snippet {
+        component: r#"Switch"#,
+        source: r#"src/atoms/switch.rs:23"#,
+        yew_uses: r#"use eona_ui_toolkit::Switch;"#,
+        yew: r#"<Switch
+    checked={true}
+    described_by="Described By"
+    disabled={true}
+    id="example"
+    label="Label"
+    label_hidden={true}
+    name="Name"
+/>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { Switch } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<Switch
+  checked
+  describedBy="Described By"
+  disabled
+  id="example"
+  label="Label"
+  labelHidden
+  name="Name"
+/>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { Switch } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<Switch
+  checked
+  describedBy="Described By"
+  disabled
+  id="example"
+  label="Label"
+  labelHidden
+  name="Name"
+/>"#,
+        },
+    },
+    Snippet {
+        component: r#"TabPanel"#,
+        source: r#"src/atoms/tab_panel.rs:19"#,
+        yew_uses: r#"use eona_ui_toolkit::TabPanel;"#,
+        yew: r#"<TabPanel selected={true} tab="Tab" tabs_id="Tabs Id">
+    { "Children go here." }
+</TabPanel>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { TabPanel } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<TabPanel selected tab="Tab" tabsId="Tabs Id">
+  Children go here.
+</TabPanel>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { TabPanel } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<TabPanel selected tab="Tab" tabsId="Tabs Id">
+  Children go here.
+</TabPanel>"#,
+        },
+    },
+    Snippet {
+        component: r#"Tabs"#,
+        source: r#"src/molecules/tabs.rs:30"#,
+        yew_uses: r#"use eona_ui_toolkit::{TabItem, Tabs};"#,
+        yew: r#"<Tabs
+    id="example"
+    label="Label"
+    tabs={vec![TabItem { name: "Name".into(), label: "Label".into(), selected: false, disabled: false }]}
+>
+    { "Children go here." }
+</Tabs>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { Tabs } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<Tabs
+  id="example"
+  label="Label"
+  tabs={[{ name: "Name", label: "Label", selected: false, disabled: false }]}
+>
+  Children go here.
+</Tabs>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { Tabs } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<Tabs
+  id="example"
+  label="Label"
+  tabs={[{ name: "Name", label: "Label", selected: false, disabled: false }]}
+>
+  Children go here.
+</Tabs>"#,
         },
     },
     Snippet {
@@ -1073,6 +2005,205 @@ use yew::prelude::*;"#,
   label="Label"
   placeholder="Placeholder"
 />"#,
+        },
+    },
+    Snippet {
+        component: r#"TextInput"#,
+        source: r#"src/atoms/text_input.rs:60"#,
+        yew_uses: r#"use eona_ui_toolkit::{TextInput, TextInputKind};"#,
+        yew: r#"<TextInput
+    described_by="Described By"
+    disabled={true}
+    id="example"
+    invalid={true}
+    kind={TextInputKind::Email}
+    mono={true}
+    name="Name"
+    placeholder="Placeholder"
+    readonly={true}
+    required={true}
+    value="An annotation value"
+/>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { TextInput } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<TextInput
+  describedBy="Described By"
+  disabled
+  id="example"
+  invalid
+  kind="email"
+  mono
+  name="Name"
+  placeholder="Placeholder"
+  readonly
+  required
+  value="An annotation value"
+/>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { TextInput } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<TextInput
+  describedBy="Described By"
+  disabled
+  id="example"
+  invalid
+  kind="email"
+  mono
+  name="Name"
+  placeholder="Placeholder"
+  readonly
+  required
+  value="An annotation value"
+/>"#,
+        },
+    },
+    Snippet {
+        component: r#"Textarea"#,
+        source: r#"src/atoms/textarea.rs:32"#,
+        yew_uses: r#"use eona_ui_toolkit::Textarea;"#,
+        yew: r#"<Textarea
+    described_by="Described By"
+    disabled={true}
+    id="example"
+    invalid={true}
+    mono={true}
+    name="Name"
+    placeholder="Placeholder"
+    readonly={true}
+    required={true}
+    value="An annotation value"
+/>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { Textarea } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<Textarea
+  describedBy="Described By"
+  disabled
+  id="example"
+  invalid
+  mono
+  name="Name"
+  placeholder="Placeholder"
+  readonly
+  required
+  value="An annotation value"
+/>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { Textarea } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<Textarea
+  describedBy="Described By"
+  disabled
+  id="example"
+  invalid
+  mono
+  name="Name"
+  placeholder="Placeholder"
+  readonly
+  required
+  value="An annotation value"
+/>"#,
+        },
+    },
+    Snippet {
+        component: r#"Toast"#,
+        source: r#"src/molecules/toast.rs:22"#,
+        yew_uses: r#"use eona_ui_toolkit::{AlertVariant, Toast};"#,
+        yew: r#"<Toast
+    dismiss_label="Dismiss"
+    dismissible={false}
+    id="example"
+    title="Title"
+    variant={AlertVariant::Success}
+>
+    { "Children go here." }
+</Toast>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { Toast } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<Toast
+  dismissLabel="Dismiss"
+  dismissible={false}
+  id="example"
+  title="Title"
+  variant="success"
+>
+  Children go here.
+</Toast>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { Toast } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<Toast
+  dismissLabel="Dismiss"
+  dismissible={false}
+  id="example"
+  title="Title"
+  variant="success"
+>
+  Children go here.
+</Toast>"#,
+        },
+    },
+    Snippet {
+        component: r#"ToastStack"#,
+        source: r#"src/molecules/toast_stack.rs:54"#,
+        yew_uses: r#"use eona_ui_toolkit::{ToastPosition, ToastStack};"#,
+        yew: r#"<ToastStack
+    inline={true}
+    label="Notifications"
+    position={ToastPosition::BottomEnd}
+>
+    { "Children go here." }
+</ToastStack>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { ToastStack } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<ToastStack inline label="Notifications" position="bottom-end">
+  Children go here.
+</ToastStack>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { ToastStack } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<ToastStack inline label="Notifications" position="bottom-end">
+  Children go here.
+</ToastStack>"#,
+        },
+    },
+    Snippet {
+        component: r#"Toolbar"#,
+        source: r#"src/molecules/toolbar.rs:14"#,
+        yew_uses: r#"use eona_ui_toolkit::Toolbar;"#,
+        yew: r#"<Toolbar label="Label">
+    { "Children go here." }
+</Toolbar>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { Toolbar } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<Toolbar label="Label">
+  Children go here.
+</Toolbar>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { Toolbar } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<Toolbar label="Label">
+  Children go here.
+</Toolbar>"#,
+        },
+    },
+    Snippet {
+        component: r#"ToolbarGroup"#,
+        source: r#"src/molecules/toolbar_group.rs:28"#,
+        yew_uses: r#"use eona_ui_toolkit::{ToolbarAlign, ToolbarGroup};"#,
+        yew: r#"<ToolbarGroup align={ToolbarAlign::End}>
+    { "Children go here." }
+</ToolbarGroup>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { ToolbarGroup } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<ToolbarGroup align="end">
+  Children go here.
+</ToolbarGroup>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { ToolbarGroup } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<ToolbarGroup align="end">
+  Children go here.
+</ToolbarGroup>"#,
         },
     },
     Snippet {

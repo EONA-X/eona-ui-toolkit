@@ -402,7 +402,17 @@ fn style_object(entries: &[StyleEntry]) -> String {
         })
         .collect::<Vec<_>>()
         .join(", ");
-    format!("{{ {body} }}")
+    // React's `CSSProperties` has no index signature, so a custom property
+    // (`--eona-icon`) needs a cast or `tsc` rejects the object literal.
+    let custom = entries.iter().any(|e| match e {
+        StyleEntry::Prop { key, .. } => key.starts_with("--"),
+        StyleEntry::Spread { props, .. } => props.iter().any(|(k, _)| k.starts_with("--")),
+    });
+    if custom {
+        format!("({{ {body} }} as import('react').CSSProperties)")
+    } else {
+        format!("{{ {body} }}")
+    }
 }
 
 pub(crate) fn template(frags: &[Frag]) -> String {
@@ -788,11 +798,30 @@ enum Piece {
     Ref(usize),
 }
 
+/// The fragment context a markup string must be parsed in. In a `body` context
+/// the HTML parser silently drops table-part tags (`<tr>`, `<td>`, `<thead>`
+/// ...), so a component whose root is one (`DataTableRow`) would come out as
+/// its children with no element around them.
+fn fragment_context(html: &str) -> html5ever::LocalName {
+    let tag: String = html
+        .trim_start()
+        .strip_prefix('<')
+        .map(|r| r.chars().take_while(|c| c.is_ascii_alphanumeric()).collect())
+        .unwrap_or_default();
+    match tag.to_ascii_lowercase().as_str() {
+        "tr" => local_name!("tbody"),
+        "td" | "th" => local_name!("tr"),
+        "thead" | "tbody" | "tfoot" | "caption" | "colgroup" => local_name!("table"),
+        "col" => local_name!("colgroup"),
+        _ => local_name!("body"),
+    }
+}
+
 fn parse_html(html: &str, component: &str, cell: &str) -> Result<Vec<Node>> {
     let dom = parse_fragment(
         RcDom::default(),
         ParseOpts::default(),
-        QualName::new(None, ns!(html), local_name!("body")),
+        QualName::new(None, ns!(html), fragment_context(html)),
         vec![],
     )
     .one(html.to_string());
@@ -2405,7 +2434,8 @@ mod tests {
         let tsx = jsx.to_tsx();
         // src/atoms/button.rs renders an <a> when `href` is Some and a <button>
         // otherwise, so the split has to be at the root, not inside it.
-        assert!(tsx.starts_with("{props.href != null ? ("), "{tsx}");
+        // The matrix is the full cross product (160 cells), so every
+        // combination of variant, size, action and link/button is its own arm.
         assert!(tsx.contains("<a"), "{tsx}");
         assert!(tsx.contains("<button"), "{tsx}");
         assert!(tsx.contains("props.variant === \"ghost\""), "{tsx}");
@@ -2467,6 +2497,21 @@ mod tests {
     }
 
     #[test]
+    fn a_custom_property_in_a_style_object_is_cast_for_tsc() {
+        let entries = vec![StyleEntry::Prop {
+            key: "--eona-icon".into(),
+            value: AttrValue::Expr("props.icon".into()),
+        }];
+        let tsx = AttrValue::Style(entries).to_tsx();
+        assert_eq!(tsx, "{({ \"--eona-icon\": props.icon } as import('react').CSSProperties)}");
+        let plain = AttrValue::Style(vec![StyleEntry::Prop {
+            key: "position".into(),
+            value: AttrValue::Lit("relative".into()),
+        }]);
+        assert_eq!(plain.to_tsx(), "{{ \"position\": \"relative\" }}");
+    }
+
+    #[test]
     fn accordion_item_turns_a_boolean_attribute_back_into_a_prop() {
         let Some(jsx) = splice_one("AccordionItem") else { return };
         let tsx = jsx.to_tsx();
@@ -2513,11 +2558,28 @@ mod tests {
         // 38 in scope minus the four the gate quarantined: Swatch,
         // DatasetCard, PaletteGroup, and OntoAnnotation
         // (src/molecules/annotation.rs:24 shortens the datatype IRI).
-        assert_eq!(report.components.len(), 34, "unexpected number of spliced components");
+        assert_eq!(report.components.len(), 84, "unexpected number of spliced components");
         for (name, jsx) in &report.components {
             let tsx = jsx.to_tsx();
             assert!(!tsx.contains('\u{E000}'), "{name}: a sentinel survived into the output");
             assert!(!tsx.contains("data-eona-slot"), "{name}: a slot marker survived");
+        }
+    }
+
+    #[test]
+    fn table_part_roots_survive_parsing() {
+        for (html, tag) in [
+            ("<tr><td>x</td></tr>", "tr"),
+            ("<td>x</td>", "td"),
+            ("<th scope=\"col\">x</th>", "th"),
+            ("<thead><tr><th>x</th></tr></thead>", "thead"),
+            ("<tbody></tbody>", "tbody"),
+        ] {
+            let nodes = parse_html(html, "T", "base").unwrap();
+            match &nodes[0] {
+                Node::Elem(e) => assert_eq!(e.tag, tag, "{html}"),
+                other => panic!("{html}: parsed to {other:?}"),
+            }
         }
     }
 

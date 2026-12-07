@@ -1,6 +1,7 @@
 mod accordion_item;
 mod alert;
 mod action_menu;
+mod action_menu_item;
 mod annotation;
 mod bg_check_item;
 mod breadcrumb;
@@ -23,6 +24,7 @@ mod mvo_card;
 mod nav_dropdown;
 mod news_card;
 mod pagination;
+mod pagination_item;
 mod palette_group;
 mod personality_card;
 mod pillar_card;
@@ -47,9 +49,8 @@ mod toolbar;
 mod toolbar_group;
 pub use accordion_item::AccordionItem;
 pub use alert::{Alert, AlertProps, AlertVariant};
-pub use action_menu::{
-    ActionMenu, ActionMenuItem, ActionMenuProps, MenuAlign, MenuItemCheck, MenuToggle,
-};
+pub use action_menu::{ActionMenu, ActionMenuProps, MenuAlign, MenuToggle};
+pub use action_menu_item::{ActionMenuItem, ActionMenuItemProps, MenuItemCheck};
 pub use annotation::{OntoAnnotation, OntoAnnotationProps};
 pub use bg_check_item::BgCheckItem;
 pub use breadcrumb::{Breadcrumb, BreadcrumbItem, BreadcrumbProps};
@@ -72,7 +73,8 @@ pub use mvo_card::MvoCard;
 pub use nav_dropdown::NavDropdown;
 pub use news_card::NewsCard;
 pub use page_header::{PageHeader, PageHeaderProps};
-pub use pagination::{Pagination, PaginationLink, PaginationProps};
+pub use pagination::{Pagination, PaginationProps};
+pub use pagination_item::{PaginationItem, PaginationItemKind, PaginationItemProps};
 pub use palette_group::{ColorSpec, PaletteGroup};
 pub use personality_card::PersonalityCard;
 pub use pillar_card::PillarCard;

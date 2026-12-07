@@ -25,40 +25,6 @@ impl MenuAlign {
     }
 }
 
-/// Check state of an item. `None` renders no check box and no `aria-pressed`.
-#[derive(Clone, Copy, PartialEq)]
-pub enum MenuItemCheck {
-    None,
-    Checked,
-    Unchecked,
-}
-
-impl MenuItemCheck {
-    fn pressed(self) -> Option<&'static str> {
-        match self {
-            MenuItemCheck::None => None,
-            MenuItemCheck::Checked => Some("true"),
-            MenuItemCheck::Unchecked => Some("false"),
-        }
-    }
-    fn has_box(self) -> bool {
-        !matches!(self, MenuItemCheck::None)
-    }
-}
-
-/// One entry of [`ActionMenu`].
-#[derive(Clone, PartialEq)]
-pub struct ActionMenuItem {
-    pub label: AttrValue,
-    /// Value of `data-action`, resolved by the host.
-    pub action: AttrValue,
-    /// Renders a link when set and the item is not disabled.
-    pub href: Option<AttrValue>,
-    pub check: MenuItemCheck,
-    pub disabled: bool,
-    pub danger: bool,
-}
-
 /// A disclosure menu on `details`/`summary`. It carries no `role="menu"`: that
 /// would require arrow-key handling, and this works without JavaScript. The
 /// host removes `open` on outside click, Escape or item activation.
@@ -67,13 +33,16 @@ pub struct ActionMenuProps {
     pub id: AttrValue,
     /// Toggle text (`Label`) or its accessible name (`Kebab`).
     pub label: AttrValue,
-    pub items: Vec<ActionMenuItem>,
     #[prop_or(MenuToggle::Label)]
     pub toggle: MenuToggle,
     #[prop_or(MenuAlign::Start)]
     pub align: MenuAlign,
     #[prop_or(false)]
     pub open: bool,
+    /// [`crate::ActionMenuItem`]s. Items are children, not a list prop, so the
+    /// React/Svelte generator keeps every structural axis in a small matrix.
+    #[prop_or_default]
+    pub children: Children,
 }
 
 #[function_component(ActionMenu)]
@@ -94,25 +63,7 @@ pub fn action_menu(props: &ActionMenuProps) -> Html {
     html! {
         <details class={props.align.class()} id={props.id.clone()} open={props.open}>
             { summary }
-            <ul class="eona-menu__list">
-                { for props.items.iter().map(|i| {
-                    let class = if i.danger { "eona-menu__item eona-menu__item--danger" } else { "eona-menu__item" };
-                    let check = if i.check.has_box() {
-                        html! { <span class="eona-menu__check" aria-hidden="true"></span> }
-                    } else {
-                        html! {}
-                    };
-                    let inner = match (&i.href, i.disabled) {
-                        (Some(href), false) => html! {
-                            <a class={class} href={href.clone()} data-action={i.action.clone()}>{ check }{ i.label.clone() }</a>
-                        },
-                        _ => html! {
-                            <button type="button" class={class} data-action={i.action.clone()} disabled={i.disabled} aria-pressed={i.check.pressed()}>{ check }{ i.label.clone() }</button>
-                        },
-                    };
-                    html! { <li class="eona-menu__entry">{ inner }</li> }
-                }) }
-            </ul>
+            <ul class="eona-menu__list">{ for props.children.iter() }</ul>
         </details>
     }
 }

@@ -54,11 +54,11 @@
   ><div class="code-block code-tabs"
     ><div class="code-block-bar"
       ><div role="tablist" aria-label="Stack" hidden class="code-tabs-list"
-        ><button type="button" role="tab" id={`${p.id}-tab-yew`} aria-controls={`${p.id}-panel-yew`} aria-selected="true" tabindex={0} data-stack="yew" class="code-tabs-tab"
+        ><button type="button" role="tab" id={`${p.id}-tab-yew`} aria-controls={`${p.id}-panel-yew`} aria-selected="true" tabindex="0" data-stack="yew" class="code-tabs-tab"
           >YEW</button
-        ><button type="button" role="tab" id={`${p.id}-tab-svelte`} aria-controls={`${p.id}-panel-svelte`} aria-selected="false" tabindex={-1} data-stack="svelte" class="code-tabs-tab"
+        ><button type="button" role="tab" id={`${p.id}-tab-svelte`} aria-controls={`${p.id}-panel-svelte`} aria-selected="false" tabindex="-1" data-stack="svelte" class="code-tabs-tab"
           >SVELTE</button
-        ><button type="button" role="tab" id={`${p.id}-tab-react`} aria-controls={`${p.id}-panel-react`} aria-selected="false" tabindex={-1} data-stack="react" class="code-tabs-tab"
+        ><button type="button" role="tab" id={`${p.id}-tab-react`} aria-controls={`${p.id}-panel-react`} aria-selected="false" tabindex="-1" data-stack="react" class="code-tabs-tab"
           >REACT</button
         ></div
       ><span class="code-block-lang code-tabs-lang"

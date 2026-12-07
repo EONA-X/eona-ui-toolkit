@@ -48,16 +48,17 @@ pub struct ButtonProps {
 
 #[function_component(Button)]
 pub fn button(props: &ButtonProps) -> Html {
-    let class = classes!(
-        props.variant.class(),
-        props.compact.then_some("btn-compact")
-    );
+    // Variant and size are separate attributes: the React/Svelte generator
+    // renders one cell per axis value and cannot compose two axes written into
+    // the same `class` string (it would silently drop one of them).
+    let class = props.variant.class();
+    let size = props.compact.then_some("compact");
     match &props.href {
         Some(href) => html! {
-            <a class={class} href={href.clone()} data-action={props.action.clone()}>{ &props.label }</a>
+            <a class={class} href={href.clone()} data-size={size} data-action={props.action.clone()}>{ &props.label }</a>
         },
         None => html! {
-            <button class={class} type={if props.submit { "submit" } else { "button" }} disabled={props.disabled} data-action={props.action.clone()}>{ &props.label }</button>
+            <button class={class} data-size={size} type={if props.submit { "submit" } else { "button" }} disabled={props.disabled} data-action={props.action.clone()}>{ &props.label }</button>
         },
     }
 }

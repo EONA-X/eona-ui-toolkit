@@ -82,7 +82,15 @@ const MAX_NEST_DEPTH: usize = 4;
 /// Per-component ceiling on emitted cells. Past this the enumerator drops the
 /// full cross product for a one-factor-at-a-time design, which still covers
 /// every single axis value but loses interactions between axes — and says so.
-pub const MAX_CELLS_PER_COMPONENT: usize = 128;
+///
+/// 192, not 128: `Button` (5 variants x href x disabled x submit x compact x
+/// action = 160) mixes a tag swap with attribute axes, and the splicer turns a
+/// one-factor-at-a-time matrix of that shape into a branch per axis that
+/// silently drops the variant (a compact danger button came out primary).
+/// Components whose axes decide their structure must stay under this cap, which
+/// is why list props with per-item axes (`Select` options, table columns,
+/// menu items, pages) are children built from small item components.
+pub const MAX_CELLS_PER_COMPONENT: usize = 192;
 
 // ---------------------------------------------------------------- paths
 

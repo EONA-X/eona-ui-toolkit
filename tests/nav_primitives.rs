@@ -1,7 +1,7 @@
 //! Nav bundle (eona-x/backlog#1462): Tabs, TabPanel, ActionMenu, Breadcrumb.
 use eona_ui_toolkit::{
-    ActionMenu, ActionMenuItem, Breadcrumb, BreadcrumbItem, COMPONENTS_CSS, MenuAlign,
-    MenuItemCheck, MenuToggle, TabItem, TabPanel, Tabs,
+    ActionMenu, ActionMenuItem, Breadcrumb, BreadcrumbItem, MenuAlign, MenuItemCheck, MenuToggle,
+    TabItem, TabPanel, Tabs, COMPONENTS_CSS,
 };
 use yew::prelude::*;
 
@@ -33,17 +33,6 @@ fn tab(name: &str, selected: bool, disabled: bool) -> TabItem {
         label: name.to_uppercase().into(),
         selected,
         disabled,
-    }
-}
-
-fn item(label: &str, action: &str) -> ActionMenuItem {
-    ActionMenuItem {
-        label: label.to_owned().into(),
-        action: action.to_owned().into(),
-        href: None,
-        check: MenuItemCheck::None,
-        disabled: false,
-        danger: false,
     }
 }
 
@@ -105,7 +94,7 @@ async fn tab_panel_default_is_hidden() {
 #[tokio::test]
 async fn menu_label_default() {
     let h = render(|| {
-        html! { <ActionMenu id="m" label="Filter" items={vec![item("One", "one")]} /> }
+        html! { <ActionMenu id="m" label="Filter" ><ActionMenuItem label="One" action="one" /></ActionMenu> }
     })
     .await;
     assert!(h.contains(r#"<details id="m" class="eona-menu">"#), "{h}");
@@ -131,7 +120,7 @@ async fn menu_label_default() {
 #[tokio::test]
 async fn menu_kebab_end_open() {
     let h = render(|| {
-        html! { <ActionMenu id="m" label="Row actions" toggle={MenuToggle::Kebab} align={MenuAlign::End} open=true items={vec![item("One", "one")]} /> }
+        html! { <ActionMenu id="m" label="Row actions" toggle={MenuToggle::Kebab} align={MenuAlign::End} open=true ><ActionMenuItem label="One" action="one" /></ActionMenu> }
     })
     .await;
     assert!(h.contains(r#"class="eona-menu eona-menu--end""#), "{h}");
@@ -148,18 +137,13 @@ async fn menu_kebab_end_open() {
 #[tokio::test]
 async fn menu_item_variants() {
     let h = render(|| {
-        let mut link = item("View", "view");
-        link.href = Some("/v".into());
-        let mut dis_link = item("Edit", "edit");
-        dis_link.href = Some("/e".into());
-        dis_link.disabled = true;
-        let mut checked = item("C", "c");
-        checked.check = MenuItemCheck::Checked;
-        let mut unchecked = item("U", "u");
-        unchecked.check = MenuItemCheck::Unchecked;
-        let mut danger = item("Del", "del");
-        danger.danger = true;
-        html! { <ActionMenu id="m" label="L" items={vec![link, dis_link, checked, unchecked, danger]} /> }
+        html! { <ActionMenu id="m" label="L">
+            <ActionMenuItem label="View" action="view" href="/v" />
+            <ActionMenuItem label="Edit" action="edit" href="/e" disabled=true />
+            <ActionMenuItem label="C" action="c" check={MenuItemCheck::Checked} />
+            <ActionMenuItem label="U" action="u" check={MenuItemCheck::Unchecked} />
+            <ActionMenuItem label="Del" action="del" danger=true />
+        </ActionMenu> }
     })
     .await;
     assert!(
