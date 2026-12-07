@@ -618,11 +618,11 @@ mod tests {
     #[test]
     fn counts_match_the_crate() {
         let collected = collect(&root()).unwrap();
-        assert_eq!(collected.components.len(), 96, "#1462 app primitives +45: every #[function_component] in src/**/*.rs");
-        assert_eq!(collected.props_structs.len(), 93, "every #[derive(Properties)] struct");
+        assert_eq!(collected.components.len(), 99, "#1462 app primitives +45, #1463 +3: every #[function_component] in src/**/*.rs");
+        assert_eq!(collected.props_structs.len(), 96, "every #[derive(Properties)] struct");
 
         let toolkit = parse(&root()).unwrap();
-        assert_eq!(toolkit.components.len(), 96);
+        assert_eq!(toolkit.components.len(), 99);
         assert_eq!(
             toolkit.components.iter().filter(|c| c.tier == Tier::Interactive).count(),
             0,
@@ -640,7 +640,7 @@ mod tests {
                 .filter_map(|c| c.props_ty.clone())
                 .collect::<BTreeSet<_>>()
                 .len(),
-            93,
+            96,
             "each Properties struct backs exactly one component"
         );
         assert!(toolkit.components.iter().all(|c| matches!(c.status, Status::Ok)));

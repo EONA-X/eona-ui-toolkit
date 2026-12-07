@@ -2301,3 +2301,40 @@ th[aria-sort="descending"] { color: var(--eona-text-primary); }
   .eona-tooltip__bubble { transition: none; }
 }
 /* ==== /app:overlay ==== */
+
+/* ==== app:progress (eona-x/backlog#1463) ==== */
+.eona-stepper { display: flex; list-style: none; margin: 0; padding: 0; }
+.eona-stepper__step { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--eona-space-2); padding-right: var(--eona-space-3); }
+.eona-stepper__step::after { content: ""; position: absolute; top: 11px; left: 32px; right: 8px; height: 2px; background: var(--eona-border-subtle); }
+.eona-stepper__step:last-child::after { display: none; }
+.eona-stepper__step--success::after { background: var(--eona-success); }
+.eona-stepper__marker { flex: none; width: 24px; height: 24px; box-sizing: border-box; border-radius: var(--eona-radius-pill); border: 2px solid var(--eona-border-strong); background: var(--eona-surface-raised); color: var(--eona-text-muted); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: var(--eona-weight-bold); line-height: 1; }
+.eona-stepper__step--current .eona-stepper__marker { border-color: var(--eona-accent); background: var(--eona-accent); box-shadow: inset 0 0 0 4px var(--eona-surface-raised); }
+.eona-stepper__step--success .eona-stepper__marker { background: var(--eona-success); border-color: var(--eona-success); color: var(--eona-navy); }
+.eona-stepper__step--warning .eona-stepper__marker { background: var(--eona-warning); border-color: var(--eona-warning); color: var(--eona-navy); }
+.eona-stepper__step--danger .eona-stepper__marker { background: var(--eona-critical); border-color: var(--eona-critical); color: var(--eona-surface-raised); }
+.eona-stepper__text { min-width: 0; }
+.eona-stepper__title { margin: 0; font-size: 14px; font-weight: var(--eona-weight-medium); color: var(--eona-text-primary); }
+.eona-stepper__step--pending .eona-stepper__title { color: var(--eona-text-muted); }
+.eona-stepper__step--current .eona-stepper__title { font-weight: var(--eona-weight-semibold); }
+.eona-stepper__description { margin: 2px 0 0; font-size: 13px; color: var(--eona-text-muted); }
+.eona-stepper--vertical { flex-direction: column; }
+.eona-stepper--vertical .eona-stepper__step { flex-direction: row; padding: 0 0 var(--eona-space-4); gap: var(--eona-space-3); }
+.eona-stepper--vertical .eona-stepper__step::after { top: 28px; bottom: 4px; left: 11px; right: auto; width: 2px; height: auto; }
+@media (max-width: 720px) {
+  .eona-stepper { flex-direction: column; }
+  .eona-stepper .eona-stepper__step { flex-direction: row; padding: 0 0 var(--eona-space-4); gap: var(--eona-space-3); }
+  .eona-stepper .eona-stepper__step::after { top: 28px; bottom: 4px; left: 11px; right: auto; width: 2px; height: auto; }
+}
+.eona-search { display: flex; align-items: center; gap: var(--eona-space-2); width: 100%; }
+.eona-search__field { position: relative; flex: 1 1 auto; min-width: 0; }
+.eona-search__icon { position: absolute; left: 14px; top: 50%; width: 14px; height: 14px; margin-top: -9px; box-sizing: border-box; border: 2px solid currentColor; border-radius: var(--eona-radius-pill); color: var(--eona-text-muted); pointer-events: none; }
+.eona-search__icon::after { content: ""; position: absolute; right: -5px; bottom: -6px; width: 2px; height: 7px; background: currentColor; transform: rotate(-45deg); }
+.eona-search__input { padding-left: 38px; padding-right: 38px; }
+.eona-search__input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+.eona-search__clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: var(--eona-radius-pill); background: transparent; color: var(--eona-text-muted); cursor: pointer; font-size: 13px; }
+.eona-search__clear:hover { background: color-mix(in srgb, var(--eona-accent) 10%, transparent); }
+.eona-search__input:placeholder-shown ~ .eona-search__clear, .eona-search__input:disabled ~ .eona-search__clear { display: none; }
+.eona-search__clear:focus-visible { outline: 2px solid var(--eona-accent); outline-offset: 2px; }
+.eona-search .btn { flex: none; }
+/* ==== /app:progress ==== */
