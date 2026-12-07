@@ -6,6 +6,7 @@ mod annotation;
 mod bg_check_item;
 mod breadcrumb;
 mod callout;
+mod card;
 mod case_card;
 mod code_tabs;
 mod dataset_card;
@@ -55,6 +56,9 @@ pub use annotation::{OntoAnnotation, OntoAnnotationProps};
 pub use bg_check_item::BgCheckItem;
 pub use breadcrumb::{Breadcrumb, BreadcrumbItem, BreadcrumbProps};
 pub use callout::Callout;
+pub use card::{
+    Card, CardBody, CardBodyProps, CardHeader, CardHeaderProps, CardProps, HeadingLevel,
+};
 pub use case_card::CaseCard;
 pub use code_tabs::CodeTabs;
 pub use dataset_card::{DatasetCard, dataset_initial};

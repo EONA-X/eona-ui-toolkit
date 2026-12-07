@@ -1,7 +1,7 @@
 {
   "abiVersion": 1,
-  "srcHash": "2891010ae4df18199a1a986b5a951e1befc685ff124076d75b842ab8f2e6eb01",
-  "generatorHash": "b39f0703d46f980fcaf0d85b88128efb3cf07da3078b5c5b0557035f0c6ef86b",
+  "srcHash": "9e10e16a4e9b53b32cfb93b8d295a4db5fea0668123465ac96812cf82bfac9f0",
+  "generatorHash": "fb25baa7933ae32fcaecc8d0ee0468adb6d34e617a847fb5316c24fe6f39e8b1",
   "components": [
     {
       "name": "AccordionItem",
@@ -246,7 +246,7 @@
       "name": "AppMasthead",
       "status": "ok",
       "tier": "presentational",
-      "source": "src/organisms/app_masthead.rs:23",
+      "source": "src/organisms/app_masthead.rs:26",
       "cells": 4,
       "props": [
         {
@@ -255,7 +255,7 @@
           "ts": "ReactNode",
           "optional": false,
           "default": "default-trait",
-          "source": "src/organisms/app_masthead.rs:19"
+          "source": "src/organisms/app_masthead.rs:22"
         },
         {
           "name": "home_href",
@@ -291,9 +291,9 @@
           "ts": "boolean",
           "optional": false,
           "default": "expr",
-          "expr": "true",
-          "defaultTs": "true",
-          "source": "src/organisms/app_masthead.rs:14"
+          "expr": "false",
+          "defaultTs": "false",
+          "source": "src/organisms/app_masthead.rs:17"
         },
         {
           "name": "sidebar_id",
@@ -311,7 +311,7 @@
           "default": "expr",
           "expr": "AttrValue::from(\"Toggle navigation\")",
           "defaultTs": "\"Toggle navigation\"",
-          "source": "src/organisms/app_masthead.rs:16"
+          "source": "src/organisms/app_masthead.rs:19"
         }
       ]
     },
@@ -319,7 +319,7 @@
       "name": "AppShell",
       "status": "ok",
       "tier": "presentational",
-      "source": "src/organisms/app_shell.rs:41",
+      "source": "src/organisms/app_shell.rs:45",
       "cells": 6,
       "props": [
         {
@@ -619,6 +619,74 @@
           "optional": false,
           "default": "required",
           "source": "src/molecules/callout.rs:7"
+        }
+      ]
+    },
+    {
+      "name": "Card",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/molecules/card.rs:24",
+      "cells": 1,
+      "props": [
+        {
+          "name": "children",
+          "rust": "Children",
+          "ts": "ReactNode",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/molecules/card.rs:17"
+        }
+      ]
+    },
+    {
+      "name": "CardBody",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/molecules/card.rs:63",
+      "cells": 1,
+      "props": [
+        {
+          "name": "children",
+          "rust": "Children",
+          "ts": "ReactNode",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/molecules/card.rs:59"
+        }
+      ]
+    },
+    {
+      "name": "CardHeader",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/molecules/card.rs:39",
+      "cells": 5,
+      "props": [
+        {
+          "name": "children",
+          "rust": "Children",
+          "ts": "ReactNode",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/molecules/card.rs:35"
+        },
+        {
+          "name": "level",
+          "rust": "HeadingLevel",
+          "ts": "\"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\"",
+          "optional": false,
+          "default": "expr",
+          "expr": "HeadingLevel::H3",
+          "source": "src/molecules/card.rs:32"
+        },
+        {
+          "name": "title",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/molecules/card.rs:30"
         }
       ]
     },
@@ -1400,8 +1468,8 @@
       "name": "EmptyState",
       "status": "ok",
       "tier": "presentational",
-      "source": "src/molecules/empty_state.rs:19",
-      "cells": 8,
+      "source": "src/molecules/empty_state.rs:23",
+      "cells": 40,
       "props": [
         {
           "name": "body",
@@ -1409,7 +1477,7 @@
           "ts": "string | undefined",
           "optional": true,
           "default": "default-trait",
-          "source": "src/molecules/empty_state.rs:7"
+          "source": "src/molecules/empty_state.rs:8"
         },
         {
           "name": "children",
@@ -1417,7 +1485,7 @@
           "ts": "ReactNode",
           "optional": false,
           "default": "default-trait",
-          "source": "src/molecules/empty_state.rs:15"
+          "source": "src/molecules/empty_state.rs:19"
         },
         {
           "name": "compact",
@@ -1425,7 +1493,7 @@
           "ts": "boolean",
           "optional": false,
           "default": "default-trait",
-          "source": "src/molecules/empty_state.rs:12"
+          "source": "src/molecules/empty_state.rs:13"
         },
         {
           "name": "icon",
@@ -1433,7 +1501,16 @@
           "ts": "string | undefined",
           "optional": true,
           "default": "default-trait",
-          "source": "src/molecules/empty_state.rs:10"
+          "source": "src/molecules/empty_state.rs:11"
+        },
+        {
+          "name": "level",
+          "rust": "HeadingLevel",
+          "ts": "\"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\"",
+          "optional": false,
+          "default": "expr",
+          "expr": "HeadingLevel::H2",
+          "source": "src/molecules/empty_state.rs:16"
         },
         {
           "name": "title",
@@ -1441,7 +1518,7 @@
           "ts": "string",
           "optional": false,
           "default": "required",
-          "source": "src/molecules/empty_state.rs:5"
+          "source": "src/molecules/empty_state.rs:6"
         }
       ]
     },
@@ -3332,7 +3409,7 @@
       "name": "Textarea",
       "status": "ok",
       "tier": "presentational",
-      "source": "src/atoms/textarea.rs:32",
+      "source": "src/atoms/textarea.rs:31",
       "cells": 9,
       "props": [
         {
@@ -3341,7 +3418,7 @@
           "ts": "string | undefined",
           "optional": true,
           "default": "default-trait",
-          "source": "src/atoms/textarea.rs:25"
+          "source": "src/atoms/textarea.rs:24"
         },
         {
           "name": "disabled",
@@ -3349,7 +3426,7 @@
           "ts": "boolean",
           "optional": false,
           "default": "default-trait",
-          "source": "src/atoms/textarea.rs:19"
+          "source": "src/atoms/textarea.rs:18"
         },
         {
           "name": "id",
@@ -3365,7 +3442,7 @@
           "ts": "boolean",
           "optional": false,
           "default": "default-trait",
-          "source": "src/atoms/textarea.rs:23"
+          "source": "src/atoms/textarea.rs:22"
         },
         {
           "name": "mono",
@@ -3373,7 +3450,7 @@
           "ts": "boolean",
           "optional": false,
           "default": "default-trait",
-          "source": "src/atoms/textarea.rs:27"
+          "source": "src/atoms/textarea.rs:26"
         },
         {
           "name": "name",
@@ -3389,7 +3466,7 @@
           "ts": "string | undefined",
           "optional": true,
           "default": "default-trait",
-          "source": "src/atoms/textarea.rs:15"
+          "source": "src/atoms/textarea.rs:14"
         },
         {
           "name": "readonly",
@@ -3397,7 +3474,7 @@
           "ts": "boolean",
           "optional": false,
           "default": "default-trait",
-          "source": "src/atoms/textarea.rs:21"
+          "source": "src/atoms/textarea.rs:20"
         },
         {
           "name": "required",
@@ -3405,7 +3482,7 @@
           "ts": "boolean",
           "optional": false,
           "default": "default-trait",
-          "source": "src/atoms/textarea.rs:17"
+          "source": "src/atoms/textarea.rs:16"
         },
         {
           "name": "value",
@@ -3413,7 +3490,7 @@
           "ts": "string",
           "optional": false,
           "default": "default-trait",
-          "source": "src/atoms/textarea.rs:13"
+          "source": "src/atoms/textarea.rs:12"
         }
       ]
     },
@@ -3483,7 +3560,7 @@
       "name": "ToastStack",
       "status": "ok",
       "tier": "presentational",
-      "source": "src/molecules/toast_stack.rs:54",
+      "source": "src/molecules/toast_stack.rs:56",
       "cells": 8,
       "props": [
         {
@@ -3852,6 +3929,18 @@
       "union": [
         "\"start\"",
         "\"end\""
+      ]
+    },
+    {
+      "name": "HeadingLevel",
+      "source": "src/molecules/card.rs:5",
+      "kind": "enum",
+      "union": [
+        "\"h2\"",
+        "\"h3\"",
+        "\"h4\"",
+        "\"h5\"",
+        "\"h6\""
       ]
     },
     {

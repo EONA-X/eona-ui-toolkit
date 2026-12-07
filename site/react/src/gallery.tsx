@@ -17,6 +17,9 @@ import {
   Breadcrumb,
   Button,
   Callout,
+  Card,
+  CardBody,
+  CardHeader,
   CaseCard,
   Checkbox,
   CodeBlock,
@@ -161,14 +164,14 @@ export const entries: Entry[] = [
   },
   {
     name: "AppMasthead",
-    source: "src/organisms/app_masthead.rs:23",
-    code: "import { AppMasthead } from '@eona-x/ui-toolkit-react';\n\n<AppMasthead\n  homeHref=\"/\"\n  logoSrc=\"logo/logo-transparent.svg\"\n  product=\"Product\"\n  sidebarExpanded={false}\n  sidebarId=\"Sidebar Id\"\n  toggleLabel=\"Toggle navigation\"\n>\n  Children go here.\n</AppMasthead>",
+    source: "src/organisms/app_masthead.rs:26",
+    code: "import { AppMasthead } from '@eona-x/ui-toolkit-react';\n\n<AppMasthead\n  homeHref=\"/\"\n  logoSrc=\"logo/logo-transparent.svg\"\n  product=\"Product\"\n  sidebarExpanded\n  sidebarId=\"Sidebar Id\"\n  toggleLabel=\"Toggle navigation\"\n>\n  Children go here.\n</AppMasthead>",
     element: (
       <AppMasthead
         homeHref="/"
         logoSrc="logo/logo-transparent.svg"
         product="Product"
-        sidebarExpanded={false}
+        sidebarExpanded
         sidebarId="Sidebar Id"
         toggleLabel="Toggle navigation"
       >
@@ -178,7 +181,7 @@ export const entries: Entry[] = [
   },
   {
     name: "AppShell",
-    source: "src/organisms/app_shell.rs:41",
+    source: "src/organisms/app_shell.rs:45",
     code: "import { AppShell } from '@eona-x/ui-toolkit-react';\n\n<AppShell\n  contained\n  mainId=\"main\"\n  sidebar=\"expanded\"\n  skipLabel=\"Skip to content\"\n>\n  Children go here.\n</AppShell>",
     element: (
       <AppShell
@@ -256,6 +259,36 @@ export const entries: Entry[] = [
     code: "import { Callout } from '@eona-x/ui-toolkit-react';\n\n<Callout english=\"English\" french=\"French\" label=\"Label\" />",
     element: (
       <Callout english="English" french="French" label="Label" />
+    ),
+  },
+  {
+    name: "Card",
+    source: "src/molecules/card.rs:24",
+    code: "import { Card } from '@eona-x/ui-toolkit-react';\n\n<Card>\n  Children go here.\n</Card>",
+    element: (
+      <Card>
+        Children go here.
+      </Card>
+    ),
+  },
+  {
+    name: "CardBody",
+    source: "src/molecules/card.rs:63",
+    code: "import { CardBody } from '@eona-x/ui-toolkit-react';\n\n<CardBody>\n  Children go here.\n</CardBody>",
+    element: (
+      <CardBody>
+        Children go here.
+      </CardBody>
+    ),
+  },
+  {
+    name: "CardHeader",
+    source: "src/molecules/card.rs:39",
+    code: "import { CardHeader } from '@eona-x/ui-toolkit-react';\n\n<CardHeader level=\"h2\" title=\"Title\">\n  Children go here.\n</CardHeader>",
+    element: (
+      <CardHeader level="h2" title="Title">
+        Children go here.
+      </CardHeader>
     ),
   },
   {
@@ -444,10 +477,10 @@ export const entries: Entry[] = [
   },
   {
     name: "EmptyState",
-    source: "src/molecules/empty_state.rs:19",
-    code: "import { EmptyState } from '@eona-x/ui-toolkit-react';\n\n<EmptyState body=\"Body\" compact icon=\"✓\" title=\"Title\">\n  Children go here.\n</EmptyState>",
+    source: "src/molecules/empty_state.rs:23",
+    code: "import { EmptyState } from '@eona-x/ui-toolkit-react';\n\n<EmptyState body=\"Body\" compact icon=\"✓\" level=\"h3\" title=\"Title\">\n  Children go here.\n</EmptyState>",
     element: (
-      <EmptyState body="Body" compact icon="✓" title="Title">
+      <EmptyState body="Body" compact icon="✓" level="h3" title="Title">
         Children go here.
       </EmptyState>
     ),
@@ -968,7 +1001,7 @@ export const entries: Entry[] = [
   },
   {
     name: "Textarea",
-    source: "src/atoms/textarea.rs:32",
+    source: "src/atoms/textarea.rs:31",
     code: "import { Textarea } from '@eona-x/ui-toolkit-react';\n\n<Textarea\n  describedBy=\"Described By\"\n  disabled\n  id=\"example\"\n  invalid\n  mono\n  name=\"Name\"\n  placeholder=\"Placeholder\"\n  readonly\n  required\n  value=\"An annotation value\"\n/>",
     element: (
       <Textarea
@@ -1003,7 +1036,7 @@ export const entries: Entry[] = [
   },
   {
     name: "ToastStack",
-    source: "src/molecules/toast_stack.rs:54",
+    source: "src/molecules/toast_stack.rs:56",
     code: "import { ToastStack } from '@eona-x/ui-toolkit-react';\n\n<ToastStack inline label=\"Notifications\" position=\"bottom-end\">\n  Children go here.\n</ToastStack>",
     element: (
       <ToastStack inline label="Notifications" position="bottom-end">

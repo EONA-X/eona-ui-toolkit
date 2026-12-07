@@ -35,8 +35,12 @@ pub struct AppShellProps {
     pub children: Children,
 }
 
-/// Application frame: masthead, sidebar and main grid. Hosts toggle the sidebar
-/// by flipping `data-sidebar` (see `data-shell-toggle` on [`crate::AppMasthead`]).
+/// Application frame: masthead, sidebar and main grid.
+///
+/// Toggle contract: a click on `[data-shell-toggle="<sidebar id>"]` makes the host
+/// flip `data-sidebar` on `.eona-shell` between `expanded` and `collapsed`, and set
+/// `aria-expanded` on the toggle to match. `auto` is the initial state only; the
+/// masthead's default `aria-expanded="false"` agrees with it on narrow screens.
 #[function_component(AppShell)]
 pub fn app_shell(props: &AppShellProps) -> Html {
     let class = if props.contained {

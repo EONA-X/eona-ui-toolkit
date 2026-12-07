@@ -728,9 +728,20 @@ fn numeric_attr(name: &str, value: AttrValue) -> AttrValue {
     }
 }
 
+/// State attributes of `<input>`/`<textarea>`. The toolkit renders initial
+/// state and leaves change handling to the host, so React gets the uncontrolled
+/// spelling; `checked`/`value` would make the field read-only without `onChange`.
+const UNCONTROLLED_ATTRS: &[(&str, &str)] =
+    &[("checked", "defaultChecked"), ("value", "defaultValue")];
+
 fn react_attr(name: &str, svg: bool, component: &str, tag: &str) -> Result<String> {
     if name.starts_with("aria-") || name.starts_with("data-") {
         return Ok(name.to_string());
+    }
+    if let Some((_, react)) = UNCONTROLLED_ATTRS.iter().find(|(h, _)| *h == name) {
+        if matches!(tag, "input" | "textarea") {
+            return Ok((*react).to_string());
+        }
     }
     if svg {
         if let Some((_, react)) = SVG_ATTR_MAP.iter().find(|(h, _)| *h == name) {
@@ -764,6 +775,9 @@ pub fn html_attr(react: &str, svg: bool) -> Result<String> {
         if let Some(h) = hits.iter().find(|h| h.contains('-')).or(hits.first()) {
             return Ok((*h).to_string());
         }
+    }
+    if let Some((html, _)) = UNCONTROLLED_ATTRS.iter().find(|(_, r)| *r == react) {
+        return Ok((*html).to_string());
     }
     if let Some((html, _)) = ATTR_MAP.iter().find(|(_, r)| *r == react) {
         return Ok((*html).to_string());
@@ -2350,6 +2364,18 @@ mod tests {
         assert_eq!(react_attr("stroke-width", true, "T", "line").unwrap(), "strokeWidth");
         let err = react_attr("onclick", false, "T", "button").unwrap_err();
         assert!(err.to_string().contains("no React spelling"), "{err}");
+    }
+
+    #[test]
+    fn form_state_is_uncontrolled_in_react() {
+        // `checked={false}` makes React treat the input as controlled with no
+        // onChange: the box snaps back after every click.
+        assert_eq!(react_attr("checked", false, "T", "input").unwrap(), "defaultChecked");
+        assert_eq!(react_attr("value", false, "T", "input").unwrap(), "defaultValue");
+        assert_eq!(react_attr("value", false, "T", "textarea").unwrap(), "defaultValue");
+        assert_eq!(react_attr("value", false, "T", "option").unwrap(), "value");
+        assert_eq!(html_attr("defaultChecked", false).unwrap(), "checked");
+        assert_eq!(html_attr("defaultValue", false).unwrap(), "value");
     }
 
         /// The two defects a differential render found in this hand-written helper,

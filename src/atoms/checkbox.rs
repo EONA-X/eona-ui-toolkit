@@ -8,7 +8,7 @@ pub struct CheckboxProps {
     pub name: Option<AttrValue>,
     #[prop_or_default]
     pub value: Option<AttrValue>,
-    /// Initial state. React and Svelte hosts own the change handling when they set it.
+    /// Initial state. React renders it as `defaultChecked`, so the box stays toggleable.
     #[prop_or_default]
     pub checked: bool,
     #[prop_or_default]

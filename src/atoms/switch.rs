@@ -6,7 +6,7 @@ pub struct SwitchProps {
     pub label: AttrValue,
     #[prop_or_default]
     pub name: Option<AttrValue>,
-    /// Initial state. Disabled plus checked renders a read-only value.
+    /// Initial state (`defaultChecked` in React). Disabled plus checked renders a read-only value.
     #[prop_or_default]
     pub checked: bool,
     #[prop_or_default]

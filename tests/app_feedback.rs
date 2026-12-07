@@ -142,8 +142,8 @@ async fn toast_id_and_not_dismissible() {
 #[tokio::test]
 async fn toast_stack_positions_inline_label() {
     let h = render(|| html! { <ToastStack><span>{"x"}</span></ToastStack> }).await;
-    assert!(h.contains(r#"<section aria-label="Notifications" class="eona-toast-stack eona-toast-stack--top-end">"#), "{h}");
-    assert!(!h.contains("aria-live"));
+    assert!(h.contains(r#"<section aria-label="Notifications" aria-live="polite" aria-relevant="additions" class="eona-toast-stack eona-toast-stack--top-end">"#), "{h}");
+    assert!(h.contains(r#"aria-live="polite""#) && h.contains(r#"aria-relevant="additions""#), "{h}");
     let b = render(|| html! { <ToastStack position={ToastPosition::BottomEnd} /> }).await;
     assert!(b.contains("eona-toast-stack--bottom-end"));
     let tc = render(|| html! { <ToastStack position={ToastPosition::TopCenter} /> }).await;

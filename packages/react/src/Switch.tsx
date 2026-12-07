@@ -58,7 +58,7 @@ export function Switch($props: SwitchProps) {
   };
   return (
     <div className="eona-switch">
-      <input type="checkbox" role="switch" id={props.id} className="eona-switch__input" name={props.name != null ? props.name : undefined} checked={props.checked} disabled={props.disabled} aria-describedby={props.describedBy != null ? props.describedBy : undefined} />
+      <input type="checkbox" role="switch" id={props.id} className="eona-switch__input" name={props.name != null ? props.name : undefined} defaultChecked={props.checked} disabled={props.disabled} aria-describedby={props.describedBy != null ? props.describedBy : undefined} />
       <label htmlFor={props.id} className="eona-switch__label">
         <span aria-hidden="true" className="eona-switch__track">
           <span className="eona-switch__thumb" />

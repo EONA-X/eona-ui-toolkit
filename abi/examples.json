@@ -1,6 +1,6 @@
 {
   "examplesVersion": 3,
-  "srcHash": "2891010ae4df18199a1a986b5a951e1befc685ff124076d75b842ab8f2e6eb01",
+  "srcHash": "9e10e16a4e9b53b32cfb93b8d295a4db5fea0668123465ac96812cf82bfac9f0",
   "components": [
     {
       "component": "AccordionItem",
@@ -99,26 +99,26 @@
     },
     {
       "component": "AppMasthead",
-      "source": "src/organisms/app_masthead.rs:23",
+      "source": "src/organisms/app_masthead.rs:26",
       "status": "ok",
       "yew": {
         "uses": "use eona_ui_toolkit::AppMasthead;",
-        "snippet": "<AppMasthead\n    home_href=\"/\"\n    logo_src=\"logo/logo-transparent.svg\"\n    product=\"Product\"\n    sidebar_expanded={false}\n    sidebar_id=\"Sidebar Id\"\n    toggle_label=\"Toggle navigation\"\n>\n    { \"Children go here.\" }\n</AppMasthead>"
+        "snippet": "<AppMasthead\n    home_href=\"/\"\n    logo_src=\"logo/logo-transparent.svg\"\n    product=\"Product\"\n    sidebar_expanded={true}\n    sidebar_id=\"Sidebar Id\"\n    toggle_label=\"Toggle navigation\"\n>\n    { \"Children go here.\" }\n</AppMasthead>"
       },
       "svelte": {
         "state": "available",
         "import": "import { AppMasthead } from '@eona-x/ui-toolkit-svelte';",
-        "code": "<AppMasthead\n  homeHref=\"/\"\n  logoSrc=\"logo/logo-transparent.svg\"\n  product=\"Product\"\n  sidebarExpanded={false}\n  sidebarId=\"Sidebar Id\"\n  toggleLabel=\"Toggle navigation\"\n>\n  Children go here.\n</AppMasthead>"
+        "code": "<AppMasthead\n  homeHref=\"/\"\n  logoSrc=\"logo/logo-transparent.svg\"\n  product=\"Product\"\n  sidebarExpanded\n  sidebarId=\"Sidebar Id\"\n  toggleLabel=\"Toggle navigation\"\n>\n  Children go here.\n</AppMasthead>"
       },
       "react": {
         "state": "available",
         "import": "import { AppMasthead } from '@eona-x/ui-toolkit-react';",
-        "code": "<AppMasthead\n  homeHref=\"/\"\n  logoSrc=\"logo/logo-transparent.svg\"\n  product=\"Product\"\n  sidebarExpanded={false}\n  sidebarId=\"Sidebar Id\"\n  toggleLabel=\"Toggle navigation\"\n>\n  Children go here.\n</AppMasthead>"
+        "code": "<AppMasthead\n  homeHref=\"/\"\n  logoSrc=\"logo/logo-transparent.svg\"\n  product=\"Product\"\n  sidebarExpanded\n  sidebarId=\"Sidebar Id\"\n  toggleLabel=\"Toggle navigation\"\n>\n  Children go here.\n</AppMasthead>"
       }
     },
     {
       "component": "AppShell",
-      "source": "src/organisms/app_shell.rs:41",
+      "source": "src/organisms/app_shell.rs:45",
       "status": "ok",
       "yew": {
         "uses": "use eona_ui_toolkit::{AppShell, ShellSidebar};",
@@ -268,6 +268,63 @@
         "state": "available",
         "import": "import { Callout } from '@eona-x/ui-toolkit-react';",
         "code": "<Callout english=\"English\" french=\"French\" label=\"Label\" />"
+      }
+    },
+    {
+      "component": "Card",
+      "source": "src/molecules/card.rs:24",
+      "status": "ok",
+      "yew": {
+        "uses": "use eona_ui_toolkit::Card;",
+        "snippet": "<Card>\n    { \"Children go here.\" }\n</Card>"
+      },
+      "svelte": {
+        "state": "available",
+        "import": "import { Card } from '@eona-x/ui-toolkit-svelte';",
+        "code": "<Card>\n  Children go here.\n</Card>"
+      },
+      "react": {
+        "state": "available",
+        "import": "import { Card } from '@eona-x/ui-toolkit-react';",
+        "code": "<Card>\n  Children go here.\n</Card>"
+      }
+    },
+    {
+      "component": "CardBody",
+      "source": "src/molecules/card.rs:63",
+      "status": "ok",
+      "yew": {
+        "uses": "use eona_ui_toolkit::CardBody;",
+        "snippet": "<CardBody>\n    { \"Children go here.\" }\n</CardBody>"
+      },
+      "svelte": {
+        "state": "available",
+        "import": "import { CardBody } from '@eona-x/ui-toolkit-svelte';",
+        "code": "<CardBody>\n  Children go here.\n</CardBody>"
+      },
+      "react": {
+        "state": "available",
+        "import": "import { CardBody } from '@eona-x/ui-toolkit-react';",
+        "code": "<CardBody>\n  Children go here.\n</CardBody>"
+      }
+    },
+    {
+      "component": "CardHeader",
+      "source": "src/molecules/card.rs:39",
+      "status": "ok",
+      "yew": {
+        "uses": "use eona_ui_toolkit::{CardHeader, HeadingLevel};",
+        "snippet": "<CardHeader level={HeadingLevel::H2} title=\"Title\">\n    { \"Children go here.\" }\n</CardHeader>"
+      },
+      "svelte": {
+        "state": "available",
+        "import": "import { CardHeader } from '@eona-x/ui-toolkit-svelte';",
+        "code": "<CardHeader level=\"h2\" title=\"Title\">\n  Children go here.\n</CardHeader>"
+      },
+      "react": {
+        "state": "available",
+        "import": "import { CardHeader } from '@eona-x/ui-toolkit-react';",
+        "code": "<CardHeader level=\"h2\" title=\"Title\">\n  Children go here.\n</CardHeader>"
       }
     },
     {
@@ -639,21 +696,21 @@
     },
     {
       "component": "EmptyState",
-      "source": "src/molecules/empty_state.rs:19",
+      "source": "src/molecules/empty_state.rs:23",
       "status": "ok",
       "yew": {
-        "uses": "use eona_ui_toolkit::EmptyState;",
-        "snippet": "<EmptyState body=\"Body\" compact={true} icon=\"✓\" title=\"Title\">\n    { \"Children go here.\" }\n</EmptyState>"
+        "uses": "use eona_ui_toolkit::{EmptyState, HeadingLevel};",
+        "snippet": "<EmptyState\n    body=\"Body\"\n    compact={true}\n    icon=\"✓\"\n    level={HeadingLevel::H3}\n    title=\"Title\"\n>\n    { \"Children go here.\" }\n</EmptyState>"
       },
       "svelte": {
         "state": "available",
         "import": "import { EmptyState } from '@eona-x/ui-toolkit-svelte';",
-        "code": "<EmptyState body=\"Body\" compact icon=\"✓\" title=\"Title\">\n  Children go here.\n</EmptyState>"
+        "code": "<EmptyState body=\"Body\" compact icon=\"✓\" level=\"h3\" title=\"Title\">\n  Children go here.\n</EmptyState>"
       },
       "react": {
         "state": "available",
         "import": "import { EmptyState } from '@eona-x/ui-toolkit-react';",
-        "code": "<EmptyState body=\"Body\" compact icon=\"✓\" title=\"Title\">\n  Children go here.\n</EmptyState>"
+        "code": "<EmptyState body=\"Body\" compact icon=\"✓\" level=\"h3\" title=\"Title\">\n  Children go here.\n</EmptyState>"
       }
     },
     {
@@ -1652,7 +1709,7 @@
     },
     {
       "component": "Textarea",
-      "source": "src/atoms/textarea.rs:32",
+      "source": "src/atoms/textarea.rs:31",
       "status": "ok",
       "yew": {
         "uses": "use eona_ui_toolkit::Textarea;",
@@ -1690,7 +1747,7 @@
     },
     {
       "component": "ToastStack",
-      "source": "src/molecules/toast_stack.rs:54",
+      "source": "src/molecules/toast_stack.rs:56",
       "status": "ok",
       "yew": {
         "uses": "use eona_ui_toolkit::{ToastPosition, ToastStack};",

@@ -91,15 +91,15 @@ async fn masthead_toggle_wiring() {
     let h = render(|| html! { <AppMasthead product="P" sidebar_id="sb">{"a"}</AppMasthead> }).await;
     assert!(h.contains(r#"data-shell-toggle="sb""#), "{h}");
     assert!(h.contains(r#"aria-controls="sb""#), "{h}");
-    assert!(h.contains(r#"aria-expanded="true""#), "{h}");
+    assert!(h.contains(r#"aria-expanded="false""#), "{h}");
     assert!(h.contains(r#"aria-label="Toggle navigation""#), "{h}");
     assert!(h.contains(r#"type="button""#), "{h}");
     assert!(
         h.contains(r#"<span aria-hidden="true" class="eona-shell__toggle-bars"></span>"#),
         "{h}"
     );
-    let h = render(|| html! { <AppMasthead product="P" sidebar_id="sb" sidebar_expanded=false home_href="/h" logo_src="l.svg" toggle_label="Menu">{"a"}</AppMasthead> }).await;
-    assert!(h.contains(r#"aria-expanded="false""#), "{h}");
+    let h = render(|| html! { <AppMasthead product="P" sidebar_id="sb" sidebar_expanded=true home_href="/h" logo_src="l.svg" toggle_label="Menu">{"a"}</AppMasthead> }).await;
+    assert!(h.contains(r#"aria-expanded="true""#), "{h}");
     assert!(
         h.contains(r#"href="/h""#)
             && h.contains(r#"src="l.svg""#)
@@ -261,4 +261,15 @@ fn css_block_lint() {
         assert!(!b.contains(bad), "{bad}");
     }
     assert!(b.contains(":focus-visible"));
+}
+
+/// The default shell hides its sidebar below 1024px (`data-sidebar="auto"`), so the
+/// default toggle must not claim it is expanded: a host flipping state from
+/// `aria-expanded` would otherwise swallow the first press on narrow screens.
+#[tokio::test]
+async fn default_shell_and_masthead_states_agree() {
+    let shell = render(|| html! { <AppShell><AppMain>{"x"}</AppMain></AppShell> }).await;
+    let bar = render(|| html! { <AppMasthead product="P" sidebar_id="sb">{"a"}</AppMasthead> }).await;
+    assert!(shell.contains(r#"data-sidebar="auto""#), "{shell}");
+    assert!(bar.contains(r#"aria-expanded="false""#), "{bar}");
 }

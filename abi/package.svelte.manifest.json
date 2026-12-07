@@ -1,6 +1,6 @@
 {
-  "srcHash": "2891010ae4df18199a1a986b5a951e1befc685ff124076d75b842ab8f2e6eb01",
-  "generatorHash": "b39f0703d46f980fcaf0d85b88128efb3cf07da3078b5c5b0557035f0c6ef86b",
+  "srcHash": "9e10e16a4e9b53b32cfb93b8d295a4db5fea0668123465ac96812cf82bfac9f0",
+  "generatorHash": "fb25baa7933ae32fcaecc8d0ee0468adb6d34e617a847fb5316c24fe6f39e8b1",
   "dir": "packages/svelte",
   "exported": [
     "AccordionItem",
@@ -16,6 +16,9 @@
     "Breadcrumb",
     "Button",
     "Callout",
+    "Card",
+    "CardBody",
+    "CardHeader",
     "CaseCard",
     "Checkbox",
     "CodeBlock",
@@ -91,7 +94,7 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "e57addc29ea7f26de3276c41c2651d440d28c4e68c9463c4a0fe3c4bb1b67e33"
+      "sha256": "933979878e6135790ca6f38161c3976ce5cb9319109ac2e07c9e5a3549690d49"
     },
     {
       "path": "package.json",
@@ -119,11 +122,11 @@
     },
     {
       "path": "src/AppMasthead.svelte",
-      "sha256": "cfd8d2d43fdedbb47dccb1b01349d4842756b4a5778394d2b37a64f9a11f9448"
+      "sha256": "24bd0b3fa9fe6454b5fa4814a61274ec295a323a247d1b6b5e2c4c0ba55c022b"
     },
     {
       "path": "src/AppShell.svelte",
-      "sha256": "3a418e420a023fa5933f64fbef5ba0c1614cc9cec4c1df2c92e49133bae40d8d"
+      "sha256": "12f389dc7d43a9cb903857947af1cfbf5700b8fd2a844dee20f4350ab9066088"
     },
     {
       "path": "src/AppSidebar.svelte",
@@ -148,6 +151,18 @@
     {
       "path": "src/Callout.svelte",
       "sha256": "5a6318cccf802ecea1b381e429978b14a1510ae8d7691ec6817f251b9d0cc9af"
+    },
+    {
+      "path": "src/Card.svelte",
+      "sha256": "fa92485bbf902de5221926a7f02010fc71d470fdbacdcb531a8c92c70ea4bba3"
+    },
+    {
+      "path": "src/CardBody.svelte",
+      "sha256": "f2e1326e15f3287bb0f8f613f8204de06c904781e815055b1255949b596e018e"
+    },
+    {
+      "path": "src/CardHeader.svelte",
+      "sha256": "b6c165935b96b9ef7a04c3c77bd198862454ae534aec780b268b9fe610a03f1c"
     },
     {
       "path": "src/CaseCard.svelte",
@@ -211,7 +226,7 @@
     },
     {
       "path": "src/EmptyState.svelte",
-      "sha256": "b2451b95f5c6ac7a605dfadfba570b87199ef48b96568bdf24df2d13cbb96c43"
+      "sha256": "d392d67037d76f0468b0aa8ed4e20c432788b552d5b36fa56a0a1c0209a368a8"
     },
     {
       "path": "src/EvolutionBadge.svelte",
@@ -407,7 +422,7 @@
     },
     {
       "path": "src/Textarea.svelte",
-      "sha256": "b044b2c863c7267e49872cb32d70123198353802592771ad5d0838cc752d0947"
+      "sha256": "4901e7183f34d4818ba96b172769314d0a90fe0db926757b0900562312c6e06b"
     },
     {
       "path": "src/Toast.svelte",
@@ -415,7 +430,7 @@
     },
     {
       "path": "src/ToastStack.svelte",
-      "sha256": "31c039fb67c5992129cd575da5feebda533eebeefc6ffa053c4ed6791f5d8430"
+      "sha256": "de60af3cd8f8bcc6d754b413fc507ab6bb3d6fa2932258aafca1328cad4b0306"
     },
     {
       "path": "src/Toolbar.svelte",
@@ -435,7 +450,7 @@
     },
     {
       "path": "src/index.ts",
-      "sha256": "e2e1a22c6a8722bc472a3afe38d3249f3495d9f475ff544806196a345472e6d1"
+      "sha256": "f0e3e25ecd5fbd2187df2d0514cb568f4114506817e630ba5c454a31a2c8b104"
     },
     {
       "path": "src/types.ts",

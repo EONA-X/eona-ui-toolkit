@@ -36,6 +36,6 @@ export function TextInput($props: TextInputProps) {
     mono: $props.mono ?? false,
   };
   return (
-    <input id={props.id} type={props.kind === "email" ? "email" : props.kind === "url" ? "url" : props.kind === "password" ? "password" : props.kind === "search" ? "search" : props.kind === "number" ? "number" : "text"} className={props.mono ? "eona-input eona-input--mono" : "eona-input"} name={props.name != null ? props.name : undefined} value={props.value != null ? props.value : undefined} placeholder={props.placeholder != null ? props.placeholder : undefined} required={props.required} disabled={props.disabled} readOnly={props.readonly} aria-invalid={props.invalid ? "true" : undefined} aria-describedby={props.describedBy != null ? props.describedBy : undefined} />
+    <input id={props.id} type={props.kind === "email" ? "email" : props.kind === "url" ? "url" : props.kind === "password" ? "password" : props.kind === "search" ? "search" : props.kind === "number" ? "number" : "text"} className={props.mono ? "eona-input eona-input--mono" : "eona-input"} name={props.name != null ? props.name : undefined} defaultValue={props.value != null ? props.value : undefined} placeholder={props.placeholder != null ? props.placeholder : undefined} required={props.required} disabled={props.disabled} readOnly={props.readonly} aria-invalid={props.invalid ? "true" : undefined} aria-describedby={props.describedBy != null ? props.describedBy : undefined} />
   );
 }

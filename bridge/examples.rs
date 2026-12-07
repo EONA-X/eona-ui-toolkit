@@ -9,7 +9,7 @@
 //! (xtask/src/parse.rs), and a generated file inside `src/` would be an input
 //! to the hash of the document that describes it.
 //!
-//! src_hash 2891010ae4df18199a1a986b5a951e1befc685ff124076d75b842ab8f2e6eb01
+//! src_hash 9e10e16a4e9b53b32cfb93b8d295a4db5fea0668123465ac96812cf82bfac9f0
 
 /// One stack's half of a component's snippet.
 ///
@@ -177,13 +177,13 @@ pub static SNIPPETS: &[Snippet] = &[
     },
     Snippet {
         component: r#"AppMasthead"#,
-        source: r#"src/organisms/app_masthead.rs:23"#,
+        source: r#"src/organisms/app_masthead.rs:26"#,
         yew_uses: r#"use eona_ui_toolkit::AppMasthead;"#,
         yew: r#"<AppMasthead
     home_href="/"
     logo_src="logo/logo-transparent.svg"
     product="Product"
-    sidebar_expanded={false}
+    sidebar_expanded={true}
     sidebar_id="Sidebar Id"
     toggle_label="Toggle navigation"
 >
@@ -195,7 +195,7 @@ pub static SNIPPETS: &[Snippet] = &[
   homeHref="/"
   logoSrc="logo/logo-transparent.svg"
   product="Product"
-  sidebarExpanded={false}
+  sidebarExpanded
   sidebarId="Sidebar Id"
   toggleLabel="Toggle navigation"
 >
@@ -208,7 +208,7 @@ pub static SNIPPETS: &[Snippet] = &[
   homeHref="/"
   logoSrc="logo/logo-transparent.svg"
   product="Product"
-  sidebarExpanded={false}
+  sidebarExpanded
   sidebarId="Sidebar Id"
   toggleLabel="Toggle navigation"
 >
@@ -218,7 +218,7 @@ pub static SNIPPETS: &[Snippet] = &[
     },
     Snippet {
         component: r#"AppShell"#,
-        source: r#"src/organisms/app_shell.rs:41"#,
+        source: r#"src/organisms/app_shell.rs:45"#,
         yew_uses: r#"use eona_ui_toolkit::{AppShell, ShellSidebar};"#,
         yew: r#"<AppShell
     contained={true}
@@ -405,6 +405,66 @@ pub static SNIPPETS: &[Snippet] = &[
         react: StackSnippet::Available {
             import: r#"import { Callout } from '@eona-x/ui-toolkit-react';"#,
             code: r#"<Callout english="English" french="French" label="Label" />"#,
+        },
+    },
+    Snippet {
+        component: r#"Card"#,
+        source: r#"src/molecules/card.rs:24"#,
+        yew_uses: r#"use eona_ui_toolkit::Card;"#,
+        yew: r#"<Card>
+    { "Children go here." }
+</Card>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { Card } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<Card>
+  Children go here.
+</Card>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { Card } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<Card>
+  Children go here.
+</Card>"#,
+        },
+    },
+    Snippet {
+        component: r#"CardBody"#,
+        source: r#"src/molecules/card.rs:63"#,
+        yew_uses: r#"use eona_ui_toolkit::CardBody;"#,
+        yew: r#"<CardBody>
+    { "Children go here." }
+</CardBody>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { CardBody } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<CardBody>
+  Children go here.
+</CardBody>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { CardBody } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<CardBody>
+  Children go here.
+</CardBody>"#,
+        },
+    },
+    Snippet {
+        component: r#"CardHeader"#,
+        source: r#"src/molecules/card.rs:39"#,
+        yew_uses: r#"use eona_ui_toolkit::{CardHeader, HeadingLevel};"#,
+        yew: r#"<CardHeader level={HeadingLevel::H2} title="Title">
+    { "Children go here." }
+</CardHeader>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { CardHeader } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<CardHeader level="h2" title="Title">
+  Children go here.
+</CardHeader>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { CardHeader } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<CardHeader level="h2" title="Title">
+  Children go here.
+</CardHeader>"#,
         },
     },
     Snippet {
@@ -888,20 +948,26 @@ use eona_ui_toolkit::demo::DemoPage;"#,
     },
     Snippet {
         component: r#"EmptyState"#,
-        source: r#"src/molecules/empty_state.rs:19"#,
-        yew_uses: r#"use eona_ui_toolkit::EmptyState;"#,
-        yew: r#"<EmptyState body="Body" compact={true} icon="✓" title="Title">
+        source: r#"src/molecules/empty_state.rs:23"#,
+        yew_uses: r#"use eona_ui_toolkit::{EmptyState, HeadingLevel};"#,
+        yew: r#"<EmptyState
+    body="Body"
+    compact={true}
+    icon="✓"
+    level={HeadingLevel::H3}
+    title="Title"
+>
     { "Children go here." }
 </EmptyState>"#,
         svelte: StackSnippet::Available {
             import: r#"import { EmptyState } from '@eona-x/ui-toolkit-svelte';"#,
-            code: r#"<EmptyState body="Body" compact icon="✓" title="Title">
+            code: r#"<EmptyState body="Body" compact icon="✓" level="h3" title="Title">
   Children go here.
 </EmptyState>"#,
         },
         react: StackSnippet::Available {
             import: r#"import { EmptyState } from '@eona-x/ui-toolkit-react';"#,
-            code: r#"<EmptyState body="Body" compact icon="✓" title="Title">
+            code: r#"<EmptyState body="Body" compact icon="✓" level="h3" title="Title">
   Children go here.
 </EmptyState>"#,
         },
@@ -2059,7 +2125,7 @@ use yew::prelude::*;"#,
     },
     Snippet {
         component: r#"Textarea"#,
-        source: r#"src/atoms/textarea.rs:32"#,
+        source: r#"src/atoms/textarea.rs:31"#,
         yew_uses: r#"use eona_ui_toolkit::Textarea;"#,
         yew: r#"<Textarea
     described_by="Described By"
@@ -2144,7 +2210,7 @@ use yew::prelude::*;"#,
     },
     Snippet {
         component: r#"ToastStack"#,
-        source: r#"src/molecules/toast_stack.rs:54"#,
+        source: r#"src/molecules/toast_stack.rs:56"#,
         yew_uses: r#"use eona_ui_toolkit::{ToastPosition, ToastStack};"#,
         yew: r#"<ToastStack
     inline={true}

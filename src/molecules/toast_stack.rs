@@ -48,8 +48,10 @@ pub struct ToastStackProps {
     pub children: Children,
 }
 
-/// Fixed-position container for `Toast`s. No `aria-live`: each alert already
-/// carries `role="status"` or `role="alert"`.
+/// Fixed-position container for `Toast`s. The stack is a polite live region that
+/// stays in the DOM, so a toast added later is announced; a `role="status"` node
+/// inserted already filled is silent in several screen reader pairs. Warning and
+/// danger toasts keep their own `role="alert"`.
 #[function_component(ToastStack)]
 pub fn toast_stack(props: &ToastStackProps) -> Html {
     let class = if props.inline {
@@ -58,6 +60,6 @@ pub fn toast_stack(props: &ToastStackProps) -> Html {
         props.position.class()
     };
     html! {
-        <section class={class} aria-label={props.label.clone()}>{ for props.children.iter() }</section>
+        <section class={class} aria-label={props.label.clone()} aria-live="polite" aria-relevant="additions">{ for props.children.iter() }</section>
     }
 }

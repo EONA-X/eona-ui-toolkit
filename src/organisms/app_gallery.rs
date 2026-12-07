@@ -82,7 +82,7 @@ fn app_shell_section() -> Html {
 </AppShell>"##, html! { <>
                     <div style="height:420px;border:1px solid var(--eona-border);border-radius:12px;overflow:hidden;">
                         <AppShell contained=true sidebar={ShellSidebar::Expanded} main_id="gallery-main">
-                            <AppMasthead product="Dataspace" sidebar_id="gallery-sidebar">
+                            <AppMasthead product="Dataspace" sidebar_id="gallery-sidebar" sidebar_expanded=true>
                                 <StatusLabel label="Tenant: Eona-X" />
                             </AppMasthead>
                             <AppSidebar id="gallery-sidebar">

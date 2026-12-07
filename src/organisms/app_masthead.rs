@@ -10,7 +10,10 @@ pub struct AppMastheadProps {
     /// Id of the sidebar the toggle button controls. No toggle when absent.
     #[prop_or_default]
     pub sidebar_id: Option<AttrValue>,
-    #[prop_or(true)]
+    /// Initial `aria-expanded`. Defaults to false to match `ShellSidebar::Auto`, which
+    /// hides the sidebar below 1024px; hosts set it from the viewport or from an
+    /// explicit `ShellSidebar` state, and write it back on every toggle.
+    #[prop_or(false)]
     pub sidebar_expanded: bool,
     #[prop_or(AttrValue::from("Toggle navigation"))]
     pub toggle_label: AttrValue,

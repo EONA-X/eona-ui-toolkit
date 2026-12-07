@@ -57,7 +57,7 @@ export function Checkbox($props: CheckboxProps) {
   };
   return (
     <div className="eona-check">
-      <input type="checkbox" id={props.id} className="eona-check__input" name={props.name != null ? props.name : undefined} value={props.value != null ? props.value : undefined} checked={props.checked} disabled={props.disabled} aria-describedby={props.describedBy != null ? props.describedBy : undefined} />
+      <input type="checkbox" id={props.id} className="eona-check__input" name={props.name != null ? props.name : undefined} defaultValue={props.value != null ? props.value : undefined} defaultChecked={props.checked} disabled={props.disabled} aria-describedby={props.describedBy != null ? props.describedBy : undefined} />
       <label htmlFor={props.id} className="eona-check__label">
         {props.label}
       </label>

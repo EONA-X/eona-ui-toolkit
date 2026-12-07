@@ -1856,7 +1856,8 @@ th[aria-sort="descending"] { color: var(--eona-text-primary); }
 .eona-switch__label { display: inline-flex; gap: var(--eona-space-2); align-items: center; cursor: pointer; color: var(--eona-text-primary); }
 .eona-switch__track {
   position: relative; flex: none; width: 40px; height: 24px; border-radius: var(--eona-radius-pill);
-  background: var(--eona-border-strong); transition: background .2s;
+  /* text-muted, not a border token: the off state must reach 3:1 (WCAG 1.4.11) against page and thumb in both themes. */
+  background: var(--eona-text-muted); transition: background .2s;
 }
 .eona-switch__thumb {
   position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%;
@@ -2198,3 +2199,25 @@ th[aria-sort="descending"] { color: var(--eona-text-primary); }
 }
 /* ==== /app:nav ==== */
 
+
+/* Card: generic application surface. */
+.eona-card {
+  background: var(--eona-surface-raised); color: var(--eona-text-primary);
+  border: 1px solid var(--eona-border-subtle); border-radius: var(--eona-radius-card);
+  box-shadow: var(--eona-shadow-surface); overflow: hidden;
+}
+.eona-card__header {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--eona-space-3);
+  padding: var(--eona-space-3) var(--eona-space-4); border-bottom: 1px solid var(--eona-border-subtle);
+}
+.eona-card__title { font-size: var(--eona-size-h3); margin: 0; }
+.eona-card__actions { display: flex; gap: var(--eona-space-2); }
+.eona-card__actions:empty { display: none; }
+.eona-card__body { padding: var(--eona-space-4); }
+
+/* Layout primitives, token spacing only. Override the gap with --eona-gap. */
+.eona-stack { display: flex; flex-direction: column; gap: var(--eona-gap, var(--eona-space-3)); }
+.eona-split { display: flex; align-items: center; justify-content: space-between; gap: var(--eona-gap, var(--eona-space-3)); }
+.eona-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--eona-gap, var(--eona-space-2)); }
+.eona-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: var(--eona-gap, var(--eona-space-4)); }
+.eona-center { display: grid; place-items: center; min-height: 50vh; text-align: center; }

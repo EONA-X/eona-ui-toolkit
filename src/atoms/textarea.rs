@@ -5,8 +5,7 @@ pub struct TextareaProps {
     pub id: AttrValue,
     #[prop_or_default]
     pub name: Option<AttrValue>,
-    /// Initial text. Uncontrolled by default; see `TextInput` for the controlled-input caveat.
-    /// Initial text. Empty by default; an empty value renders the same markup
+    /// Initial text (`defaultValue` in React; the control stays uncontrolled). Empty by default; an empty value renders the same markup
     /// as an absent one. Not an `Option`: Svelte forbids a conditional block
     /// inside `<textarea>`, which is what the generator would write for one.
     #[prop_or_default]

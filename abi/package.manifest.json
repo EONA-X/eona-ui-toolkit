@@ -1,6 +1,6 @@
 {
-  "srcHash": "2891010ae4df18199a1a986b5a951e1befc685ff124076d75b842ab8f2e6eb01",
-  "generatorHash": "b39f0703d46f980fcaf0d85b88128efb3cf07da3078b5c5b0557035f0c6ef86b",
+  "srcHash": "9e10e16a4e9b53b32cfb93b8d295a4db5fea0668123465ac96812cf82bfac9f0",
+  "generatorHash": "fb25baa7933ae32fcaecc8d0ee0468adb6d34e617a847fb5316c24fe6f39e8b1",
   "dir": "packages/react",
   "exported": [
     "AccordionItem",
@@ -16,6 +16,9 @@
     "Breadcrumb",
     "Button",
     "Callout",
+    "Card",
+    "CardBody",
+    "CardHeader",
     "CaseCard",
     "Checkbox",
     "CodeBlock",
@@ -91,7 +94,7 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "8afa553bda0e127570eec4e7b65a583cc01f756f4c8fba4e6c0d2333fb6e7959"
+      "sha256": "7f7721504deb1f446580c49da171b1ea066072b91ebdbb50aaa6275fdb4b8bee"
     },
     {
       "path": "package.json",
@@ -119,11 +122,11 @@
     },
     {
       "path": "src/AppMasthead.tsx",
-      "sha256": "d1bfadcdb0fd5f7ce9ad5d08785f5602a32db7ae26cf6b0fedab6a1f123c8071"
+      "sha256": "67efe56a81cb0a2ff76a63487f72d7e85b1b3b4e7f077244665b4e249d293443"
     },
     {
       "path": "src/AppShell.tsx",
-      "sha256": "b748b83e3b4cbfcb93183c5e3199b55972bd2ec8522d7538f452e0942a2f8b58"
+      "sha256": "faf40b3b8455cdf9d9a9c9e16a0fde46d38f72e91711fc1af5aeac83a2ecf344"
     },
     {
       "path": "src/AppSidebar.tsx",
@@ -150,12 +153,24 @@
       "sha256": "40eeeb73379be0e8c65769f36a615482cda1f409cb91e45795e36bf092c3c5eb"
     },
     {
+      "path": "src/Card.tsx",
+      "sha256": "ba07ba10d659825996e6ed5101d9ddc9460352260a1f4a9cded7b30b9b8fe594"
+    },
+    {
+      "path": "src/CardBody.tsx",
+      "sha256": "00c13a677881478f8df55aeed014737e603a9d54a40ff0b7af10a5ebd23f133b"
+    },
+    {
+      "path": "src/CardHeader.tsx",
+      "sha256": "c425e8d8cbe7593dd6b90b9a736cda453950d23b8592fefdbedcb0f12c91e41e"
+    },
+    {
       "path": "src/CaseCard.tsx",
       "sha256": "c39a6f3e246d29a6a83956dd7a26446e680d65b163a116f805c8ac04d1d3bd36"
     },
     {
       "path": "src/Checkbox.tsx",
-      "sha256": "95efea720766bda73f640ed9f21cfbf64699635a07b02943c80d0ed020616d79"
+      "sha256": "51a5fc65b05f87a7fe8293cbb2416d9661df7f74cd385619437fe2b3e887dcf0"
     },
     {
       "path": "src/CodeBlock.tsx",
@@ -211,7 +226,7 @@
     },
     {
       "path": "src/EmptyState.tsx",
-      "sha256": "5a53c780d20937fc83e652e25fac36e6e4133f7e4e8634588fc638ce01d46325"
+      "sha256": "24eaa190bd7d53181db6f1b62289ec186d526d4e7844696f7aecd7f2393474a3"
     },
     {
       "path": "src/EvolutionBadge.tsx",
@@ -383,7 +398,7 @@
     },
     {
       "path": "src/Switch.tsx",
-      "sha256": "30119baa35dc339e7fde294d3e14584f96fb9c1dbbbc901affcd6dbde1f6c734"
+      "sha256": "33dbd1a564e108535aec05004ac103c8d75a65bbcf50eade922b492c611223f1"
     },
     {
       "path": "src/TabPanel.tsx",
@@ -403,11 +418,11 @@
     },
     {
       "path": "src/TextInput.tsx",
-      "sha256": "608c068209ca45611badeb9dd7bdbf6810ebc1ab9b21be00828c95b7b63a0ceb"
+      "sha256": "18b1680b2c4ba1b50fa147ed9d801d1a2a74ad94de266c5630a933059aa3009b"
     },
     {
       "path": "src/Textarea.tsx",
-      "sha256": "1a09078309f284757d87944004595491b68e87daa46ab4e08f9a0f7b4888aaec"
+      "sha256": "dc95aa41d371404b789e7c4c721a06d85f5bb83634acd95e6577c574a1ff6dc0"
     },
     {
       "path": "src/Toast.tsx",
@@ -415,7 +430,7 @@
     },
     {
       "path": "src/ToastStack.tsx",
-      "sha256": "904f98e430a9ec2ece382ae4e3b8cbc4fe1221fb554a8a2928d9edd4e5c0191d"
+      "sha256": "af818e3d9882e7743be19816e72b6890ce4e8b96cef35bea92ac7b7d59833453"
     },
     {
       "path": "src/Toolbar.tsx",
@@ -435,7 +450,7 @@
     },
     {
       "path": "src/index.ts",
-      "sha256": "e93c3340bf55c10749df8ba87f4aeb3ddf17fdb9d92a47fc54506405f9f0a43a"
+      "sha256": "87fa9a8f227b4bca96f8fb366f79f5323e4e9d7da4dd2f49d0f85c15ee0aa368"
     },
     {
       "path": "src/types.ts",

@@ -4,7 +4,7 @@
   "description": "Renders every generated component through the React and the Svelte package and compares the HTML; mounts the Svelte package's WASM entry and CubeChart against real Yew builds.",
   "type": "module",
   "scripts": {
-    "test": "node parity.mjs",
+    "test": "node parity.mjs && node uncontrolled.mjs",
     "test:wasm": "node --conditions=browser wasm.mjs",
     "test:wasm-charts": "node --conditions=browser wasm-charts.mjs",
     "test:css": "node css.mjs"

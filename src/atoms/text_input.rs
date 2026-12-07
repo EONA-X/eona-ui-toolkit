@@ -52,8 +52,8 @@ pub struct TextInputProps {
 
 /// Application text input. Pair it with `FormField` for label, help and error text.
 ///
-/// `value` is absent by default so the control stays uncontrolled; React and Svelte
-/// consumers that pass `value` must also own the change handling (controlled input).
+/// `value` is the initial text: React renders it as `defaultValue`, so the control is
+/// always uncontrolled and hosts read the live value from the DOM.
 ///
 /// For the floating-label marketing field of eona-x.eu, see `TextField`.
 #[function_component(TextInput)]
