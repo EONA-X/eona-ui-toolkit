@@ -53,4 +53,14 @@ await act(async () => root.render(createElement(T, { id: 't', value: 'init' })))
 check(host.querySelector('input').value === 'typed', 'TextInput: a re-render keeps what the user typed');
 await act(async () => root.unmount());
 
+const S = await buildReact('SearchInput');
+const sroot = createRoot(host);
+await act(async () => sroot.render(createElement(S, { id: 's', value: 'init' })));
+const sinput = host.querySelector('input');
+check(sinput.value === 'init', 'SearchInput: initial value rendered');
+sinput.value = 'typed';
+await act(async () => sroot.render(createElement(S, { id: 's', value: 'init' })));
+check(host.querySelector('input').value === 'typed', 'SearchInput: a re-render keeps what the user typed');
+await act(async () => sroot.unmount());
+
 process.exit(failed ? 1 : 0);
