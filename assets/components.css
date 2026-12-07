@@ -1444,3 +1444,19 @@ section.block-alt { background: var(--eona-gray-bg); }
 .chart-switch { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
 .chart-switch[hidden] { display: none; }
 .chart-switch .pill-btn[aria-pressed="true"] { background: var(--eona-navy); color: #fff; }
+
+/* ==== app:shell (eona-x/backlog#1462) ==== */
+/* ==== /app:shell ==== */
+
+/* ==== app:data (eona-x/backlog#1462) ==== */
+/* ==== /app:data ==== */
+
+/* ==== app:forms (eona-x/backlog#1462) ==== */
+/* ==== /app:forms ==== */
+
+/* ==== app:feedback (eona-x/backlog#1462) ==== */
+/* ==== /app:feedback ==== */
+
+/* ==== app:nav (eona-x/backlog#1462) ==== */
+/* ==== /app:nav ==== */
+
