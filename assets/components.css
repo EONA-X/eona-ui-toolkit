@@ -1795,6 +1795,94 @@ th[aria-sort="descending"] { color: var(--eona-text-primary); }
 /* ==== /app:data ==== */
 
 /* ==== app:forms (eona-x/backlog#1462) ==== */
+/* Buttons: application variants. The base `.btn` rules stay in the Button atom section. */
+.btn-secondary { background: transparent; color: var(--eona-accent); border: 1px solid var(--eona-accent); }
+.btn-secondary:hover { background: color-mix(in srgb, var(--eona-accent) 10%, transparent); text-decoration: none; }
+.btn-plain { background: transparent; color: var(--eona-accent); border: 1px solid transparent; padding-inline: 12px; }
+.btn-plain:hover { background: color-mix(in srgb, var(--eona-accent) 10%, transparent); text-decoration: none; }
+.btn-danger { background: var(--eona-critical); color: var(--eona-surface-raised); }
+.btn-danger:hover { filter: brightness(1.1); text-decoration: none; }
+.btn-compact { padding: 6px 14px; font-size: 13px; }
+.btn:disabled { opacity: .45; cursor: not-allowed; pointer-events: none; }
+.btn:focus-visible { outline: 2px solid var(--eona-accent); outline-offset: 2px; }
+
+/* Form layout: documented class for the host's form element, no component. */
+.eona-form { display: grid; gap: var(--eona-space-4); max-width: 720px; }
+
+/* Field */
+.eona-field { display: grid; gap: 6px; }
+.eona-field__label { font-size: 14px; font-weight: var(--eona-weight-medium); color: var(--eona-text-primary); }
+.eona-field__required { color: var(--eona-error); margin-left: 2px; }
+.eona-field__control { min-width: 0; }
+.eona-field__help { margin: 0; font-size: 13px; color: var(--eona-text-muted); }
+.eona-field__error { position: relative; margin: 0; padding-left: 18px; font-size: 13px; color: var(--eona-text-primary); }
+.eona-field__error::before {
+  content: "!"; position: absolute; left: 0; top: 1px; width: 14px; height: 14px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--eona-error); color: var(--eona-white); font-size: 10px; font-weight: var(--eona-weight-bold);
+}
+.eona-field--invalid .eona-input { border-color: var(--eona-error); }
+
+/* Inputs: text, textarea, select */
+.eona-input {
+  display: block; width: 100%; box-sizing: border-box; font: inherit; font-size: 15px; line-height: 1.4;
+  color: var(--eona-text-primary); background: var(--eona-surface-raised);
+  border: 1px solid var(--eona-border-strong); border-radius: var(--eona-radius-sm); padding: 10px 14px;
+}
+.eona-input::placeholder { color: var(--eona-text-muted); }
+.eona-input:hover { border-color: var(--eona-accent); }
+.eona-input:focus-visible { outline: 2px solid var(--eona-accent); outline-offset: 1px; }
+.eona-input[aria-invalid="true"] { border-color: var(--eona-error); }
+.eona-input:disabled { background: var(--eona-surface-sunken); color: var(--eona-text-muted); cursor: not-allowed; }
+.eona-input[readonly] { background: var(--eona-surface-sunken); }
+.eona-input--mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+.eona-textarea { min-height: 7.5em; resize: vertical; }
+.eona-select {
+  appearance: none; padding-right: 40px;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 20px) 55%, calc(100% - 15px) 55%;
+  background-size: 5px 5px; background-repeat: no-repeat;
+}
+
+/* Checkbox */
+.eona-check { display: inline-flex; align-items: center; gap: var(--eona-space-2); }
+.eona-check__input { width: 18px; height: 18px; margin: 0; accent-color: var(--eona-accent); flex: none; }
+.eona-check__input:focus-visible { outline: 2px solid var(--eona-accent); outline-offset: 2px; }
+.eona-check__label { font-size: 15px; color: var(--eona-text-primary); }
+
+/* Switch: the checkbox stays focusable, the track and thumb are drawn on its label. */
+.eona-switch { position: relative; display: inline-flex; }
+.eona-switch__input { position: absolute; opacity: 0; width: 40px; height: 24px; margin: 0; }
+.eona-switch__label { display: inline-flex; gap: var(--eona-space-2); align-items: center; cursor: pointer; color: var(--eona-text-primary); }
+.eona-switch__track {
+  position: relative; flex: none; width: 40px; height: 24px; border-radius: var(--eona-radius-pill);
+  background: var(--eona-border-strong); transition: background .2s;
+}
+.eona-switch__thumb {
+  position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--eona-surface-raised);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--eona-navy) 30%, transparent);
+  transition: transform .2s;
+}
+.eona-switch__text { font-size: 15px; }
+.eona-switch__input:checked + .eona-switch__label .eona-switch__track { background: var(--eona-accent); }
+.eona-switch__input:checked + .eona-switch__label .eona-switch__thumb { transform: translateX(16px); background: var(--eona-accent-contrast); }
+.eona-switch__input:focus-visible + .eona-switch__label .eona-switch__track { outline: 2px solid var(--eona-accent); outline-offset: 2px; }
+.eona-switch__input:disabled + .eona-switch__label { opacity: .55; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) {
+  .eona-switch__track, .eona-switch__thumb { transition: none; }
+}
+
+/* Section and actions */
+.eona-form-section { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: var(--eona-space-3); }
+.eona-form-section__title { font-size: var(--eona-size-h3); font-weight: var(--eona-weight-semibold); padding: 0; color: var(--eona-text-primary); }
+.eona-form-section__description { margin: 0; font-size: 14px; color: var(--eona-text-muted); }
+.eona-form-section__body { display: grid; gap: var(--eona-space-4); }
+.eona-form-actions {
+  display: flex; flex-wrap: wrap; gap: var(--eona-space-2); padding-top: var(--eona-space-3);
+  border-top: 1px solid var(--eona-border-subtle);
+}
+.eona-form-actions--end { justify-content: flex-end; }
 /* ==== /app:forms ==== */
 
 /* ==== app:feedback (eona-x/backlog#1462) ==== */
