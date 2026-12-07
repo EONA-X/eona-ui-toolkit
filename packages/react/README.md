@@ -7,7 +7,7 @@ of truth is the Yew crate in this repository (`src/`): each component here was p
 rendering the Rust component with Yew's own server renderer and splicing the props back
 into the resulting markup, so the React and Yew renders are the same HTML by construction.
 
-Generated from src_hash `322fbbacaa320346dec85302f8099332033211b18edaa586e265597e824b9625`.
+Generated from src_hash `9e10e16a4e9b53b32cfb93b8d295a4db5fea0668123465ac96812cf82bfac9f0`.
 
 ## Documentation
 
@@ -83,19 +83,44 @@ snapshot test that diffs this package's SSR bytes against the Yew portal's:
    every `<img src>` it renders, and omits `src=""` entirely (with a warning) where Yew
    emits it.
 
-## Components (42)
+## Components (87)
 
 - `AccordionItem` — `src/molecules/accordion_item.rs:17`
+- `ActionMenu` — `src/molecules/action_menu.rs:49`
+- `ActionMenuItem` — `src/molecules/action_menu_item.rs:42`
+- `Alert` — `src/molecules/alert.rs:74`
+- `AppMain` — `src/organisms/app_main.rs:13`
+- `AppMasthead` — `src/organisms/app_masthead.rs:26`
+- `AppShell` — `src/organisms/app_shell.rs:45`
+- `AppSidebar` — `src/organisms/app_sidebar.rs:12`
 - `BadgeNum` — `src/atoms/badge_num.rs:11`
 - `BgCheckItem` — `src/molecules/bg_check_item.rs:16`
-- `Button` — `src/atoms/button.rs:30`
+- `Breadcrumb` — `src/molecules/breadcrumb.rs:23`
+- `Button` — `src/atoms/button.rs:50`
 - `Callout` — `src/molecules/callout.rs:13`
+- `Card` — `src/molecules/card.rs:24`
+- `CardBody` — `src/molecules/card.rs:63`
+- `CardHeader` — `src/molecules/card.rs:39`
 - `CaseCard` — `src/molecules/case_card.rs:15`
+- `Checkbox` — `src/atoms/checkbox.rs:22`
 - `CodeBlock` — `src/atoms/code_block.rs:27`
 - `CodeTabs` — `src/molecules/code_tabs.rs:38`
+- `CopyableValue` — `src/atoms/copyable_value.rs:19`
+- `DataTable` — `src/organisms/data_table.rs:31`
+- `DataTableBody` — `src/atoms/data_table_body.rs:12`
+- `DataTableCell` — `src/atoms/data_table_cell.rs:36`
+- `DataTableHead` — `src/atoms/data_table_head.rs:12`
+- `DataTableHeading` — `src/atoms/data_table_heading.rs:37`
+- `DataTableRow` — `src/atoms/data_table_row.rs:13`
 - `DatasetCard` — `src/molecules/dataset_card.rs:57`
 - `DeclCard` — `src/molecules/decl_card.rs:17`
+- `DescriptionItem` — `src/atoms/description_item.rs:11`
+- `DescriptionList` — `src/molecules/description_list.rs:35`
+- `EmptyState` — `src/molecules/empty_state.rs:23`
 - `EvolutionBadge` — `src/atoms/evolution_badge.rs:23`
+- `FormActions` — `src/molecules/form_actions.rs:28`
+- `FormField` — `src/molecules/form_field.rs:25`
+- `FormSection` — `src/molecules/form_section.rs:14`
 - `Hero` — `src/organisms/hero.rs:35`
 - `HeroFilter` — `src/organisms/hero_filter.rs:34`
 - `LogoDownloadCard` — `src/molecules/logo_download_card.rs:22`
@@ -109,6 +134,9 @@ snapshot test that diffs this package's SSR bytes against the Yew portal's:
 - `NewsCard` — `src/molecules/news_card.rs:16`
 - `OntoAnnotation` — `src/molecules/annotation.rs:38`
 - `OntoBadge` — `src/atoms/onto_badge.rs:66`
+- `PageHeader` — `src/molecules/page_header.rs:14`
+- `Pagination` — `src/molecules/pagination.rs:18`
+- `PaginationItem` — `src/molecules/pagination_item.rs:30`
 - `PaletteGroup` — `src/molecules/palette_group.rs:43`
 - `PersonalityCard` — `src/molecules/personality_card.rs:11`
 - `Pill` — `src/atoms/pill.rs:28`
@@ -119,12 +147,29 @@ snapshot test that diffs this package's SSR bytes against the Yew portal's:
 - `RuleListItem` — `src/molecules/rule_list_item.rs:28`
 - `ScoreDonut` — `src/molecules/score_donut.rs:29`
 - `SectionHead` — `src/molecules/section_head.rs:15`
+- `Select` — `src/atoms/select.rs:28`
+- `SelectOption` — `src/atoms/select_option.rs:15`
 - `ShapeCard` — `src/molecules/shape_card.rs:12`
+- `SidebarNav` — `src/molecules/sidebar_nav.rs:12`
+- `SidebarNavGroup` — `src/molecules/sidebar_nav_group.rs:13`
+- `SidebarNavItem` — `src/atoms/sidebar_nav_item.rs:16`
 - `SimpleFooter` — `src/organisms/simple_footer.rs:13`
 - `SiteHeader` — `src/organisms/site_header.rs:96`
+- `Skeleton` — `src/atoms/skeleton.rs:51`
+- `Spinner` — `src/atoms/spinner.rs:30`
+- `StatusLabel` — `src/atoms/status_label.rs:53`
 - `Swatch` — `src/molecules/swatch.rs:44`
+- `Switch` — `src/atoms/switch.rs:23`
+- `TabPanel` — `src/atoms/tab_panel.rs:19`
+- `Tabs` — `src/molecules/tabs.rs:30`
 - `TagLabel` — `src/atoms/tag_label.rs:27`
 - `TextField` — `src/molecules/text_field.rs:22`
+- `TextInput` — `src/atoms/text_input.rs:60`
+- `Textarea` — `src/atoms/textarea.rs:31`
+- `Toast` — `src/molecules/toast.rs:22`
+- `ToastStack` — `src/molecules/toast_stack.rs:56`
+- `Toolbar` — `src/molecules/toolbar.rs:14`
+- `ToolbarGroup` — `src/molecules/toolbar_group.rs:28`
 - `TypeScaleRow` — `src/molecules/type_scale_row.rs:14`
 - `UsageExample` — `src/molecules/usage_example.rs:41`
 

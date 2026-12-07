@@ -56,6 +56,10 @@ const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: p
 async function styles(html) {
   const p = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await p.setContent(html, { waitUntil: 'load' });
+  // A running animation is sampled at a different instant in each page (spinner
+  // rotation, skeleton shimmer), so computed `transform` would differ for no
+  // stylesheet reason. The rules themselves are still compared.
+  await p.addStyleTag({ content: '*, *::before, *::after { animation: none !important; transition: none !important; }' });
   const out = await p.evaluate(() =>
     [...document.querySelectorAll('[data-case]')].map((c) => ({
       name: c.dataset.case,

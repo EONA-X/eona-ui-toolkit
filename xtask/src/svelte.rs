@@ -378,6 +378,9 @@ fn attr(cx: &mut Cx<'_>, name: &str, v: &AttrValue) -> String {
         // A raw CSS string is exactly what an HTML `style` attribute takes; only
         // React needed `cssText` to parse it into an object.
         AttrValue::StyleText(e) => format!("{name}={{{}}}", cx.js(e)),
+        // `tabindex={-1}` is read by svelte-check as a non-literal and trips
+        // a11y_no_noninteractive_tabindex; the string form is the same attribute.
+        AttrValue::Expr(e) if e.parse::<i64>().is_ok() => format!("{name}=\"{e}\""),
         other => format!("{name}={{{}}}", value(cx, other)),
     }
 }
@@ -1081,6 +1084,13 @@ mod tests {
         assert_eq!(text("a {b}"), "{\"a {b}\"}");
         assert_eq!(text("R&D"), "{\"R&D\"}");
         assert_eq!(text("a  b"), "{\"a  b\"}");
+    }
+
+    #[test]
+    fn an_integer_expression_is_written_as_a_quoted_literal() {
+        let mut c = cx();
+        assert_eq!(attr(&mut c, "tabindex", &AttrValue::Expr("-1".into())), "tabindex=\"-1\"");
+        assert_eq!(attr(&mut c, "tabindex", &AttrValue::Expr("props.n".into())), "tabindex={props.n}");
     }
 
     #[test]

@@ -1,7 +1,7 @@
 {
   "abiVersion": 1,
-  "srcHash": "322fbbacaa320346dec85302f8099332033211b18edaa586e265597e824b9625",
-  "generatorHash": "ccba7675088b4956d1ab3827fc0f42c0af7f25ff464f35c47adc3a4f516edf26",
+  "srcHash": "9e10e16a4e9b53b32cfb93b8d295a4db5fea0668123465ac96812cf82bfac9f0",
+  "generatorHash": "fb25baa7933ae32fcaecc8d0ee0468adb6d34e617a847fb5316c24fe6f39e8b1",
   "components": [
     {
       "name": "AccordionItem",
@@ -33,6 +33,366 @@
           "optional": false,
           "default": "required",
           "source": "src/molecules/accordion_item.rs:10"
+        }
+      ]
+    },
+    {
+      "name": "ActionMenu",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/molecules/action_menu.rs:49",
+      "cells": 8,
+      "props": [
+        {
+          "name": "align",
+          "rust": "MenuAlign",
+          "ts": "\"start\" | \"end\"",
+          "optional": false,
+          "default": "expr",
+          "expr": "MenuAlign::Start",
+          "source": "src/molecules/action_menu.rs:39"
+        },
+        {
+          "name": "children",
+          "rust": "Children",
+          "ts": "ReactNode",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/molecules/action_menu.rs:45"
+        },
+        {
+          "name": "id",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/molecules/action_menu.rs:33"
+        },
+        {
+          "name": "label",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/molecules/action_menu.rs:35"
+        },
+        {
+          "name": "open",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "expr",
+          "expr": "false",
+          "defaultTs": "false",
+          "source": "src/molecules/action_menu.rs:41"
+        },
+        {
+          "name": "toggle",
+          "rust": "MenuToggle",
+          "ts": "\"label\" | \"kebab\"",
+          "optional": false,
+          "default": "expr",
+          "expr": "MenuToggle::Label",
+          "source": "src/molecules/action_menu.rs:37"
+        }
+      ]
+    },
+    {
+      "name": "ActionMenuItem",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/molecules/action_menu_item.rs:42",
+      "cells": 24,
+      "props": [
+        {
+          "name": "action",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/molecules/action_menu_item.rs:29"
+        },
+        {
+          "name": "check",
+          "rust": "MenuItemCheck",
+          "ts": "\"none\" | \"checked\" | \"unchecked\"",
+          "optional": false,
+          "default": "expr",
+          "expr": "MenuItemCheck::None",
+          "source": "src/molecules/action_menu_item.rs:34"
+        },
+        {
+          "name": "danger",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/molecules/action_menu_item.rs:38"
+        },
+        {
+          "name": "disabled",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/molecules/action_menu_item.rs:36"
+        },
+        {
+          "name": "href",
+          "rust": "Option<AttrValue>",
+          "ts": "string | undefined",
+          "optional": true,
+          "default": "default-trait",
+          "source": "src/molecules/action_menu_item.rs:32"
+        },
+        {
+          "name": "label",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/molecules/action_menu_item.rs:27"
+        }
+      ]
+    },
+    {
+      "name": "Alert",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/molecules/alert.rs:74",
+      "cells": 16,
+      "props": [
+        {
+          "name": "children",
+          "rust": "Children",
+          "ts": "ReactNode",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/molecules/alert.rs:61"
+        },
+        {
+          "name": "compact",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/molecules/alert.rs:69"
+        },
+        {
+          "name": "dismiss_label",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "expr",
+          "expr": "AttrValue::Static(\"Dismiss\")",
+          "defaultTs": "\"Dismiss\"",
+          "source": "src/molecules/alert.rs:67"
+        },
+        {
+          "name": "dismissible",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/molecules/alert.rs:65"
+        },
+        {
+          "name": "title",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/molecules/alert.rs:56"
+        },
+        {
+          "name": "variant",
+          "rust": "AlertVariant",
+          "ts": "\"info\" | \"success\" | \"warning\" | \"danger\"",
+          "optional": false,
+          "default": "expr",
+          "expr": "AlertVariant::Info",
+          "source": "src/molecules/alert.rs:58"
+        }
+      ]
+    },
+    {
+      "name": "AppMain",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/organisms/app_main.rs:13",
+      "cells": 1,
+      "props": [
+        {
+          "name": "children",
+          "rust": "Children",
+          "ts": "ReactNode",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/organisms/app_main.rs:8"
+        },
+        {
+          "name": "id",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "expr",
+          "expr": "AttrValue::from(\"main\")",
+          "defaultTs": "\"main\"",
+          "source": "src/organisms/app_main.rs:6"
+        }
+      ]
+    },
+    {
+      "name": "AppMasthead",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/organisms/app_masthead.rs:26",
+      "cells": 4,
+      "props": [
+        {
+          "name": "children",
+          "rust": "Children",
+          "ts": "ReactNode",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/organisms/app_masthead.rs:22"
+        },
+        {
+          "name": "home_href",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "expr",
+          "expr": "AttrValue::from(\"/\")",
+          "defaultTs": "\"/\"",
+          "source": "src/organisms/app_masthead.rs:7"
+        },
+        {
+          "name": "logo_src",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "expr",
+          "expr": "AttrValue::from(\"logo/logo-transparent.svg\")",
+          "defaultTs": "\"logo/logo-transparent.svg\"",
+          "source": "src/organisms/app_masthead.rs:9"
+        },
+        {
+          "name": "product",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/organisms/app_masthead.rs:5"
+        },
+        {
+          "name": "sidebar_expanded",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "expr",
+          "expr": "false",
+          "defaultTs": "false",
+          "source": "src/organisms/app_masthead.rs:17"
+        },
+        {
+          "name": "sidebar_id",
+          "rust": "Option<AttrValue>",
+          "ts": "string | undefined",
+          "optional": true,
+          "default": "default-trait",
+          "source": "src/organisms/app_masthead.rs:12"
+        },
+        {
+          "name": "toggle_label",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "expr",
+          "expr": "AttrValue::from(\"Toggle navigation\")",
+          "defaultTs": "\"Toggle navigation\"",
+          "source": "src/organisms/app_masthead.rs:19"
+        }
+      ]
+    },
+    {
+      "name": "AppShell",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/organisms/app_shell.rs:45",
+      "cells": 6,
+      "props": [
+        {
+          "name": "children",
+          "rust": "Children",
+          "ts": "ReactNode",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/organisms/app_shell.rs:35"
+        },
+        {
+          "name": "contained",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "expr",
+          "expr": "false",
+          "defaultTs": "false",
+          "source": "src/organisms/app_shell.rs:33"
+        },
+        {
+          "name": "main_id",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "expr",
+          "expr": "AttrValue::from(\"main\")",
+          "defaultTs": "\"main\"",
+          "source": "src/organisms/app_shell.rs:28"
+        },
+        {
+          "name": "sidebar",
+          "rust": "ShellSidebar",
+          "ts": "\"auto\" | \"expanded\" | \"collapsed\"",
+          "optional": false,
+          "default": "expr",
+          "expr": "ShellSidebar::Auto",
+          "source": "src/organisms/app_shell.rs:25"
+        },
+        {
+          "name": "skip_label",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "expr",
+          "expr": "AttrValue::from(\"Skip to content\")",
+          "defaultTs": "\"Skip to content\"",
+          "source": "src/organisms/app_shell.rs:30"
+        }
+      ]
+    },
+    {
+      "name": "AppSidebar",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/organisms/app_sidebar.rs:12",
+      "cells": 1,
+      "props": [
+        {
+          "name": "children",
+          "rust": "Children",
+          "ts": "ReactNode",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/organisms/app_sidebar.rs:8"
+        },
+        {
+          "name": "id",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/organisms/app_sidebar.rs:6"
         }
       ]
     },
@@ -137,19 +497,70 @@
       ]
     },
     {
+      "name": "Breadcrumb",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/molecules/breadcrumb.rs:23",
+      "cells": 13,
+      "props": [
+        {
+          "name": "items",
+          "rust": "Vec<BreadcrumbItem>",
+          "ts": "BreadcrumbItem[]",
+          "optional": false,
+          "default": "required",
+          "source": "src/molecules/breadcrumb.rs:19"
+        },
+        {
+          "name": "label",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "expr",
+          "expr": "AttrValue::Static(\"Breadcrumb\")",
+          "defaultTs": "\"Breadcrumb\"",
+          "source": "src/molecules/breadcrumb.rs:18"
+        }
+      ]
+    },
+    {
       "name": "Button",
       "status": "ok",
       "tier": "presentational",
-      "source": "src/atoms/button.rs:30",
-      "cells": 4,
+      "source": "src/atoms/button.rs:50",
+      "cells": 160,
       "props": [
+        {
+          "name": "action",
+          "rust": "Option<AttrValue>",
+          "ts": "string | undefined",
+          "optional": true,
+          "default": "default-trait",
+          "source": "src/atoms/button.rs:46"
+        },
+        {
+          "name": "compact",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/atoms/button.rs:43"
+        },
+        {
+          "name": "disabled",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/atoms/button.rs:37"
+        },
         {
           "name": "href",
           "rust": "Option<AttrValue>",
           "ts": "string | undefined",
           "optional": true,
           "default": "default-trait",
-          "source": "src/atoms/button.rs:26"
+          "source": "src/atoms/button.rs:34"
         },
         {
           "name": "label",
@@ -157,16 +568,24 @@
           "ts": "string",
           "optional": false,
           "default": "required",
-          "source": "src/atoms/button.rs:21"
+          "source": "src/atoms/button.rs:29"
+        },
+        {
+          "name": "submit",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/atoms/button.rs:40"
         },
         {
           "name": "variant",
           "rust": "ButtonVariant",
-          "ts": "\"primary\" | \"ghost\"",
+          "ts": "\"primary\" | \"ghost\" | \"secondary\" | \"plain\" | \"danger\"",
           "optional": false,
           "default": "expr",
           "expr": "ButtonVariant::Primary",
-          "source": "src/atoms/button.rs:23"
+          "source": "src/atoms/button.rs:31"
         }
       ]
     },
@@ -204,6 +623,74 @@
       ]
     },
     {
+      "name": "Card",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/molecules/card.rs:24",
+      "cells": 1,
+      "props": [
+        {
+          "name": "children",
+          "rust": "Children",
+          "ts": "ReactNode",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/molecules/card.rs:17"
+        }
+      ]
+    },
+    {
+      "name": "CardBody",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/molecules/card.rs:63",
+      "cells": 1,
+      "props": [
+        {
+          "name": "children",
+          "rust": "Children",
+          "ts": "ReactNode",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/molecules/card.rs:59"
+        }
+      ]
+    },
+    {
+      "name": "CardHeader",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/molecules/card.rs:39",
+      "cells": 5,
+      "props": [
+        {
+          "name": "children",
+          "rust": "Children",
+          "ts": "ReactNode",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/molecules/card.rs:35"
+        },
+        {
+          "name": "level",
+          "rust": "HeadingLevel",
+          "ts": "\"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\"",
+          "optional": false,
+          "default": "expr",
+          "expr": "HeadingLevel::H3",
+          "source": "src/molecules/card.rs:32"
+        },
+        {
+          "name": "title",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/molecules/card.rs:30"
+        }
+      ]
+    },
+    {
       "name": "CaseCard",
       "status": "ok",
       "tier": "presentational",
@@ -233,6 +720,71 @@
           "optional": false,
           "default": "required",
           "source": "src/molecules/case_card.rs:11"
+        }
+      ]
+    },
+    {
+      "name": "Checkbox",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/atoms/checkbox.rs:22",
+      "cells": 32,
+      "props": [
+        {
+          "name": "checked",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/atoms/checkbox.rs:13"
+        },
+        {
+          "name": "described_by",
+          "rust": "Option<AttrValue>",
+          "ts": "string | undefined",
+          "optional": true,
+          "default": "default-trait",
+          "source": "src/atoms/checkbox.rs:17"
+        },
+        {
+          "name": "disabled",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/atoms/checkbox.rs:15"
+        },
+        {
+          "name": "id",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/atoms/checkbox.rs:5"
+        },
+        {
+          "name": "label",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/atoms/checkbox.rs:6"
+        },
+        {
+          "name": "name",
+          "rust": "Option<AttrValue>",
+          "ts": "string | undefined",
+          "optional": true,
+          "default": "default-trait",
+          "source": "src/atoms/checkbox.rs:8"
+        },
+        {
+          "name": "value",
+          "rust": "Option<AttrValue>",
+          "ts": "string | undefined",
+          "optional": true,
+          "default": "default-trait",
+          "source": "src/atoms/checkbox.rs:10"
         }
       ]
     },
@@ -340,6 +892,61 @@
       "props": []
     },
     {
+      "name": "CopyableValue",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/atoms/copyable_value.rs:19",
+      "cells": 8,
+      "props": [
+        {
+          "name": "copy_label",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "expr",
+          "expr": "AttrValue::Static(\"Copy\")",
+          "defaultTs": "\"Copy\"",
+          "source": "src/atoms/copyable_value.rs:11"
+        },
+        {
+          "name": "copyable",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "expr",
+          "expr": "true",
+          "defaultTs": "true",
+          "source": "src/atoms/copyable_value.rs:9"
+        },
+        {
+          "name": "label",
+          "rust": "Option<AttrValue>",
+          "ts": "string | undefined",
+          "optional": true,
+          "default": "default-trait",
+          "source": "src/atoms/copyable_value.rs:7"
+        },
+        {
+          "name": "truncate",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "expr",
+          "expr": "true",
+          "defaultTs": "true",
+          "source": "src/atoms/copyable_value.rs:13"
+        },
+        {
+          "name": "value",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/atoms/copyable_value.rs:5"
+        }
+      ]
+    },
+    {
       "name": "CubeMetricTile",
       "status": "wasm-only",
       "reason": "data-driven chart: parses JSON-LD and renders in the browser via WebAssembly",
@@ -420,6 +1027,199 @@
           "optional": true,
           "default": "default-trait",
           "source": "src/charts/cube_donut.rs:22"
+        }
+      ]
+    },
+    {
+      "name": "DataTable",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/organisms/data_table.rs:31",
+      "cells": 24,
+      "props": [
+        {
+          "name": "caption",
+          "rust": "Option<AttrValue>",
+          "ts": "string | undefined",
+          "optional": true,
+          "default": "default-trait",
+          "source": "src/organisms/data_table.rs:20"
+        },
+        {
+          "name": "children",
+          "rust": "Children",
+          "ts": "ReactNode",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/organisms/data_table.rs:18"
+        },
+        {
+          "name": "compact",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/organisms/data_table.rs:22"
+        },
+        {
+          "name": "status",
+          "rust": "DataTableStatus",
+          "ts": "\"ready\" | \"loading\" | \"empty\"",
+          "optional": false,
+          "default": "expr",
+          "expr": "DataTableStatus::Ready",
+          "source": "src/organisms/data_table.rs:24"
+        },
+        {
+          "name": "status_text",
+          "rust": "Option<AttrValue>",
+          "ts": "string | undefined",
+          "optional": true,
+          "default": "default-trait",
+          "source": "src/organisms/data_table.rs:27"
+        }
+      ]
+    },
+    {
+      "name": "DataTableBody",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/atoms/data_table_body.rs:12",
+      "cells": 1,
+      "props": [
+        {
+          "name": "children",
+          "rust": "Children",
+          "ts": "ReactNode",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/atoms/data_table_body.rs:7"
+        }
+      ]
+    },
+    {
+      "name": "DataTableCell",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/atoms/data_table_cell.rs:36",
+      "cells": 10,
+      "props": [
+        {
+          "name": "children",
+          "rust": "Children",
+          "ts": "ReactNode",
+          "optional": false,
+          "default": "required",
+          "source": "src/atoms/data_table_cell.rs:26"
+        },
+        {
+          "name": "kind",
+          "rust": "DataTableCellKind",
+          "ts": "\"text\" | \"numeric\" | \"mono\" | \"actions\" | \"row-header\"",
+          "optional": false,
+          "default": "expr",
+          "expr": "DataTableCellKind::Text",
+          "source": "src/atoms/data_table_cell.rs:28"
+        },
+        {
+          "name": "label",
+          "rust": "Option<AttrValue>",
+          "ts": "string | undefined",
+          "optional": true,
+          "default": "default-trait",
+          "source": "src/atoms/data_table_cell.rs:31"
+        }
+      ]
+    },
+    {
+      "name": "DataTableHead",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/atoms/data_table_head.rs:12",
+      "cells": 1,
+      "props": [
+        {
+          "name": "children",
+          "rust": "Children",
+          "ts": "ReactNode",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/atoms/data_table_head.rs:7"
+        }
+      ]
+    },
+    {
+      "name": "DataTableHeading",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/atoms/data_table_heading.rs:37",
+      "cells": 16,
+      "props": [
+        {
+          "name": "label",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/atoms/data_table_heading.rs:26"
+        },
+        {
+          "name": "label_hidden",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/atoms/data_table_heading.rs:33"
+        },
+        {
+          "name": "name",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/atoms/data_table_heading.rs:25"
+        },
+        {
+          "name": "numeric",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/atoms/data_table_heading.rs:30"
+        },
+        {
+          "name": "sort",
+          "rust": "DataTableSort",
+          "ts": "\"not-sortable\" | \"unsorted\" | \"ascending\" | \"descending\"",
+          "optional": false,
+          "default": "expr",
+          "expr": "DataTableSort::NotSortable",
+          "source": "src/atoms/data_table_heading.rs:28"
+        }
+      ]
+    },
+    {
+      "name": "DataTableRow",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/atoms/data_table_row.rs:13",
+      "cells": 2,
+      "props": [
+        {
+          "name": "children",
+          "rust": "Children",
+          "ts": "ReactNode",
+          "optional": false,
+          "default": "required",
+          "source": "src/atoms/data_table_row.rs:5"
+        },
+        {
+          "name": "row_id",
+          "rust": "Option<AttrValue>",
+          "ts": "string | undefined",
+          "optional": true,
+          "default": "default-trait",
+          "source": "src/atoms/data_table_row.rs:8"
         }
       ]
     },
@@ -606,6 +1406,123 @@
       ]
     },
     {
+      "name": "DescriptionItem",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/atoms/description_item.rs:11",
+      "cells": 1,
+      "props": [
+        {
+          "name": "children",
+          "rust": "Children",
+          "ts": "ReactNode",
+          "optional": false,
+          "default": "required",
+          "source": "src/atoms/description_item.rs:6"
+        },
+        {
+          "name": "term",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/atoms/description_item.rs:5"
+        }
+      ]
+    },
+    {
+      "name": "DescriptionList",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/molecules/description_list.rs:35",
+      "cells": 6,
+      "props": [
+        {
+          "name": "children",
+          "rust": "Children",
+          "ts": "ReactNode",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/molecules/description_list.rs:27"
+        },
+        {
+          "name": "compact",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/molecules/description_list.rs:31"
+        },
+        {
+          "name": "layout",
+          "rust": "DescriptionLayout",
+          "ts": "\"stacked\" | \"horizontal\" | \"columns\"",
+          "optional": false,
+          "default": "expr",
+          "expr": "DescriptionLayout::Stacked",
+          "source": "src/molecules/description_list.rs:29"
+        }
+      ]
+    },
+    {
+      "name": "EmptyState",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/molecules/empty_state.rs:23",
+      "cells": 40,
+      "props": [
+        {
+          "name": "body",
+          "rust": "Option<AttrValue>",
+          "ts": "string | undefined",
+          "optional": true,
+          "default": "default-trait",
+          "source": "src/molecules/empty_state.rs:8"
+        },
+        {
+          "name": "children",
+          "rust": "Children",
+          "ts": "ReactNode",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/molecules/empty_state.rs:19"
+        },
+        {
+          "name": "compact",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/molecules/empty_state.rs:13"
+        },
+        {
+          "name": "icon",
+          "rust": "Option<AttrValue>",
+          "ts": "string | undefined",
+          "optional": true,
+          "default": "default-trait",
+          "source": "src/molecules/empty_state.rs:11"
+        },
+        {
+          "name": "level",
+          "rust": "HeadingLevel",
+          "ts": "\"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\"",
+          "optional": false,
+          "default": "expr",
+          "expr": "HeadingLevel::H2",
+          "source": "src/molecules/empty_state.rs:16"
+        },
+        {
+          "name": "title",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/molecules/empty_state.rs:6"
+        }
+      ]
+    },
+    {
       "name": "EvolutionBadge",
       "status": "ok",
       "tier": "presentational",
@@ -627,6 +1544,122 @@
           "optional": false,
           "default": "required",
           "source": "src/atoms/evolution_badge.rs:18"
+        }
+      ]
+    },
+    {
+      "name": "FormActions",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/molecules/form_actions.rs:28",
+      "cells": 2,
+      "props": [
+        {
+          "name": "align",
+          "rust": "FormActionsAlign",
+          "ts": "\"start\" | \"end\"",
+          "optional": false,
+          "default": "expr",
+          "expr": "FormActionsAlign::Start",
+          "source": "src/molecules/form_actions.rs:21"
+        },
+        {
+          "name": "children",
+          "rust": "Children",
+          "ts": "ReactNode",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/molecules/form_actions.rs:23"
+        }
+      ]
+    },
+    {
+      "name": "FormField",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/molecules/form_field.rs:25",
+      "cells": 8,
+      "props": [
+        {
+          "name": "children",
+          "rust": "Children",
+          "ts": "ReactNode",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/molecules/form_field.rs:18"
+        },
+        {
+          "name": "error",
+          "rust": "Option<AttrValue>",
+          "ts": "string | undefined",
+          "optional": true,
+          "default": "default-trait",
+          "source": "src/molecules/form_field.rs:15"
+        },
+        {
+          "name": "help",
+          "rust": "Option<AttrValue>",
+          "ts": "string | undefined",
+          "optional": true,
+          "default": "default-trait",
+          "source": "src/molecules/form_field.rs:12"
+        },
+        {
+          "name": "id",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/molecules/form_field.rs:6"
+        },
+        {
+          "name": "label",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/molecules/form_field.rs:7"
+        },
+        {
+          "name": "required",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/molecules/form_field.rs:9"
+        }
+      ]
+    },
+    {
+      "name": "FormSection",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/molecules/form_section.rs:14",
+      "cells": 2,
+      "props": [
+        {
+          "name": "children",
+          "rust": "Children",
+          "ts": "ReactNode",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/molecules/form_section.rs:9"
+        },
+        {
+          "name": "description",
+          "rust": "Option<AttrValue>",
+          "ts": "string | undefined",
+          "optional": true,
+          "default": "default-trait",
+          "source": "src/molecules/form_section.rs:7"
+        },
+        {
+          "name": "title",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/molecules/form_section.rs:5"
         }
       ]
     },
@@ -1136,6 +2169,132 @@
       "props": []
     },
     {
+      "name": "PageHeader",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/molecules/page_header.rs:14",
+      "cells": 2,
+      "props": [
+        {
+          "name": "children",
+          "rust": "Children",
+          "ts": "ReactNode",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/molecules/page_header.rs:10"
+        },
+        {
+          "name": "description",
+          "rust": "Option<AttrValue>",
+          "ts": "string | undefined",
+          "optional": true,
+          "default": "default-trait",
+          "source": "src/molecules/page_header.rs:7"
+        },
+        {
+          "name": "title",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/molecules/page_header.rs:5"
+        }
+      ]
+    },
+    {
+      "name": "Pagination",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/molecules/pagination.rs:18",
+      "cells": 1,
+      "props": [
+        {
+          "name": "children",
+          "rust": "Children",
+          "ts": "ReactNode",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/molecules/pagination.rs:14"
+        },
+        {
+          "name": "label",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "expr",
+          "expr": "AttrValue::Static(\"Pagination\")",
+          "defaultTs": "\"Pagination\"",
+          "source": "src/molecules/pagination.rs:6"
+        },
+        {
+          "name": "summary",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/molecules/pagination.rs:8"
+        }
+      ]
+    },
+    {
+      "name": "PaginationItem",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/molecules/pagination_item.rs:30",
+      "cells": 24,
+      "props": [
+        {
+          "name": "current",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/molecules/pagination_item.rs:23"
+        },
+        {
+          "name": "disabled",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/molecules/pagination_item.rs:26"
+        },
+        {
+          "name": "href",
+          "rust": "Option<AttrValue>",
+          "ts": "string | undefined",
+          "optional": true,
+          "default": "default-trait",
+          "source": "src/molecules/pagination_item.rs:21"
+        },
+        {
+          "name": "kind",
+          "rust": "PaginationItemKind",
+          "ts": "\"page\" | \"previous\" | \"next\"",
+          "optional": false,
+          "default": "expr",
+          "expr": "PaginationItemKind::Page",
+          "source": "src/molecules/pagination_item.rs:18"
+        },
+        {
+          "name": "label",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/molecules/pagination_item.rs:14"
+        },
+        {
+          "name": "page",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/molecules/pagination_item.rs:16"
+        }
+      ]
+    },
+    {
       "name": "PaletteGroup",
       "status": "ok",
       "tier": "presentational",
@@ -1468,6 +2627,120 @@
       ]
     },
     {
+      "name": "Select",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/atoms/select.rs:28",
+      "cells": 64,
+      "props": [
+        {
+          "name": "children",
+          "rust": "Children",
+          "ts": "ReactNode",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/atoms/select.rs:23"
+        },
+        {
+          "name": "described_by",
+          "rust": "Option<AttrValue>",
+          "ts": "string | undefined",
+          "optional": true,
+          "default": "default-trait",
+          "source": "src/atoms/select.rs:18"
+        },
+        {
+          "name": "disabled",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/atoms/select.rs:14"
+        },
+        {
+          "name": "id",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/atoms/select.rs:5"
+        },
+        {
+          "name": "invalid",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/atoms/select.rs:16"
+        },
+        {
+          "name": "name",
+          "rust": "Option<AttrValue>",
+          "ts": "string | undefined",
+          "optional": true,
+          "default": "default-trait",
+          "source": "src/atoms/select.rs:7"
+        },
+        {
+          "name": "placeholder",
+          "rust": "Option<AttrValue>",
+          "ts": "string | undefined",
+          "optional": true,
+          "default": "default-trait",
+          "source": "src/atoms/select.rs:10"
+        },
+        {
+          "name": "required",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/atoms/select.rs:12"
+        }
+      ]
+    },
+    {
+      "name": "SelectOption",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/atoms/select_option.rs:15",
+      "cells": 4,
+      "props": [
+        {
+          "name": "disabled",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/atoms/select_option.rs:10"
+        },
+        {
+          "name": "label",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/atoms/select_option.rs:6"
+        },
+        {
+          "name": "selected",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/atoms/select_option.rs:8"
+        },
+        {
+          "name": "value",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/atoms/select_option.rs:5"
+        }
+      ]
+    },
+    {
       "name": "ShapeCard",
       "status": "ok",
       "tier": "presentational",
@@ -1497,6 +2770,101 @@
           "optional": false,
           "default": "required",
           "source": "src/molecules/shape_card.rs:7"
+        }
+      ]
+    },
+    {
+      "name": "SidebarNav",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/molecules/sidebar_nav.rs:12",
+      "cells": 1,
+      "props": [
+        {
+          "name": "children",
+          "rust": "Children",
+          "ts": "ReactNode",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/molecules/sidebar_nav.rs:8"
+        },
+        {
+          "name": "label",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "expr",
+          "expr": "AttrValue::from(\"Main navigation\")",
+          "defaultTs": "\"Main navigation\"",
+          "source": "src/molecules/sidebar_nav.rs:6"
+        }
+      ]
+    },
+    {
+      "name": "SidebarNavGroup",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/molecules/sidebar_nav_group.rs:13",
+      "cells": 2,
+      "props": [
+        {
+          "name": "children",
+          "rust": "Children",
+          "ts": "ReactNode",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/molecules/sidebar_nav_group.rs:9"
+        },
+        {
+          "name": "title",
+          "rust": "Option<AttrValue>",
+          "ts": "string | undefined",
+          "optional": true,
+          "default": "default-trait",
+          "source": "src/molecules/sidebar_nav_group.rs:6"
+        }
+      ]
+    },
+    {
+      "name": "SidebarNavItem",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/atoms/sidebar_nav_item.rs:16",
+      "cells": 4,
+      "props": [
+        {
+          "name": "active",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "expr",
+          "expr": "false",
+          "defaultTs": "false",
+          "source": "src/atoms/sidebar_nav_item.rs:9"
+        },
+        {
+          "name": "href",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/atoms/sidebar_nav_item.rs:5"
+        },
+        {
+          "name": "icon",
+          "rust": "Option<AttrValue>",
+          "ts": "string | undefined",
+          "optional": true,
+          "default": "default-trait",
+          "source": "src/atoms/sidebar_nav_item.rs:12"
+        },
+        {
+          "name": "label",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/atoms/sidebar_nav_item.rs:6"
         }
       ]
     },
@@ -1551,6 +2919,61 @@
       ]
     },
     {
+      "name": "Skeleton",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/atoms/skeleton.rs:51",
+      "cells": 12,
+      "props": [
+        {
+          "name": "shape",
+          "rust": "SkeletonShape",
+          "ts": "\"line\" | \"block\" | \"circle\"",
+          "optional": false,
+          "default": "expr",
+          "expr": "SkeletonShape::Line",
+          "source": "src/atoms/skeleton.rs:42"
+        },
+        {
+          "name": "width",
+          "rust": "SkeletonWidth",
+          "ts": "\"full\" | \"three-quarters\" | \"half\" | \"quarter\"",
+          "optional": false,
+          "default": "expr",
+          "expr": "SkeletonWidth::Full",
+          "source": "src/atoms/skeleton.rs:45"
+        }
+      ]
+    },
+    {
+      "name": "Spinner",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/atoms/spinner.rs:30",
+      "cells": 3,
+      "props": [
+        {
+          "name": "label",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "expr",
+          "expr": "AttrValue::Static(\"Loading…\")",
+          "defaultTs": "\"Loading…\"",
+          "source": "src/atoms/spinner.rs:26"
+        },
+        {
+          "name": "size",
+          "rust": "SpinnerSize",
+          "ts": "\"small\" | \"medium\" | \"large\"",
+          "optional": false,
+          "default": "expr",
+          "expr": "SpinnerSize::Medium",
+          "source": "src/atoms/spinner.rs:23"
+        }
+      ]
+    },
+    {
       "name": "StackedBarChart",
       "status": "wasm-only",
       "reason": "data-driven chart: parses JSON-LD and renders in the browser via WebAssembly",
@@ -1581,6 +3004,40 @@
           "optional": true,
           "default": "default-trait",
           "source": "src/charts/stacked.rs:18"
+        }
+      ]
+    },
+    {
+      "name": "StatusLabel",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/atoms/status_label.rs:53",
+      "cells": 10,
+      "props": [
+        {
+          "name": "compact",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/atoms/status_label.rs:39"
+        },
+        {
+          "name": "label",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/atoms/status_label.rs:35"
+        },
+        {
+          "name": "tone",
+          "rust": "StatusTone",
+          "ts": "\"neutral\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+          "optional": false,
+          "default": "expr",
+          "expr": "StatusTone::Neutral",
+          "source": "src/atoms/status_label.rs:37"
         }
       ]
     },
@@ -1630,6 +3087,155 @@
           "optional": true,
           "default": "default-trait",
           "source": "src/molecules/swatch.rs:40"
+        }
+      ]
+    },
+    {
+      "name": "Switch",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/atoms/switch.rs:23",
+      "cells": 32,
+      "props": [
+        {
+          "name": "checked",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/atoms/switch.rs:11"
+        },
+        {
+          "name": "described_by",
+          "rust": "Option<AttrValue>",
+          "ts": "string | undefined",
+          "optional": true,
+          "default": "default-trait",
+          "source": "src/atoms/switch.rs:18"
+        },
+        {
+          "name": "disabled",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/atoms/switch.rs:13"
+        },
+        {
+          "name": "id",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/atoms/switch.rs:5"
+        },
+        {
+          "name": "label",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/atoms/switch.rs:6"
+        },
+        {
+          "name": "label_hidden",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/atoms/switch.rs:16"
+        },
+        {
+          "name": "name",
+          "rust": "Option<AttrValue>",
+          "ts": "string | undefined",
+          "optional": true,
+          "default": "default-trait",
+          "source": "src/atoms/switch.rs:8"
+        }
+      ]
+    },
+    {
+      "name": "TabPanel",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/atoms/tab_panel.rs:19",
+      "cells": 2,
+      "props": [
+        {
+          "name": "children",
+          "rust": "Children",
+          "ts": "ReactNode",
+          "optional": false,
+          "default": "required",
+          "source": "src/atoms/tab_panel.rs:15"
+        },
+        {
+          "name": "selected",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "expr",
+          "expr": "false",
+          "defaultTs": "false",
+          "source": "src/atoms/tab_panel.rs:14"
+        },
+        {
+          "name": "tab",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/atoms/tab_panel.rs:11"
+        },
+        {
+          "name": "tabs_id",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/atoms/tab_panel.rs:9"
+        }
+      ]
+    },
+    {
+      "name": "Tabs",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/molecules/tabs.rs:30",
+      "cells": 13,
+      "props": [
+        {
+          "name": "children",
+          "rust": "Children",
+          "ts": "ReactNode",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/molecules/tabs.rs:26"
+        },
+        {
+          "name": "id",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/molecules/tabs.rs:20"
+        },
+        {
+          "name": "label",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/molecules/tabs.rs:22"
+        },
+        {
+          "name": "tabs",
+          "rust": "Vec<TabItem>",
+          "ts": "TabItem[]",
+          "optional": false,
+          "default": "required",
+          "source": "src/molecules/tabs.rs:23"
         }
       ]
     },
@@ -1698,6 +3304,350 @@
           "optional": false,
           "default": "default-trait",
           "source": "src/molecules/text_field.rs:18"
+        }
+      ]
+    },
+    {
+      "name": "TextInput",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/atoms/text_input.rs:60",
+      "cells": 15,
+      "props": [
+        {
+          "name": "described_by",
+          "rust": "Option<AttrValue>",
+          "ts": "string | undefined",
+          "optional": true,
+          "default": "default-trait",
+          "source": "src/atoms/text_input.rs:47"
+        },
+        {
+          "name": "disabled",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/atoms/text_input.rs:40"
+        },
+        {
+          "name": "id",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/atoms/text_input.rs:28"
+        },
+        {
+          "name": "invalid",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/atoms/text_input.rs:44"
+        },
+        {
+          "name": "kind",
+          "rust": "TextInputKind",
+          "ts": "\"text\" | \"email\" | \"url\" | \"password\" | \"search\" | \"number\"",
+          "optional": false,
+          "default": "expr",
+          "expr": "TextInputKind::Text",
+          "source": "src/atoms/text_input.rs:30"
+        },
+        {
+          "name": "mono",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/atoms/text_input.rs:50"
+        },
+        {
+          "name": "name",
+          "rust": "Option<AttrValue>",
+          "ts": "string | undefined",
+          "optional": true,
+          "default": "default-trait",
+          "source": "src/atoms/text_input.rs:32"
+        },
+        {
+          "name": "placeholder",
+          "rust": "Option<AttrValue>",
+          "ts": "string | undefined",
+          "optional": true,
+          "default": "default-trait",
+          "source": "src/atoms/text_input.rs:36"
+        },
+        {
+          "name": "readonly",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/atoms/text_input.rs:42"
+        },
+        {
+          "name": "required",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/atoms/text_input.rs:38"
+        },
+        {
+          "name": "value",
+          "rust": "Option<AttrValue>",
+          "ts": "string | undefined",
+          "optional": true,
+          "default": "default-trait",
+          "source": "src/atoms/text_input.rs:34"
+        }
+      ]
+    },
+    {
+      "name": "Textarea",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/atoms/textarea.rs:31",
+      "cells": 9,
+      "props": [
+        {
+          "name": "described_by",
+          "rust": "Option<AttrValue>",
+          "ts": "string | undefined",
+          "optional": true,
+          "default": "default-trait",
+          "source": "src/atoms/textarea.rs:24"
+        },
+        {
+          "name": "disabled",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/atoms/textarea.rs:18"
+        },
+        {
+          "name": "id",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/atoms/textarea.rs:5"
+        },
+        {
+          "name": "invalid",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/atoms/textarea.rs:22"
+        },
+        {
+          "name": "mono",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/atoms/textarea.rs:26"
+        },
+        {
+          "name": "name",
+          "rust": "Option<AttrValue>",
+          "ts": "string | undefined",
+          "optional": true,
+          "default": "default-trait",
+          "source": "src/atoms/textarea.rs:7"
+        },
+        {
+          "name": "placeholder",
+          "rust": "Option<AttrValue>",
+          "ts": "string | undefined",
+          "optional": true,
+          "default": "default-trait",
+          "source": "src/atoms/textarea.rs:14"
+        },
+        {
+          "name": "readonly",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/atoms/textarea.rs:20"
+        },
+        {
+          "name": "required",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/atoms/textarea.rs:16"
+        },
+        {
+          "name": "value",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/atoms/textarea.rs:12"
+        }
+      ]
+    },
+    {
+      "name": "Toast",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/molecules/toast.rs:22",
+      "cells": 16,
+      "props": [
+        {
+          "name": "children",
+          "rust": "Children",
+          "ts": "ReactNode",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/molecules/toast.rs:10"
+        },
+        {
+          "name": "dismiss_label",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "expr",
+          "expr": "AttrValue::Static(\"Dismiss\")",
+          "defaultTs": "\"Dismiss\"",
+          "source": "src/molecules/toast.rs:14"
+        },
+        {
+          "name": "dismissible",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "expr",
+          "expr": "true",
+          "defaultTs": "true",
+          "source": "src/molecules/toast.rs:12"
+        },
+        {
+          "name": "id",
+          "rust": "Option<AttrValue>",
+          "ts": "string | undefined",
+          "optional": true,
+          "default": "default-trait",
+          "source": "src/molecules/toast.rs:17"
+        },
+        {
+          "name": "title",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/molecules/toast.rs:6"
+        },
+        {
+          "name": "variant",
+          "rust": "AlertVariant",
+          "ts": "\"info\" | \"success\" | \"warning\" | \"danger\"",
+          "optional": false,
+          "default": "expr",
+          "expr": "AlertVariant::Info",
+          "source": "src/molecules/toast.rs:8"
+        }
+      ]
+    },
+    {
+      "name": "ToastStack",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/molecules/toast_stack.rs:56",
+      "cells": 8,
+      "props": [
+        {
+          "name": "children",
+          "rust": "Children",
+          "ts": "ReactNode",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/molecules/toast_stack.rs:48"
+        },
+        {
+          "name": "inline",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/molecules/toast_stack.rs:46"
+        },
+        {
+          "name": "label",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "expr",
+          "expr": "AttrValue::Static(\"Notifications\")",
+          "defaultTs": "\"Notifications\"",
+          "source": "src/molecules/toast_stack.rs:43"
+        },
+        {
+          "name": "position",
+          "rust": "ToastPosition",
+          "ts": "\"top-end\" | \"bottom-end\" | \"top-center\" | \"bottom-center\"",
+          "optional": false,
+          "default": "expr",
+          "expr": "ToastPosition::TopEnd",
+          "source": "src/molecules/toast_stack.rs:41"
+        }
+      ]
+    },
+    {
+      "name": "Toolbar",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/molecules/toolbar.rs:14",
+      "cells": 2,
+      "props": [
+        {
+          "name": "children",
+          "rust": "Children",
+          "ts": "ReactNode",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/molecules/toolbar.rs:10"
+        },
+        {
+          "name": "label",
+          "rust": "Option<AttrValue>",
+          "ts": "string | undefined",
+          "optional": true,
+          "default": "default-trait",
+          "source": "src/molecules/toolbar.rs:7"
+        }
+      ]
+    },
+    {
+      "name": "ToolbarGroup",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/molecules/toolbar_group.rs:28",
+      "cells": 2,
+      "props": [
+        {
+          "name": "align",
+          "rust": "ToolbarAlign",
+          "ts": "\"start\" | \"end\"",
+          "optional": false,
+          "default": "expr",
+          "expr": "ToolbarAlign::Start",
+          "source": "src/molecules/toolbar_group.rs:22"
+        },
+        {
+          "name": "children",
+          "rust": "Children",
+          "ts": "ReactNode",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/molecules/toolbar_group.rs:24"
         }
       ]
     },
@@ -1810,6 +3760,17 @@
   ],
   "types": [
     {
+      "name": "AlertVariant",
+      "source": "src/molecules/alert.rs:6",
+      "kind": "enum",
+      "union": [
+        "\"info\"",
+        "\"success\"",
+        "\"warning\"",
+        "\"danger\""
+      ]
+    },
+    {
       "name": "BadgeVariant",
       "source": "src/atoms/onto_badge.rs:20",
       "kind": "enum",
@@ -1829,12 +3790,46 @@
       ]
     },
     {
+      "name": "BreadcrumbItem",
+      "source": "src/molecules/breadcrumb.rs:5",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "current",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "required",
+          "source": "src/molecules/breadcrumb.rs:10"
+        },
+        {
+          "name": "href",
+          "rust": "Option<AttrValue>",
+          "ts": "string | undefined",
+          "optional": true,
+          "default": "required",
+          "source": "src/molecules/breadcrumb.rs:8"
+        },
+        {
+          "name": "label",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/molecules/breadcrumb.rs:6"
+        }
+      ]
+    },
+    {
       "name": "ButtonVariant",
-      "source": "src/atoms/button.rs:5",
+      "source": "src/atoms/button.rs:7",
       "kind": "enum",
       "union": [
         "\"primary\"",
-        "\"ghost\""
+        "\"ghost\"",
+        "\"secondary\"",
+        "\"plain\"",
+        "\"danger\""
       ]
     },
     {
@@ -1882,6 +3877,70 @@
           "default": "required",
           "source": "src/molecules/palette_group.rs:14"
         }
+      ]
+    },
+    {
+      "name": "DataTableCellKind",
+      "source": "src/atoms/data_table_cell.rs:4",
+      "kind": "enum",
+      "union": [
+        "\"text\"",
+        "\"numeric\"",
+        "\"mono\"",
+        "\"actions\"",
+        "\"row-header\""
+      ]
+    },
+    {
+      "name": "DataTableSort",
+      "source": "src/atoms/data_table_heading.rs:4",
+      "kind": "enum",
+      "union": [
+        "\"not-sortable\"",
+        "\"unsorted\"",
+        "\"ascending\"",
+        "\"descending\""
+      ]
+    },
+    {
+      "name": "DataTableStatus",
+      "source": "src/organisms/data_table.rs:4",
+      "kind": "enum",
+      "union": [
+        "\"ready\"",
+        "\"loading\"",
+        "\"empty\""
+      ]
+    },
+    {
+      "name": "DescriptionLayout",
+      "source": "src/molecules/description_list.rs:4",
+      "kind": "enum",
+      "union": [
+        "\"stacked\"",
+        "\"horizontal\"",
+        "\"columns\""
+      ]
+    },
+    {
+      "name": "FormActionsAlign",
+      "source": "src/molecules/form_actions.rs:4",
+      "kind": "enum",
+      "union": [
+        "\"start\"",
+        "\"end\""
+      ]
+    },
+    {
+      "name": "HeadingLevel",
+      "source": "src/molecules/card.rs:5",
+      "kind": "enum",
+      "union": [
+        "\"h2\"",
+        "\"h3\"",
+        "\"h4\"",
+        "\"h5\"",
+        "\"h6\""
       ]
     },
     {
@@ -1933,6 +3992,34 @@
       ]
     },
     {
+      "name": "MenuAlign",
+      "source": "src/molecules/action_menu.rs:14",
+      "kind": "enum",
+      "union": [
+        "\"start\"",
+        "\"end\""
+      ]
+    },
+    {
+      "name": "MenuItemCheck",
+      "source": "src/molecules/action_menu_item.rs:5",
+      "kind": "enum",
+      "union": [
+        "\"none\"",
+        "\"checked\"",
+        "\"unchecked\""
+      ]
+    },
+    {
+      "name": "MenuToggle",
+      "source": "src/molecules/action_menu.rs:5",
+      "kind": "enum",
+      "union": [
+        "\"label\"",
+        "\"kebab\""
+      ]
+    },
+    {
       "name": "NavLink",
       "source": "src/organisms/main_nav.rs:4",
       "kind": "struct",
@@ -1953,6 +4040,16 @@
           "default": "required",
           "source": "src/organisms/main_nav.rs:6"
         }
+      ]
+    },
+    {
+      "name": "PaginationItemKind",
+      "source": "src/molecules/pagination_item.rs:5",
+      "kind": "enum",
+      "union": [
+        "\"page\"",
+        "\"previous\"",
+        "\"next\""
       ]
     },
     {
@@ -2034,6 +4131,16 @@
       ]
     },
     {
+      "name": "ShellSidebar",
+      "source": "src/organisms/app_shell.rs:5",
+      "kind": "enum",
+      "union": [
+        "\"auto\"",
+        "\"expanded\"",
+        "\"collapsed\""
+      ]
+    },
+    {
       "name": "SiteNavLink",
       "source": "src/organisms/site_header.rs:6",
       "kind": "struct",
@@ -2065,6 +4172,88 @@
       ]
     },
     {
+      "name": "SkeletonShape",
+      "source": "src/atoms/skeleton.rs:4",
+      "kind": "enum",
+      "union": [
+        "\"line\"",
+        "\"block\"",
+        "\"circle\""
+      ]
+    },
+    {
+      "name": "SkeletonWidth",
+      "source": "src/atoms/skeleton.rs:11",
+      "kind": "enum",
+      "union": [
+        "\"full\"",
+        "\"three-quarters\"",
+        "\"half\"",
+        "\"quarter\""
+      ]
+    },
+    {
+      "name": "SpinnerSize",
+      "source": "src/atoms/spinner.rs:4",
+      "kind": "enum",
+      "union": [
+        "\"small\"",
+        "\"medium\"",
+        "\"large\""
+      ]
+    },
+    {
+      "name": "StatusTone",
+      "source": "src/atoms/status_label.rs:4",
+      "kind": "enum",
+      "union": [
+        "\"neutral\"",
+        "\"info\"",
+        "\"success\"",
+        "\"warning\"",
+        "\"danger\""
+      ]
+    },
+    {
+      "name": "TabItem",
+      "source": "src/molecules/tabs.rs:5",
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "disabled",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "required",
+          "source": "src/molecules/tabs.rs:10"
+        },
+        {
+          "name": "label",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/molecules/tabs.rs:8"
+        },
+        {
+          "name": "name",
+          "rust": "AttrValue",
+          "ts": "string",
+          "optional": false,
+          "default": "required",
+          "source": "src/molecules/tabs.rs:7"
+        },
+        {
+          "name": "selected",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "required",
+          "source": "src/molecules/tabs.rs:9"
+        }
+      ]
+    },
+    {
       "name": "TagLabelTone",
       "source": "src/atoms/tag_label.rs:5",
       "kind": "enum",
@@ -2080,6 +4269,39 @@
       "union": [
         "\"input\"",
         "\"textarea\""
+      ]
+    },
+    {
+      "name": "TextInputKind",
+      "source": "src/atoms/text_input.rs:4",
+      "kind": "enum",
+      "union": [
+        "\"text\"",
+        "\"email\"",
+        "\"url\"",
+        "\"password\"",
+        "\"search\"",
+        "\"number\""
+      ]
+    },
+    {
+      "name": "ToastPosition",
+      "source": "src/molecules/toast_stack.rs:4",
+      "kind": "enum",
+      "union": [
+        "\"top-end\"",
+        "\"bottom-end\"",
+        "\"top-center\"",
+        "\"bottom-center\""
+      ]
+    },
+    {
+      "name": "ToolbarAlign",
+      "source": "src/molecules/toolbar_group.rs:4",
+      "kind": "enum",
+      "union": [
+        "\"start\"",
+        "\"end\""
       ]
     },
     {

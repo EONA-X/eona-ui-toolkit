@@ -353,6 +353,8 @@ pub fn components_gallery() -> Html {
 
             { live_charts() }
 
+            { super::app_gallery::app_primitives() }
+
             <section class="block" id="snippets">
                 <div class="wrap">
                     <SectionHead number="10" kicker="three stacks" title="Every component, in every stack" />

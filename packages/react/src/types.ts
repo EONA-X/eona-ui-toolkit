@@ -4,6 +4,16 @@
 // Rust; each carries the `file:line` it came from, and is optional when
 // the Rust field is `Option<T>`.
 
+/** `BreadcrumbItem` — src/molecules/breadcrumb.rs:5 */
+export interface BreadcrumbItem {
+  /** `AttrValue` — src/molecules/breadcrumb.rs:6 */
+  label: string;
+  /** `Option<AttrValue>` — src/molecules/breadcrumb.rs:8 */
+  href?: string | undefined;
+  /** `bool` — src/molecules/breadcrumb.rs:10 */
+  current: boolean;
+}
+
 /** `ColorSpec` — src/molecules/palette_group.rs:6 */
 export interface ColorSpec {
   /** `AttrValue` — src/molecules/palette_group.rs:7 */
@@ -58,4 +68,16 @@ export interface SiteNavLink {
   label: string;
   /** `bool` — src/organisms/site_header.rs:9 */
   current: boolean;
+}
+
+/** `TabItem` — src/molecules/tabs.rs:5 */
+export interface TabItem {
+  /** `AttrValue` — src/molecules/tabs.rs:7 */
+  name: string;
+  /** `AttrValue` — src/molecules/tabs.rs:8 */
+  label: string;
+  /** `bool` — src/molecules/tabs.rs:9 */
+  selected: boolean;
+  /** `bool` — src/molecules/tabs.rs:10 */
+  disabled: boolean;
 }

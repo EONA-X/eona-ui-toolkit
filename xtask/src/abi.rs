@@ -1392,7 +1392,7 @@ mod tests {
             .iter()
             .filter(|c| !matches!(c.status, Status::Excluded { .. } | Status::WasmOnly { .. }))
             .count();
-        assert_eq!(in_scope, 42, "#809 scopes 38 components, plus #822's three charts, plus CodeTabs (#1219)");
+        assert_eq!(in_scope, 87, "#1462 application primitives add 45; #809 scopes 38 components, plus #822's three charts, plus CodeTabs (#1219)");
 
         // Every in-scope component must have rendered at least one cell; a zero
         // there is an axis the matrix dropped, not a component with no props.
@@ -1453,7 +1453,7 @@ mod tests {
             .iter()
             .find(|p| p.name == "variant")
             .unwrap();
-        assert_eq!(variant.ts, "\"primary\" | \"ghost\"");
+        assert_eq!(variant.ts, "\"primary\" | \"ghost\" | \"secondary\" | \"plain\" | \"danger\"");
         assert!(matches!(&variant.default, AbiDefault::Expr { expr, .. }
             if expr == "ButtonVariant::Primary"));
 
@@ -1471,7 +1471,7 @@ mod tests {
             .as_array()
             .unwrap();
         let v = props.iter().find(|p| p["name"] == "variant").unwrap();
-        assert_eq!(v["ts"], "\"primary\" | \"ghost\"");
+        assert_eq!(v["ts"], "\"primary\" | \"ghost\" | \"secondary\" | \"plain\" | \"danger\"");
         assert_eq!(v["default"], "expr");
     }
 
