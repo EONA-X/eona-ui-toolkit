@@ -358,7 +358,7 @@ component for a React app, a Svelte component or `@eona-x/ui-toolkit-svelte/wasm
 ```sh
 cargo test --features ssr,charts                        # SSR parity + demo-page contracts + the chart reader
 tests/differential.sh <eona-vocabularies-reference>     # reader and SHACL shapes agree (needs pyshacl)
-(cd tests/demo-page && npm ci && npm test)              # page glue: stack tabs, Copy, live charts
+(cd tests/demo-page && npm ci && npm test)              # page glue: stack tabs, Copy, live charts, app hooks
 cargo check --target wasm32-unknown-unknown --features csr
 cargo clippy --all-targets --features ssr
 cargo test -p xtask                                     # the generator's own suite

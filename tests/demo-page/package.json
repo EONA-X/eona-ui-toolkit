@@ -1,7 +1,7 @@
 {
   "name": "eona-ui-toolkit-demo-page",
   "private": true,
-  "description": "jsdom tests for assets/demo-page.js: the YEW | SVELTE | REACT tabs and the Copy buttons.",
+  "description": "jsdom tests for assets/demo-page.js: the YEW | SVELTE | REACT tabs, the Copy buttons, and the application primitive hooks.",
   "type": "module",
   "scripts": {
     "test": "node --test"
