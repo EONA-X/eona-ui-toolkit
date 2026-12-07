@@ -1,17 +1,27 @@
 mod badge_num;
 mod button;
+mod checkbox;
 mod code_block;
 mod evolution_badge;
 mod onto_badge;
 mod pill;
 mod pill_button;
+mod select;
+mod switch;
 mod tag_label;
+mod text_input;
+mod textarea;
 
 pub use badge_num::BadgeNum;
-pub use button::{Button, ButtonVariant};
+pub use button::{Button, ButtonProps, ButtonVariant};
+pub use checkbox::{Checkbox, CheckboxProps};
 pub use code_block::CodeBlock;
 pub use evolution_badge::EvolutionBadge;
 pub use onto_badge::{BadgeVariant, OntoBadge, OntoBadgeProps};
 pub use pill::{Pill, PillTone};
 pub use pill_button::{PillButton, PillButtonKind};
+pub use select::{Select, SelectOption, SelectProps};
+pub use switch::{Switch, SwitchProps};
 pub use tag_label::{TagLabel, TagLabelTone};
+pub use text_input::{TextInput, TextInputKind, TextInputProps};
+pub use textarea::{Textarea, TextareaProps};
