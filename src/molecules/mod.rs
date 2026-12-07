@@ -1,7 +1,9 @@
 mod accordion_item;
 mod alert;
+mod action_menu;
 mod annotation;
 mod bg_check_item;
+mod breadcrumb;
 mod callout;
 mod case_card;
 mod code_tabs;
@@ -31,6 +33,7 @@ mod score_donut;
 mod section_head;
 mod shape_card;
 mod swatch;
+mod tabs;
 mod text_field;
 mod toast;
 mod toast_stack;
@@ -44,8 +47,12 @@ mod toolbar;
 mod toolbar_group;
 pub use accordion_item::AccordionItem;
 pub use alert::{Alert, AlertProps, AlertVariant};
+pub use action_menu::{
+    ActionMenu, ActionMenuItem, ActionMenuProps, MenuAlign, MenuItemCheck, MenuToggle,
+};
 pub use annotation::{OntoAnnotation, OntoAnnotationProps};
 pub use bg_check_item::BgCheckItem;
+pub use breadcrumb::{Breadcrumb, BreadcrumbItem, BreadcrumbProps};
 pub use callout::Callout;
 pub use case_card::CaseCard;
 pub use code_tabs::CodeTabs;
@@ -78,6 +85,7 @@ pub use shape_card::ShapeCard;
 pub use sidebar_nav::{SidebarNav, SidebarNavProps};
 pub use sidebar_nav_group::{SidebarNavGroup, SidebarNavGroupProps};
 pub use swatch::{Swatch, contrast_color};
+pub use tabs::{TabItem, Tabs, TabsProps};
 pub use text_field::{TextField, TextFieldKind};
 pub use toolbar::{Toolbar, ToolbarProps};
 pub use toolbar_group::{ToolbarAlign, ToolbarGroup, ToolbarGroupProps};
