@@ -114,7 +114,7 @@ async fn app_glue_selectors_match_the_rendered_markup() {
         ("eona-pagination__edge", "Pagination Previous/Next items"),
         ("data-clear", "SearchInput clear"),
         ("data-popover-toggle", "Popover trigger"),
-        ("data-drawer-toggle", "Drawer toggle"),
+        ("data-drawer-toggle=\"", "Drawer toggle"),
         ("data-modal-open", "AppModal opener"),
         ("eona-drawer--inline", "inline Drawer (kept open on Escape)"),
         ("eona-modal__dialog", "AppModal focus trap"),

@@ -340,6 +340,58 @@
     });
   }
 
+  // Escape closes one layer: the menu or popover holding focus, else a visible
+  // tooltip, else the overlay drawer holding focus, else (focus elsewhere) the
+  // open popovers and menus.
+  function escapeInnermost() {
+    var active = document.activeElement;
+    var layers = openPopovers()
+      .concat(Array.prototype.slice.call(document.querySelectorAll("details.eona-menu[open]")))
+      .filter(function (l) {
+        return l.contains(active);
+      });
+    var layer = layers.filter(function (l) {
+      return !layers.some(function (o) {
+        return o !== l && l.contains(o);
+      });
+    })[0];
+    if (layer) {
+      if (layer.matches("details")) {
+        layer.open = false;
+        var summary = layer.querySelector("summary");
+        if (summary) summary.focus();
+      } else {
+        closePopover(layer, true);
+      }
+      return;
+    }
+    var tips = Array.prototype.filter.call(document.querySelectorAll(".eona-tooltip"), function (t) {
+      return t.matches(":hover, :focus-within");
+    });
+    if (tips.length) {
+      tips.forEach(function (t) {
+        t.setAttribute("data-dismissed", "");
+      });
+      return;
+    }
+    var drawer = Array.prototype.filter.call(
+      document.querySelectorAll(".eona-drawer:not(.eona-drawer--inline):not([hidden])"),
+      function (d) {
+        return d.contains(active);
+      }
+    )[0];
+    if (drawer) {
+      closeDrawer(drawer, true);
+      return;
+    }
+    openPopovers().forEach(function (p) {
+      closePopover(p, false);
+    });
+    document.querySelectorAll("details.eona-menu[open]").forEach(function (m) {
+      m.open = false;
+    });
+  }
+
   function onKeydown(event) {
     var key = event.key;
     var modals = openModals();
@@ -363,21 +415,7 @@
         closeModal(modal);
         return;
       }
-      openPopovers().forEach(function (p) {
-        closePopover(p, p.contains(document.activeElement));
-      });
-      document.querySelectorAll(".eona-drawer:not(.eona-drawer--inline):not([hidden])").forEach(function (d) {
-        closeDrawer(d, true);
-      });
-      document.querySelectorAll("details.eona-menu[open]").forEach(function (m) {
-        var inside = m.contains(document.activeElement);
-        m.open = false;
-        var summary = m.querySelector("summary");
-        if (inside && summary) summary.focus();
-      });
-      document.querySelectorAll(".eona-tooltip").forEach(function (t) {
-        t.setAttribute("data-dismissed", "");
-      });
+      escapeInnermost();
     } else if (key === "ArrowLeft" || key === "ArrowRight" || key === "Home" || key === "End") {
       var tab = event.target.closest && event.target.closest('.eona-tabs [role="tab"]');
       if (!tab) return;

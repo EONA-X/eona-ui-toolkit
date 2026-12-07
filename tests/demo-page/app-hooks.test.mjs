@@ -347,19 +347,64 @@ test('menu: item click, outside click and Escape close the details', () => {
   assert.equal(p.doc.activeElement, p.id('mnsum'));
 });
 
-test('tooltip: Escape dismisses, mouseout to outside restores', () => {
-  const p = page();
-  const tip = p.$('.eona-tooltip');
+test('tooltip: Escape dismisses only the focused tooltip; mouseout/focusout to outside restores', () => {
+  const p = page({ body: ALL + TOOLTIP.replace('id="tt"', 'id="tt2"').replace('aria-describedby="tt"', 'aria-describedby="tt2"') });
+  const [tip, other] = p.doc.querySelectorAll('.eona-tooltip');
   p.key(p.doc.body, 'Escape');
+  assert.equal(tip.hasAttribute('data-dismissed'), false, 'nothing shown: nothing dismissed');
+  assert.equal(other.hasAttribute('data-dismissed'), false);
+  const anchor = tip.querySelector('.eona-tooltip__anchor');
+  anchor.focus();
+  p.key(anchor, 'Escape');
   assert.ok(tip.hasAttribute('data-dismissed'));
-  const anchor = p.$('.eona-tooltip__anchor');
+  assert.equal(other.hasAttribute('data-dismissed'), false, 'the other tooltip still shows on hover');
   anchor.dispatchEvent(new p.window.MouseEvent('mouseout', { bubbles: true, relatedTarget: p.$('#tt') }));
   assert.ok(tip.hasAttribute('data-dismissed'), 'moving inside keeps it dismissed');
   anchor.dispatchEvent(new p.window.MouseEvent('mouseout', { bubbles: true, relatedTarget: p.id('outside') }));
   assert.equal(tip.hasAttribute('data-dismissed'), false);
-  p.key(p.doc.body, 'Escape');
+  p.key(anchor, 'Escape');
   anchor.dispatchEvent(new p.window.FocusEvent('focusout', { bubbles: true, relatedTarget: null }));
   assert.equal(tip.hasAttribute('data-dismissed'), false);
+});
+
+test('escape: a popover inside an overlay drawer closes before the drawer', () => {
+  const body =
+    popover('p1') +
+    `<button type="button" id="dt" data-drawer-toggle="dx" aria-controls="dx" aria-expanded="false">Open</button>` +
+    `<aside id="dx" class="eona-drawer" hidden><header><button type="button" class="eona-drawer__close" data-dismiss="drawer">x</button></header><div class="eona-drawer__body">${popover('pin')}</div></aside>` +
+    '<button type="button" id="outside">o</button>';
+  const p = page({ body });
+  p.id('dt').click();
+  const t = p.$('[data-popover-toggle="pin"]');
+  t.click();
+  t.focus();
+  p.key(t, 'Escape');
+  assert.equal(p.id('pin').hidden, true);
+  assert.equal(p.id('dx').hidden, false, 'drawer stays open');
+  assert.equal(p.doc.activeElement, t);
+  p.key(t, 'Escape');
+  assert.equal(p.id('dx').hidden, true);
+  assert.equal(p.doc.activeElement, p.id('dt'));
+});
+
+test('escape: dismissing a focused tooltip leaves an unrelated drawer and focus alone', () => {
+  const p = page();
+  p.id('dt').click();
+  p.id('d1').hidden = false;
+  const anchor = p.$('.eona-tooltip__anchor');
+  anchor.focus();
+  p.key(anchor, 'Escape');
+  assert.ok(p.$('.eona-tooltip').hasAttribute('data-dismissed'));
+  assert.equal(p.id('d1').hidden, false);
+  assert.equal(p.doc.activeElement, anchor);
+});
+
+test('escape: drawer closes only when focus is inside it', () => {
+  const p = page();
+  p.id('dt').click();
+  p.id('outside').focus();
+  p.key(p.id('outside'), 'Escape');
+  assert.equal(p.id('d1').hidden, false);
 });
 
 test('marketing modal with inert still works alongside the delegated listeners', () => {

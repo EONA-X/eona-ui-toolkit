@@ -7,7 +7,7 @@ of truth is the Yew crate in this repository (`src/`): each component here was p
 rendering the Rust component with Yew's own server renderer and splicing the props back
 into the resulting markup, so the React and Yew renders are the same HTML by construction.
 
-Generated from src_hash `3dab09720a244403764e21f35e8aab143e52d331655e97b109367109e24d7785`.
+Generated from src_hash `e931a41c164d974c8f349005189815b757d71cb5f5d940478c1d750748e9ec3e`.
 
 ## Documentation
 
