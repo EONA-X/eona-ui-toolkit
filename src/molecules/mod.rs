@@ -1,4 +1,5 @@
 mod accordion_item;
+mod alert;
 mod annotation;
 mod bg_check_item;
 mod callout;
@@ -25,10 +26,13 @@ mod section_head;
 mod shape_card;
 mod swatch;
 mod text_field;
+mod toast;
+mod toast_stack;
 mod type_scale_row;
 mod usage_example;
 
 pub use accordion_item::AccordionItem;
+pub use alert::{Alert, AlertProps, AlertVariant};
 pub use annotation::{OntoAnnotation, OntoAnnotationProps};
 pub use bg_check_item::BgCheckItem;
 pub use callout::Callout;
@@ -55,5 +59,7 @@ pub use section_head::SectionHead;
 pub use shape_card::ShapeCard;
 pub use swatch::{Swatch, contrast_color};
 pub use text_field::{TextField, TextFieldKind};
+pub use toast::{Toast, ToastProps};
+pub use toast_stack::{ToastPosition, ToastStack, ToastStackProps};
 pub use type_scale_row::TypeScaleRow;
 pub use usage_example::UsageExample;

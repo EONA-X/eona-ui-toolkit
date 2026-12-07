@@ -19,7 +19,7 @@
 //!   the same in a host page as on an EONA-X one.
 //!
 //! The transform understands exactly what these sheets contain — style rules
-//! and `@media` — and refuses anything else rather than guessing at it.
+//! `@media` and `@keyframes eona-*` — and refuses anything else rather than guessing at it.
 //!
 //! Nothing here needs a render, so the drift gate recomputes
 //! the package on every run — replay path included — and diffs it, rather than
@@ -121,6 +121,9 @@ struct Rule {
 enum Item {
     Rule(Rule),
     Media { prelude: String, rules: Vec<Rule> },
+    /// `@keyframes eona-*`: names are global, so it is emitted verbatim and
+    /// unscoped, into the scoped sheet only (eona-x/backlog#1462).
+    Keyframes { prelude: String, body: String },
 }
 
 fn split(css: &str) -> Result<Split> {
@@ -128,6 +131,9 @@ fn split(css: &str) -> Result<Split> {
     let mut out = Split::default();
     for item in &items {
         match item {
+            Item::Keyframes { prelude, body } => {
+                out.scoped.push_str(&format!("{prelude} {{{body}}}\n"));
+            }
             Item::Rule(r) => {
                 let (scoped, page) = split_rule(r);
                 out.scoped.push_str(&scoped);
@@ -253,6 +259,16 @@ fn parse(css: &str) -> Result<Vec<Item>> {
             bail!("stray text before a rule: {}", snippet(prelude));
         }
         if let Some(at) = prelude.strip_prefix('@') {
+            if at.starts_with("keyframes") {
+                let name = at["keyframes".len()..].trim();
+                if !name.starts_with("eona-") {
+                    bail!("@keyframes name must start with `eona-`: {}", snippet(prelude));
+                }
+                let (inner, after) = block(&rest[open..])?;
+                items.push(Item::Keyframes { prelude: prelude.to_string(), body: inner.to_string() });
+                rest = after.trim_start();
+                continue;
+            }
             if !at.starts_with("media") {
                 bail!("@{} is not something this transform understands", at.split_whitespace().next().unwrap_or(""));
             }
@@ -277,7 +293,9 @@ fn parse_rules(css: &str) -> Result<Vec<Rule>> {
         .into_iter()
         .map(|i| match i {
             Item::Rule(r) => Ok(r),
-            Item::Media { prelude, .. } => bail!("{prelude} nested in @media is not supported"),
+            Item::Media { prelude, .. } | Item::Keyframes { prelude, .. } => {
+                bail!("{prelude} nested in @media is not supported")
+            }
         })
         .collect()
 }
@@ -424,6 +442,7 @@ mod tests {
         for item in parse(css).unwrap() {
             match item {
                 Item::Rule(r) => out.extend(r.selectors.into_iter().map(|s| format!("{s} {{{}}}", r.body))),
+                Item::Keyframes { prelude, body } => out.push(format!("{prelude} {{{body}}}")),
                 Item::Media { prelude, rules } => out.extend(rules.into_iter().flat_map(|r| {
                     let p = prelude.clone();
                     r.selectors.into_iter().map(move |s| format!("{p} | {s} {{{}}}", r.body))
@@ -463,6 +482,9 @@ mod tests {
         for name in ["components.css", "ontology.css"] {
             for r in rules(&strip_comments(&files[name]).unwrap()) {
                 let sel = r.rsplit(" | ").next().unwrap();
+                if sel.starts_with("@keyframes eona-") {
+                    continue; // global names, emitted unscoped on purpose
+                }
                 assert!(sel.starts_with(SCOPE), "{name}: {r}");
             }
             assert!(!files[name].contains("padding-top: 156px"), "{name} carries the body offset");
@@ -483,9 +505,42 @@ mod tests {
     #[test]
     fn what_the_transform_does_not_understand_is_refused() {
         assert!(split("@keyframes spin { from { a: b } }").is_err());
+        assert!(split("@supports (x: y) { .a { b: c } }").is_err());
         assert!(split(".a { .b { c: d } }").is_err());
         assert!(split(".a { content: \"{\"; }").is_err());
         assert!(split("@media (x) { @media (y) { .a { b: c } } }").is_err());
+    }
+
+    #[test]
+    fn keyframes_pass_through_untouched_and_unscoped() {
+        let src = "@keyframes eona-spin { to { transform: rotate(360deg); } }";
+        let out = split(src).unwrap();
+        assert_eq!(out.scoped, "@keyframes eona-spin { to { transform: rotate(360deg); } }\n");
+        assert!(out.page.is_empty(), "keyframes never reach page.css");
+    }
+
+    #[test]
+    fn a_rule_after_keyframes_is_still_scoped() {
+        let out = split("@keyframes eona-a { 50% { opacity: .5; } }\n.x { animation: eona-a 1s; }").unwrap();
+        assert!(out.scoped.contains("@keyframes eona-a { 50% { opacity: .5; } }"));
+        assert!(out.scoped.contains(".eona-ui .x { animation: eona-a 1s; }"));
+        assert!(!out.scoped.contains(".eona-ui @keyframes"));
+    }
+
+    #[test]
+    fn keyframes_inside_media_still_bail() {
+        assert!(split("@media (x) { @keyframes eona-a { to { a: b } } }").is_err());
+    }
+
+    #[test]
+    fn keyframe_names_must_be_prefixed() {
+        assert!(split("@keyframes spin { to { a: b } }").is_err());
+    }
+
+    #[test]
+    fn other_at_rules_still_bail() {
+        assert!(split("@supports (display: grid) { .a { b: c } }").is_err());
+        assert!(split("@layer base { .a { b: c } }").is_err());
     }
 
     #[test]

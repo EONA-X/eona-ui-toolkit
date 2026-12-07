@@ -5,6 +5,9 @@ mod evolution_badge;
 mod onto_badge;
 mod pill;
 mod pill_button;
+mod skeleton;
+mod spinner;
+mod status_label;
 mod tag_label;
 
 pub use badge_num::BadgeNum;
@@ -14,4 +17,7 @@ pub use evolution_badge::EvolutionBadge;
 pub use onto_badge::{BadgeVariant, OntoBadge, OntoBadgeProps};
 pub use pill::{Pill, PillTone};
 pub use pill_button::{PillButton, PillButtonKind};
+pub use skeleton::{Skeleton, SkeletonProps, SkeletonShape, SkeletonWidth};
+pub use spinner::{Spinner, SpinnerProps, SpinnerSize};
+pub use status_label::{StatusLabel, StatusLabelProps, StatusTone};
 pub use tag_label::{TagLabel, TagLabelTone};
