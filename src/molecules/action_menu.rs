@@ -19,8 +19,8 @@ pub enum MenuAlign {
 impl MenuAlign {
     fn class(self) -> &'static str {
         match self {
-            MenuAlign::Start => "eona-menu",
-            MenuAlign::End => "eona-menu eona-menu--end",
+            MenuAlign::Start => "eona-action-menu",
+            MenuAlign::End => "eona-action-menu eona-action-menu--end",
         }
     }
 }
@@ -49,13 +49,13 @@ pub struct ActionMenuProps {
 pub fn action_menu(props: &ActionMenuProps) -> Html {
     let summary = match props.toggle {
         MenuToggle::Label => html! {
-            <summary class="eona-menu__toggle">
+            <summary class="eona-action-menu__toggle">
                 { props.label.clone() }
-                <span class="eona-menu__caret" aria-hidden="true"></span>
+                <span class="eona-action-menu__caret" aria-hidden="true"></span>
             </summary>
         },
         MenuToggle::Kebab => html! {
-            <summary class="eona-menu__toggle eona-menu__toggle--kebab" aria-label={props.label.clone()}>
+            <summary class="eona-action-menu__toggle eona-action-menu__toggle--kebab" aria-label={props.label.clone()}>
                 <span aria-hidden="true">{ "\u{22EE}" }</span>
             </summary>
         },
@@ -63,7 +63,7 @@ pub fn action_menu(props: &ActionMenuProps) -> Html {
     html! {
         <details class={props.align.class()} id={props.id.clone()} open={props.open}>
             { summary }
-            <ul class="eona-menu__list">{ for props.children.iter() }</ul>
+            <ul class="eona-action-menu__list">{ for props.children.iter() }</ul>
         </details>
     }
 }

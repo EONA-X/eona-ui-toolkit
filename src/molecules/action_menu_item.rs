@@ -41,12 +41,12 @@ pub struct ActionMenuItemProps {
 #[function_component(ActionMenuItem)]
 pub fn action_menu_item(props: &ActionMenuItemProps) -> Html {
     let class = if props.danger {
-        "eona-menu__item eona-menu__item--danger"
+        "eona-action-menu__item eona-action-menu__item--danger"
     } else {
-        "eona-menu__item"
+        "eona-action-menu__item"
     };
     let check = if props.check.has_box() {
-        html! { <span class="eona-menu__check" aria-hidden="true"></span> }
+        html! { <span class="eona-action-menu__check" aria-hidden="true"></span> }
     } else {
         html! {}
     };
@@ -58,5 +58,5 @@ pub fn action_menu_item(props: &ActionMenuItemProps) -> Html {
             <button type="button" class={class} data-action={props.action.clone()} disabled={props.disabled} aria-pressed={props.check.pressed()}>{ check }{ props.label.clone() }</button>
         },
     };
-    html! { <li class="eona-menu__entry">{ inner }</li> }
+    html! { <li class="eona-action-menu__entry">{ inner }</li> }
 }

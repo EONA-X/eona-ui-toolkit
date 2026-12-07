@@ -25,8 +25,8 @@ export function ActionMenu($props: ActionMenuProps) {
     open: $props.open ?? false,
   };
   return (
-    <details id={props.id} className={props.align === "end" ? "eona-menu eona-menu--end" : "eona-menu"} open={props.open}>
-      <summary className={props.toggle === "kebab" ? "eona-menu__toggle eona-menu__toggle--kebab" : "eona-menu__toggle"} aria-label={props.toggle === "kebab" ? props.label : undefined}>
+    <details id={props.id} className={props.align === "end" ? "eona-action-menu eona-action-menu--end" : "eona-action-menu"} open={props.open}>
+      <summary className={props.toggle === "kebab" ? "eona-action-menu__toggle eona-action-menu__toggle--kebab" : "eona-action-menu__toggle"} aria-label={props.toggle === "kebab" ? props.label : undefined}>
         {props.toggle === "kebab" ? (
           <span aria-hidden="true">
             ⋮
@@ -34,11 +34,11 @@ export function ActionMenu($props: ActionMenuProps) {
         ) : (
           <>
             {props.label}
-            <span aria-hidden="true" className="eona-menu__caret" />
+            <span aria-hidden="true" className="eona-action-menu__caret" />
           </>
         )}
       </summary>
-      <ul className="eona-menu__list">
+      <ul className="eona-action-menu__list">
         {props.children}
       </ul>
     </details>
