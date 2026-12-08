@@ -1,7 +1,7 @@
 {
   "abiVersion": 1,
-  "srcHash": "a57bb94ccea9ee7606dce9e8624891ee7c48bf88a564cdf73df37f766014d31e",
-  "generatorHash": "195113f0f3f2be7ca26f033390c30907448952d83d9ebcc80279138c252f2a4c",
+  "srcHash": "d3751f71260c1ebdd721072387d5f1924683a3f108e9a2feeaa5e62ef96193ef",
+  "generatorHash": "f0b97133522a6c6a1fae3107dd542cb8ea7a8c714af560c047834cbf7f094591",
   "components": [
     {
       "name": "AccordionItem",
@@ -759,6 +759,32 @@
           "optional": false,
           "default": "default-trait",
           "source": "src/molecules/card.rs:59"
+        }
+      ]
+    },
+    {
+      "name": "CardFooter",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/molecules/card.rs:95",
+      "cells": 3,
+      "props": [
+        {
+          "name": "align",
+          "rust": "CardFooterAlign",
+          "ts": "\"start\" | \"center\" | \"end\"",
+          "optional": false,
+          "default": "expr",
+          "expr": "CardFooterAlign::End",
+          "source": "src/molecules/card.rs:88"
+        },
+        {
+          "name": "children",
+          "rust": "Children",
+          "ts": "ReactNode",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/molecules/card.rs:91"
         }
       ]
     },
@@ -4283,6 +4309,16 @@
         "\"secondary\"",
         "\"plain\"",
         "\"danger\""
+      ]
+    },
+    {
+      "name": "CardFooterAlign",
+      "source": "src/molecules/card.rs:69",
+      "kind": "enum",
+      "union": [
+        "\"start\"",
+        "\"center\"",
+        "\"end\""
       ]
     },
     {

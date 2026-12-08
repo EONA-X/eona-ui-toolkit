@@ -7,7 +7,7 @@ of truth is the Yew crate in this repository (`src/`): each component here was p
 rendering the Rust component with Yew's own server renderer and splicing the props back
 into the resulting markup, so the React and Yew renders are the same HTML by construction.
 
-Generated from src_hash `a57bb94ccea9ee7606dce9e8624891ee7c48bf88a564cdf73df37f766014d31e`.
+Generated from src_hash `d3751f71260c1ebdd721072387d5f1924683a3f108e9a2feeaa5e62ef96193ef`.
 
 ## Documentation
 
@@ -83,7 +83,7 @@ snapshot test that diffs this package's SSR bytes against the Yew portal's:
    every `<img src>` it renders, and omits `src=""` entirely (with a warning) where Yew
    emits it.
 
-## Components (96)
+## Components (97)
 
 - `AccordionItem` — `src/molecules/accordion_item.rs:17`
 - `ActionMenu` — `src/molecules/action_menu.rs:49`
@@ -103,6 +103,7 @@ snapshot test that diffs this package's SSR bytes against the Yew portal's:
 - `Callout` — `src/molecules/callout.rs:13`
 - `Card` — `src/molecules/card.rs:24`
 - `CardBody` — `src/molecules/card.rs:63`
+- `CardFooter` — `src/molecules/card.rs:95`
 - `CardHeader` — `src/molecules/card.rs:39`
 - `CaseCard` — `src/molecules/case_card.rs:15`
 - `Checkbox` — `src/atoms/checkbox.rs:22`

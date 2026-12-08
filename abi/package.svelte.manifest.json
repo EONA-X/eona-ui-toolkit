@@ -1,6 +1,6 @@
 {
-  "srcHash": "a57bb94ccea9ee7606dce9e8624891ee7c48bf88a564cdf73df37f766014d31e",
-  "generatorHash": "195113f0f3f2be7ca26f033390c30907448952d83d9ebcc80279138c252f2a4c",
+  "srcHash": "d3751f71260c1ebdd721072387d5f1924683a3f108e9a2feeaa5e62ef96193ef",
+  "generatorHash": "f0b97133522a6c6a1fae3107dd542cb8ea7a8c714af560c047834cbf7f094591",
   "dir": "packages/svelte",
   "exported": [
     "AccordionItem",
@@ -21,6 +21,7 @@
     "Callout",
     "Card",
     "CardBody",
+    "CardFooter",
     "CardHeader",
     "CaseCard",
     "Checkbox",
@@ -103,7 +104,7 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "808695f6bb3d68b9faa27ad88a08fb3bc92aa423ff0f026aa4b1c0fb946c3f25"
+      "sha256": "de3175422820d2e21db46c4bfb6cf7242db64a288c9468c3c82092b45c3d6bd2"
     },
     {
       "path": "package.json",
@@ -180,6 +181,10 @@
     {
       "path": "src/CardBody.svelte",
       "sha256": "f2e1326e15f3287bb0f8f613f8204de06c904781e815055b1255949b596e018e"
+    },
+    {
+      "path": "src/CardFooter.svelte",
+      "sha256": "6e0f06dc29dd20ed6d403536d720b6f27150a93dd116d8105bd4cb2017008de9"
     },
     {
       "path": "src/CardHeader.svelte",
@@ -495,7 +500,7 @@
     },
     {
       "path": "src/index.ts",
-      "sha256": "d25dfcdfadc3bd56c1420252d10efb67509827618a3cd23abc329c320c189beb"
+      "sha256": "e9f07c79745fabe1fcba61920b895b2095685ab1f124d7b11e06efe247c5f759"
     },
     {
       "path": "src/types.ts",

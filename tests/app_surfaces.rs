@@ -116,3 +116,35 @@ async fn dataset_card_without_href_is_static() {
         "{h}"
     );
 }
+
+#[tokio::test]
+async fn card_footer_alignment() {
+    let h = render(|| html! { <CardFooter>{"x"}</CardFooter> }).await;
+    assert_eq!(
+        h,
+        r#"<div class="eona-card__footer eona-card__footer--end">x</div>"#
+    );
+    let h =
+        render(|| html! { <CardFooter align={CardFooterAlign::Start}>{"x"}</CardFooter> }).await;
+    assert_eq!(
+        h,
+        r#"<div class="eona-card__footer eona-card__footer--start">x</div>"#
+    );
+    let h =
+        render(|| html! { <CardFooter align={CardFooterAlign::Center}>{"x"}</CardFooter> }).await;
+    assert_eq!(
+        h,
+        r#"<div class="eona-card__footer eona-card__footer--center">x</div>"#
+    );
+}
+
+#[tokio::test]
+async fn card_composition_with_footer() {
+    let h =
+        render(|| html! { <Card><CardBody>{"b"}</CardBody><CardFooter>{"f"}</CardFooter></Card> })
+            .await;
+    assert_eq!(
+        h,
+        r#"<section class="eona-card"><div class="eona-card__body">b</div><div class="eona-card__footer eona-card__footer--end">f</div></section>"#
+    );
+}

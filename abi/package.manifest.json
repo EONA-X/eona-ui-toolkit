@@ -1,6 +1,6 @@
 {
-  "srcHash": "a57bb94ccea9ee7606dce9e8624891ee7c48bf88a564cdf73df37f766014d31e",
-  "generatorHash": "195113f0f3f2be7ca26f033390c30907448952d83d9ebcc80279138c252f2a4c",
+  "srcHash": "d3751f71260c1ebdd721072387d5f1924683a3f108e9a2feeaa5e62ef96193ef",
+  "generatorHash": "f0b97133522a6c6a1fae3107dd542cb8ea7a8c714af560c047834cbf7f094591",
   "dir": "packages/react",
   "exported": [
     "AccordionItem",
@@ -21,6 +21,7 @@
     "Callout",
     "Card",
     "CardBody",
+    "CardFooter",
     "CardHeader",
     "CaseCard",
     "Checkbox",
@@ -103,7 +104,7 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "1b150fe86ee891b627660e43797215a14d294833be63fdb434150947ad496599"
+      "sha256": "5b9abb1da790bff185bc3a58c6bb6e5811fb1db9fb2ff2a5e7e16204d4e220de"
     },
     {
       "path": "package.json",
@@ -180,6 +181,10 @@
     {
       "path": "src/CardBody.tsx",
       "sha256": "00c13a677881478f8df55aeed014737e603a9d54a40ff0b7af10a5ebd23f133b"
+    },
+    {
+      "path": "src/CardFooter.tsx",
+      "sha256": "634b30ec3ccf137b7a236f89440f2f6e035323d970123e546cdc1f51a1f2fbcc"
     },
     {
       "path": "src/CardHeader.tsx",
@@ -495,7 +500,7 @@
     },
     {
       "path": "src/index.ts",
-      "sha256": "acce9de4190a407f738c42ab4642de61d5d5d28a9240854941983f9e4b197e3d"
+      "sha256": "caaf7a34cdd21ff938c86f2f3ede99ee87f67248b2f203f9b9e78e87dcd1421a"
     },
     {
       "path": "src/types.ts",

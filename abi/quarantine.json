@@ -1,7 +1,7 @@
 {
-  "src_hash": "a57bb94ccea9ee7606dce9e8624891ee7c48bf88a564cdf73df37f766014d31e",
-  "checked": 96,
-  "emitted": 96,
+  "src_hash": "d3751f71260c1ebdd721072387d5f1924683a3f108e9a2feeaa5e62ef96193ef",
+  "checked": 97,
+  "emitted": 97,
   "passed": [
     "BadgeNum",
     "Button",
@@ -44,6 +44,7 @@
     "Card",
     "CardHeader",
     "CardBody",
+    "CardFooter",
     "CaseCard",
     "CodeTabs",
     "DatasetCard",

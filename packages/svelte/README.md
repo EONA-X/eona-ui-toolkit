@@ -7,7 +7,7 @@ source of truth is the Yew crate in this repository (`src/`): each component was
 rendering the Rust component with Yew's own server renderer and splicing the props back
 into the resulting markup — the same tree `@eona-x/ui-toolkit-react` is written from.
 
-Generated from src_hash `a57bb94ccea9ee7606dce9e8624891ee7c48bf88a564cdf73df37f766014d31e`. 96 components exported.
+Generated from src_hash `d3751f71260c1ebdd721072387d5f1924683a3f108e9a2feeaa5e62ef96193ef`. 97 components exported.
 
 ## Two entry points
 

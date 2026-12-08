@@ -9,7 +9,7 @@
 //! (xtask/src/parse.rs), and a generated file inside `src/` would be an input
 //! to the hash of the document that describes it.
 //!
-//! src_hash a57bb94ccea9ee7606dce9e8624891ee7c48bf88a564cdf73df37f766014d31e
+//! src_hash d3751f71260c1ebdd721072387d5f1924683a3f108e9a2feeaa5e62ef96193ef
 
 /// One stack's half of a component's snippet.
 ///
@@ -526,6 +526,26 @@ pub static SNIPPETS: &[Snippet] = &[
             code: r#"<CardBody>
   Children go here.
 </CardBody>"#,
+        },
+    },
+    Snippet {
+        component: r#"CardFooter"#,
+        source: r#"src/molecules/card.rs:95"#,
+        yew_uses: r#"use eona_ui_toolkit::{CardFooter, CardFooterAlign};"#,
+        yew: r#"<CardFooter align={CardFooterAlign::Start}>
+    { "Children go here." }
+</CardFooter>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { CardFooter } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<CardFooter align="start">
+  Children go here.
+</CardFooter>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { CardFooter } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<CardFooter align="start">
+  Children go here.
+</CardFooter>"#,
         },
     },
     Snippet {
