@@ -1856,17 +1856,20 @@ th[aria-sort="descending"] { color: var(--eona-text-primary); }
 .eona-switch__label { display: inline-flex; gap: var(--eona-space-2); align-items: center; cursor: pointer; color: var(--eona-text-primary); }
 .eona-switch__track {
   position: relative; flex: none; width: 40px; height: 24px; border-radius: var(--eona-radius-pill);
-  /* text-muted, not a border token: the off state must reach 3:1 (WCAG 1.4.11) against page and thumb in both themes. */
-  background: var(--eona-text-muted); transition: background .2s;
+  /* Off state = --eona-switch-off-*: a text-muted fill in light, an outline in dark, where text-muted equals
+     the accent. Either way it reaches 3:1 (WCAG 1.4.11) and differs from the checked track. The ring is an
+     inset shadow so the track keeps its 40x24 box. */
+  background: var(--eona-switch-off-track); box-shadow: inset 0 0 0 1px var(--eona-switch-off-ring);
+  transition: background .2s;
 }
 .eona-switch__thumb {
   position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%;
-  background: var(--eona-surface-raised);
+  background: var(--eona-switch-off-thumb);
   box-shadow: 0 1px 2px color-mix(in srgb, var(--eona-navy) 30%, transparent);
   transition: transform .2s;
 }
 .eona-switch__text { font-size: 15px; }
-.eona-switch__input:checked + .eona-switch__label .eona-switch__track { background: var(--eona-accent); }
+.eona-switch__input:checked + .eona-switch__label .eona-switch__track { background: var(--eona-accent); box-shadow: none; }
 .eona-switch__input:checked + .eona-switch__label .eona-switch__thumb { transform: translateX(16px); background: var(--eona-accent-contrast); }
 .eona-switch__input:focus-visible + .eona-switch__label .eona-switch__track { outline: 2px solid var(--eona-accent); outline-offset: 2px; }
 .eona-switch__input:disabled + .eona-switch__label { opacity: .55; cursor: not-allowed; }
