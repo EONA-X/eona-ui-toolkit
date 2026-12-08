@@ -206,6 +206,11 @@ html! {
     publisher="EONA-X"
     badge="OWL"
     description="Core mobility vocabulary…"
+/>
+<DatasetCard
+    title="Booking reference"
+    publisher="EONA-X"
+    action_label="Not yet published"
 />"##, html! { <>
                         <div class="gallery-grid">
                             <DatasetCard
@@ -226,10 +231,18 @@ html! {
                                 action_label="View 3D crosswalk"
                                 description="Alignment between the two dominant public-transport schedule formats."
                             />
+                            <DatasetCard
+                                title="Booking reference"
+                                initial={dataset_initial("Booking reference")}
+                                publisher="EONA-X"
+                                badge="DRAFT"
+                                action_label="Not yet published"
+                                description="No href: a static card, for entries that have no page to open."
+                            />
                         </div>
                     </> }) }
                     <div class="integration-note">
-                        <b>{ "A link, not a button." }</b>
+                        <b>{ "A link, not a button. Or neither." }</b>
                         <p>
                             { "The card it replaces took an " }<code>{ "on_offer_click" }</code>
                             { " callback that every caller resolved to a navigation. An " }
@@ -242,7 +255,7 @@ html! {
                         component="DatasetCard"
                         props={vec![
                             PropSpec::required("title", "AttrValue", "Entry name."),
-                            PropSpec::required("href", "AttrValue", "Where the whole card points."),
+                            PropSpec::optional("href", "Option<AttrValue>", "None", "Where the whole card points. None renders a static, non-interactive card."),
                             PropSpec::optional("description", "Option<AttrValue>", "None", "Short summary."),
                             PropSpec::optional("version", "Option<AttrValue>", "None", "Free text, not parsed — publishers write what they write."),
                             PropSpec::optional("publisher", "Option<AttrValue>", "None", "Shown under the title."),

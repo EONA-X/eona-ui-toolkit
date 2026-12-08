@@ -16,11 +16,15 @@ pub fn dataset_initial(title: &str) -> String {
 /// and brought PatternFly's whole design system with it. The shape is the same
 /// so a DCAT catalog reads the same way; the styling is the charter's.
 ///
-/// The action is an `href`, not a `Callback`: every use of the PatternFly
-/// original resolved to `window.location = href`, so a link does the same job
-/// while keeping this component presentational — and gives middle-click,
-/// open-in-new-tab and a status-bar preview for free, which the button never
-/// had.
+/// With an `href` the whole card is a link, not a `Callback`: every use of the
+/// PatternFly original resolved to `window.location = href`, so a link does the
+/// same job while keeping this component presentational — and gives
+/// middle-click, open-in-new-tab and a status-bar preview for free, which the
+/// button never had.
+///
+/// Without an `href` the card is a static `<div class="dataset-card
+/// dataset-card--static">` with the same children: no hover lift, no focus
+/// ring, and the action label is plain muted text rather than a call to action.
 #[derive(Properties, PartialEq)]
 pub struct DatasetCardProps {
     pub title: AttrValue,
@@ -30,8 +34,9 @@ pub struct DatasetCardProps {
     /// transform of `title`, which the React generator's verify gate
     /// quarantines. See eona-x/backlog#822.
     pub initial: AttrValue,
-    /// Where the whole card points.
-    pub href: AttrValue,
+    /// Where the whole card points. `None` renders a static, non-interactive card.
+    #[prop_or_default]
+    pub href: Option<AttrValue>,
     #[prop_or_default]
     pub description: Option<AttrValue>,
     /// Free text, shown as a small chip beside the title. Not parsed — a
@@ -55,8 +60,8 @@ pub struct DatasetCardProps {
 
 #[function_component(DatasetCard)]
 pub fn dataset_card(props: &DatasetCardProps) -> Html {
-    html! {
-        <a class="dataset-card" href={props.href.clone()}>
+    let inner = html! {
+        <>
             <div class="dataset-card__media">
                 if let Some(src) = &props.thumbnail {
                     <img class="dataset-card__thumb" src={src.clone()} alt="" loading="lazy" />
@@ -86,6 +91,10 @@ pub fn dataset_card(props: &DatasetCardProps) -> Html {
                 }
                 <span class="dataset-card__action">{ &props.action_label }</span>
             </div>
-        </a>
+        </>
+    };
+    match &props.href {
+        Some(href) => html! { <a class="dataset-card" href={href.clone()}>{ inner }</a> },
+        None => html! { <div class="dataset-card dataset-card--static">{ inner }</div> },
     }
 }

@@ -7,7 +7,7 @@ of truth is the Yew crate in this repository (`src/`): each component here was p
 rendering the Rust component with Yew's own server renderer and splicing the props back
 into the resulting markup, so the React and Yew renders are the same HTML by construction.
 
-Generated from src_hash `40a0b2a97bab36d9c56a41b53a87b625c5101f5ec2b8a0ef43c44a96172089b6`.
+Generated from src_hash `a57bb94ccea9ee7606dce9e8624891ee7c48bf88a564cdf73df37f766014d31e`.
 
 ## Documentation
 
@@ -115,7 +115,7 @@ snapshot test that diffs this package's SSR bytes against the Yew portal's:
 - `DataTableHead` — `src/atoms/data_table_head.rs:12`
 - `DataTableHeading` — `src/atoms/data_table_heading.rs:37`
 - `DataTableRow` — `src/atoms/data_table_row.rs:13`
-- `DatasetCard` — `src/molecules/dataset_card.rs:57`
+- `DatasetCard` — `src/molecules/dataset_card.rs:62`
 - `DeclCard` — `src/molecules/decl_card.rs:17`
 - `DescriptionItem` — `src/atoms/description_item.rs:11`
 - `DescriptionList` — `src/molecules/description_list.rs:35`

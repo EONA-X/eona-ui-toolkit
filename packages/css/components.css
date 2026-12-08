@@ -829,6 +829,12 @@
   color: var(--eona-blue-action);
 }
 .eona-ui .dataset-card:hover .dataset-card__action { color: var(--eona-blue-royal); }
+.eona-ui .dataset-card--static { cursor: default; }
+.eona-ui .dataset-card--static:hover { transform: none; box-shadow: var(--eona-shadow-card); }
+.eona-ui .dataset-card--static:focus,
+.eona-ui .dataset-card--static:focus-visible { outline: none; }
+.eona-ui .dataset-card--static .dataset-card__action,
+.eona-ui .dataset-card--static:hover .dataset-card__action { color: var(--eona-text-muted); font-weight: var(--eona-weight-medium); }
 .eona-ui .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;

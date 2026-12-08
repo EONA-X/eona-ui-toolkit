@@ -1325,6 +1325,12 @@ section.block-alt { background: var(--eona-gray-bg); }
   color: var(--eona-blue-action);
 }
 .dataset-card:hover .dataset-card__action { color: var(--eona-blue-royal); }
+/* Without an href the card is a plain div: nothing to hover, focus or follow. */
+.dataset-card--static { cursor: default; }
+.dataset-card--static:hover { transform: none; box-shadow: var(--eona-shadow-card); }
+.dataset-card--static:focus, .dataset-card--static:focus-visible { outline: none; }
+.dataset-card--static .dataset-card__action,
+.dataset-card--static:hover .dataset-card__action { color: var(--eona-text-muted); font-weight: var(--eona-weight-medium); }
 
 /* Screen-reader-only text. The crate's first use is `EvolutionBadge`, whose
    direction glyph is aria-hidden so it is never read as punctuation; this

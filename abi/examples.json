@@ -1,6 +1,6 @@
 {
   "examplesVersion": 3,
-  "srcHash": "40a0b2a97bab36d9c56a41b53a87b625c5101f5ec2b8a0ef43c44a96172089b6",
+  "srcHash": "a57bb94ccea9ee7606dce9e8624891ee7c48bf88a564cdf73df37f766014d31e",
   "components": [
     {
       "component": "AccordionItem",
@@ -657,7 +657,7 @@
     },
     {
       "component": "DatasetCard",
-      "source": "src/molecules/dataset_card.rs:57",
+      "source": "src/molecules/dataset_card.rs:62",
       "status": "ok",
       "yew": {
         "uses": "use eona_ui_toolkit::DatasetCard;",
