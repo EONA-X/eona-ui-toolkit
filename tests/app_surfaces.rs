@@ -73,3 +73,46 @@ fn layout_classes_are_defined() {
         assert!(COMPONENTS_CSS.contains(c), "{c}");
     }
 }
+
+#[tokio::test]
+async fn dataset_card_with_href_is_a_link() {
+    let h = render(|| {
+        html! { <DatasetCard title="T" initial="T" href="/d" action_label="Open" /> }
+    })
+    .await;
+    assert!(
+        h.starts_with(r#"<a href="/d" class="dataset-card">"#),
+        "{h}"
+    );
+    assert!(h.ends_with("</a>"), "{h}");
+    assert!(
+        h.contains(r#"<span class="dataset-card__action">Open</span>"#),
+        "{h}"
+    );
+    assert!(!h.contains("dataset-card--static"), "{h}");
+}
+
+#[tokio::test]
+async fn dataset_card_without_href_is_static() {
+    let h = render(|| {
+        html! { <DatasetCard title="T" initial="T" action_label="Open" publisher="P" /> }
+    })
+    .await;
+    assert!(
+        h.starts_with(
+            r#"<div class="dataset-card dataset-card--static"><div class="dataset-card__media">"#
+        ),
+        "{h}"
+    );
+    assert!(h.ends_with("</div>"), "{h}");
+    assert!(!h.contains("<a "), "{h}");
+    assert!(!h.contains("href"), "{h}");
+    assert!(
+        h.contains(r#"<p class="dataset-card__publisher">P</p>"#),
+        "{h}"
+    );
+    assert!(
+        h.contains(r#"<span class="dataset-card__action">Open</span>"#),
+        "{h}"
+    );
+}

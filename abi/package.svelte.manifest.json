@@ -1,5 +1,5 @@
 {
-  "srcHash": "40a0b2a97bab36d9c56a41b53a87b625c5101f5ec2b8a0ef43c44a96172089b6",
+  "srcHash": "a57bb94ccea9ee7606dce9e8624891ee7c48bf88a564cdf73df37f766014d31e",
   "generatorHash": "195113f0f3f2be7ca26f033390c30907448952d83d9ebcc80279138c252f2a4c",
   "dir": "packages/svelte",
   "exported": [
@@ -103,7 +103,7 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "d187068759d2654448f3d95d76fd2f66fec2c8e81a59a24861811b729d352871"
+      "sha256": "808695f6bb3d68b9faa27ad88a08fb3bc92aa423ff0f026aa4b1c0fb946c3f25"
     },
     {
       "path": "package.json",
@@ -231,7 +231,7 @@
     },
     {
       "path": "src/DatasetCard.svelte",
-      "sha256": "4c296020702d286b2fcd9724d5060163913072649f93e189139c50de8a829e30"
+      "sha256": "0477c0b1acce614be17ed761bc6df0e86fe49f0920f5f7a6dabe3510c8c4c8b3"
     },
     {
       "path": "src/DeclCard.svelte",
@@ -495,7 +495,7 @@
     },
     {
       "path": "src/index.ts",
-      "sha256": "dfd17e341253804d2ae17f140532cc7adc092cdf1ffe169fb3af6ef4273c5b45"
+      "sha256": "d25dfcdfadc3bd56c1420252d10efb67509827618a3cd23abc329c320c189beb"
     },
     {
       "path": "src/types.ts",

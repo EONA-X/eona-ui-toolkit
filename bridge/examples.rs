@@ -9,7 +9,7 @@
 //! (xtask/src/parse.rs), and a generated file inside `src/` would be an input
 //! to the hash of the document that describes it.
 //!
-//! src_hash 40a0b2a97bab36d9c56a41b53a87b625c5101f5ec2b8a0ef43c44a96172089b6
+//! src_hash a57bb94ccea9ee7606dce9e8624891ee7c48bf88a564cdf73df37f766014d31e
 
 /// One stack's half of a component's snippet.
 ///
@@ -886,7 +886,7 @@ pub static SNIPPETS: &[Snippet] = &[
     },
     Snippet {
         component: r#"DatasetCard"#,
-        source: r#"src/molecules/dataset_card.rs:57"#,
+        source: r#"src/molecules/dataset_card.rs:62"#,
         yew_uses: r#"use eona_ui_toolkit::DatasetCard;"#,
         yew: r##"<DatasetCard
     action_label="View documentation"

@@ -1,5 +1,5 @@
 {
-  "srcHash": "40a0b2a97bab36d9c56a41b53a87b625c5101f5ec2b8a0ef43c44a96172089b6",
+  "srcHash": "a57bb94ccea9ee7606dce9e8624891ee7c48bf88a564cdf73df37f766014d31e",
   "generatorHash": "195113f0f3f2be7ca26f033390c30907448952d83d9ebcc80279138c252f2a4c",
   "dir": "packages/react",
   "exported": [
@@ -103,7 +103,7 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "e70827c6e94815fe2920de25db8903aff450d77304f1954ef6527a927007dde1"
+      "sha256": "1b150fe86ee891b627660e43797215a14d294833be63fdb434150947ad496599"
     },
     {
       "path": "package.json",
@@ -231,7 +231,7 @@
     },
     {
       "path": "src/DatasetCard.tsx",
-      "sha256": "fafd426a794963d779857e3e0508d76c1ca74e1def5fac9ece73dded8eb3ee77"
+      "sha256": "f7c377492a8fb504ee13111119974f5d9523c9150860e3e448e1470961df62f1"
     },
     {
       "path": "src/DeclCard.tsx",
@@ -495,7 +495,7 @@
     },
     {
       "path": "src/index.ts",
-      "sha256": "47f1cbe218b94e6d2df6f0e4aed99667f1539e02277b0d31b5e25b880ef3e263"
+      "sha256": "acce9de4190a407f738c42ab4642de61d5d5d28a9240854941983f9e4b197e3d"
     },
     {
       "path": "src/types.ts",

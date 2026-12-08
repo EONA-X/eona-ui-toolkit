@@ -469,7 +469,7 @@ export const entries: Entry[] = [
   },
   {
     name: "DatasetCard",
-    source: "src/molecules/dataset_card.rs:57",
+    source: "src/molecules/dataset_card.rs:62",
     code: "import { DatasetCard } from '@eona-x/ui-toolkit-react';\n\n<DatasetCard\n  actionLabel=\"View documentation\"\n  badge=\"Badge\"\n  badgeClass=\"Badge Class\"\n  description=\"Description\"\n  href=\"#\"\n  initial=\"Initial\"\n  publisher=\"Publisher\"\n  thumbnail=\"logo/logo-transparent.svg\"\n  title=\"Title\"\n  version=\"Version\"\n/>",
     element: (
       <DatasetCard
