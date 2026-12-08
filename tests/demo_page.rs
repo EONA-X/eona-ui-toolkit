@@ -566,3 +566,38 @@ async fn without_the_charts_feature_the_gallery_has_no_live_charts() {
     assert!(!html.contains("data-cube-chart"));
     assert!(html.contains(r#"id="snippets""#), "the rest of the page is unchanged");
 }
+
+#[tokio::test]
+async fn every_opener_target_id_is_unique() {
+    // The glue resolves openers with getElementById: when a second element
+    // carries the same id, the opener drives whichever comes first.
+    let html = page_html().await;
+    // Only inside a tag: snippet text in <code> carries the same ids as plain text.
+    let count = |id: &str| {
+        html.match_indices(&format!(" id=\"{id}\""))
+            .filter(|(i, _)| html[..*i].rfind('<') > html[..*i].rfind('>'))
+            .count()
+    };
+    let mut checked = 0;
+    for attr_name in ["data-modal-open", "data-open-modal", "data-drawer-toggle", "data-popover-toggle"] {
+        let key = format!(" {attr_name}=\"");
+        for chunk in html.split(&key).skip(1) {
+            let id = &chunk[..chunk.find('"').expect("closing quote")];
+            assert_eq!(count(id), 1, "{attr_name}=\"{id}\" must target exactly one element (found {})", count(id));
+            checked += 1;
+        }
+    }
+    assert!(checked >= 2, "expected at least the modal and drawer openers");
+}
+
+#[tokio::test]
+async fn overlay_drawer_sits_in_a_drawer_frame() {
+    // .eona-drawer is absolutely positioned against .eona-drawer-frame; outside
+    // one it opens at the top of the document, away from its opener.
+    let html = page_html().await;
+    let drawer = html.find(r#"id="gallery-drawer-overlay""#).expect("overlay drawer rendered");
+    let before = &html[..drawer];
+    let frame = before.rfind("eona-drawer-frame").expect("a drawer frame before the overlay drawer");
+    let inline = before.rfind(r#"id="gallery-drawer""#).expect("inline drawer rendered");
+    assert!(frame > inline, "the overlay drawer needs its own .eona-drawer-frame, not the inline drawer's");
+}
