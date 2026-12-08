@@ -72,7 +72,7 @@ const MODAL = `<button type="button" class="btn btn-secondary" id="mo" data-moda
 <div id="m" class="eona-modal" hidden><div class="eona-modal__dialog eona-modal__dialog--md" role="dialog" aria-modal="true" aria-labelledby="m-title" tabindex="-1"><header class="eona-modal__header"><h2 id="m-title">T</h2><button type="button" class="eona-modal__close" id="mclose" data-dismiss="modal" aria-label="Close">✕</button></header><div class="eona-modal__body"><p id="mbody">b</p></div><footer class="eona-modal__footer"><button type="button" class="btn" id="mcancel">Cancel</button><button type="button" class="btn" id="mok">OK</button></footer></div></div>`;
 
 // Source: tests/nav_primitives.rs (ActionMenu).
-const MENU = `<details id="mn" class="eona-menu"><summary class="eona-menu__toggle" id="mnsum">Filter</summary><ul class="eona-menu__list"><li class="eona-menu__entry"><button type="button" data-action="one" class="eona-menu__item">One</button></li></ul></details>`;
+const MENU = `<details id="mn" class="eona-action-menu"><summary class="eona-action-menu__toggle" id="mnsum">Filter</summary><ul class="eona-action-menu__list"><li class="eona-action-menu__entry"><button type="button" data-action="one" class="eona-action-menu__item">One</button></li></ul></details>`;
 
 // Source: tests/app_overlay.rs (Tooltip).
 const TOOLTIP = `<span class="eona-tooltip eona-tooltip--top"><button type="button" aria-describedby="tt" class="eona-tooltip__anchor">did</button><span id="tt" role="tooltip" class="eona-tooltip__bubble">tip</span></span>`;
