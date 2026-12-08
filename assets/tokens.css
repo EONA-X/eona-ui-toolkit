@@ -197,6 +197,11 @@
   --eona-accent: var(--eona-blue-action);
   --eona-accent-contrast: var(--eona-white);
   --eona-shadow-surface: var(--eona-shadow-card);
+
+  /* Switch, off state. */
+  --eona-switch-off-track: var(--eona-text-muted);
+  --eona-switch-off-ring: transparent;
+  --eona-switch-off-thumb: var(--eona-surface-raised);
 }
 
 /* Opt-in only, keyed to an explicit attribute — deliberately NOT wired */
@@ -245,4 +250,10 @@
   --eona-accent: var(--eona-lavender);
   --eona-accent-contrast: var(--eona-navy);
   --eona-shadow-surface: 0 12px 32px rgba(0, 0, 0, 0.45);
+
+  /* Switch, off state: accent and text-muted are both lavender here, so a  */
+  /* filled off track would equal the checked one. Outline it instead.      */
+  --eona-switch-off-track: transparent;
+  --eona-switch-off-ring: var(--eona-text-muted);
+  --eona-switch-off-thumb: var(--eona-text-muted);
 }
