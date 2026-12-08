@@ -1,6 +1,6 @@
 {
   "srcHash": "d3751f71260c1ebdd721072387d5f1924683a3f108e9a2feeaa5e62ef96193ef",
-  "generatorHash": "f0b97133522a6c6a1fae3107dd542cb8ea7a8c714af560c047834cbf7f094591",
+  "generatorHash": "97b042333066a3b6dd01f0bab12446361e0a0d993970c55c62ab7509bb4291b7",
   "dir": "packages/svelte",
   "exported": [
     "AccordionItem",
@@ -108,7 +108,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "dba005f08f2d59ae7dc33611f995ddaffad117a9ce44e5c4d0b2288e53fe6169"
+      "sha256": "0a02fe8a3bb75397e5129badb8db1d69583a0df8fbefb47363d89050ea734e86"
     },
     {
       "path": "src/AccordionItem.svelte",
