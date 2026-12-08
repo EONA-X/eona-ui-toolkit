@@ -325,8 +325,8 @@
         if (first) first.focus();
         else if (dialog) dialog.focus();
       }
-    } else if ((el = target.closest(".eona-menu [data-action]"))) {
-      var menu = el.closest("details.eona-menu");
+    } else if ((el = target.closest(".eona-action-menu [data-action]"))) {
+      var menu = el.closest("details.eona-action-menu");
       if (menu) menu.open = false;
     } else if (target.classList && target.classList.contains("eona-modal")) {
       closeModal(target);
@@ -335,7 +335,7 @@
     openPopovers().forEach(function (p) {
       if (!p.contains(target)) closePopover(p, false);
     });
-    document.querySelectorAll("details.eona-menu[open]").forEach(function (m) {
+    document.querySelectorAll("details.eona-action-menu[open]").forEach(function (m) {
       if (!m.contains(target)) m.open = false;
     });
   }
@@ -346,7 +346,7 @@
   function escapeInnermost() {
     var active = document.activeElement;
     var layers = openPopovers()
-      .concat(Array.prototype.slice.call(document.querySelectorAll("details.eona-menu[open]")))
+      .concat(Array.prototype.slice.call(document.querySelectorAll("details.eona-action-menu[open]")))
       .filter(function (l) {
         return l.contains(active);
       });
@@ -387,7 +387,7 @@
     openPopovers().forEach(function (p) {
       closePopover(p, false);
     });
-    document.querySelectorAll("details.eona-menu[open]").forEach(function (m) {
+    document.querySelectorAll("details.eona-action-menu[open]").forEach(function (m) {
       m.open = false;
     });
   }

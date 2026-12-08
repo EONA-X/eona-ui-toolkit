@@ -118,7 +118,7 @@ async fn app_glue_selectors_match_the_rendered_markup() {
         ("data-modal-open", "AppModal opener"),
         ("eona-drawer--inline", "inline Drawer (kept open on Escape)"),
         ("eona-modal__dialog", "AppModal focus trap"),
-        ("eona-menu", "ActionMenu close"),
+        ("eona-action-menu", "ActionMenu close"),
         ("eona-tooltip", "Tooltip Escape dismissal"),
     ];
     for (hook, what) in contracts {
