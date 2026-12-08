@@ -2223,6 +2223,13 @@ th[aria-sort="descending"] { color: var(--eona-text-primary); }
 .eona-card__actions { display: flex; gap: var(--eona-space-2); }
 .eona-card__actions:empty { display: none; }
 .eona-card__body { padding: var(--eona-space-4); }
+.eona-card__footer {
+  display: flex; align-items: center; gap: var(--eona-space-2);
+  padding: var(--eona-space-3) var(--eona-space-4); border-top: 1px solid var(--eona-border-subtle);
+}
+.eona-card__footer--start { justify-content: flex-start; }
+.eona-card__footer--center { justify-content: center; }
+.eona-card__footer--end { justify-content: flex-end; }
 
 /* Layout primitives, token spacing only. Override the gap with --eona-gap. */
 .eona-stack { display: flex; flex-direction: column; gap: var(--eona-gap, var(--eona-space-3)); }

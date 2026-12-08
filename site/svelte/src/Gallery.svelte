@@ -20,6 +20,7 @@
     Callout,
     Card,
     CardBody,
+    CardFooter,
     CardHeader,
     CaseCard,
     Checkbox,
@@ -245,6 +246,12 @@
   <CardBody>
     Children go here.
   </CardBody>
+</Entry>
+
+<Entry name="CardFooter" source="src/molecules/card.rs:95" code={"import { CardFooter } from '@eona-x/ui-toolkit-svelte';\n\n<CardFooter align=\"start\">\n  Children go here.\n</CardFooter>"}>
+  <CardFooter align="start">
+    Children go here.
+  </CardFooter>
 </Entry>
 
 <Entry name="CardHeader" source="src/molecules/card.rs:39" code={"import { CardHeader } from '@eona-x/ui-toolkit-svelte';\n\n<CardHeader level=\"h2\" title=\"Title\">\n  Children go here.\n</CardHeader>"}>

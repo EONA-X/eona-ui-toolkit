@@ -1,6 +1,6 @@
 {
   "examplesVersion": 3,
-  "srcHash": "a57bb94ccea9ee7606dce9e8624891ee7c48bf88a564cdf73df37f766014d31e",
+  "srcHash": "d3751f71260c1ebdd721072387d5f1924683a3f108e9a2feeaa5e62ef96193ef",
   "components": [
     {
       "component": "AccordionItem",
@@ -363,6 +363,25 @@
         "state": "available",
         "import": "import { CardBody } from '@eona-x/ui-toolkit-react';",
         "code": "<CardBody>\n  Children go here.\n</CardBody>"
+      }
+    },
+    {
+      "component": "CardFooter",
+      "source": "src/molecules/card.rs:95",
+      "status": "ok",
+      "yew": {
+        "uses": "use eona_ui_toolkit::{CardFooter, CardFooterAlign};",
+        "snippet": "<CardFooter align={CardFooterAlign::Start}>\n    { \"Children go here.\" }\n</CardFooter>"
+      },
+      "svelte": {
+        "state": "available",
+        "import": "import { CardFooter } from '@eona-x/ui-toolkit-svelte';",
+        "code": "<CardFooter align=\"start\">\n  Children go here.\n</CardFooter>"
+      },
+      "react": {
+        "state": "available",
+        "import": "import { CardFooter } from '@eona-x/ui-toolkit-react';",
+        "code": "<CardFooter align=\"start\">\n  Children go here.\n</CardFooter>"
       }
     },
     {

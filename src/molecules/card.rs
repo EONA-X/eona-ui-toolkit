@@ -12,7 +12,7 @@ pub enum HeadingLevel {
 
 #[derive(Properties, PartialEq)]
 pub struct CardProps {
-    /// A `CardHeader` and a `CardBody`, in that order.
+    /// A `CardHeader`, a `CardBody` and optionally a `CardFooter`, in that order.
     #[prop_or_default]
     pub children: Children,
 }
@@ -62,4 +62,36 @@ pub struct CardBodyProps {
 #[function_component(CardBody)]
 pub fn card_body(props: &CardBodyProps) -> Html {
     html! { <div class="eona-card__body">{ for props.children.iter() }</div> }
+}
+
+/// Horizontal placement of the content of a [`CardFooter`].
+#[derive(Clone, Copy, PartialEq)]
+pub enum CardFooterAlign {
+    Start,
+    Center,
+    End,
+}
+
+impl CardFooterAlign {
+    fn class(self) -> &'static str {
+        match self {
+            CardFooterAlign::Start => "eona-card__footer eona-card__footer--start",
+            CardFooterAlign::Center => "eona-card__footer eona-card__footer--center",
+            CardFooterAlign::End => "eona-card__footer eona-card__footer--end",
+        }
+    }
+}
+
+#[derive(Properties, PartialEq)]
+pub struct CardFooterProps {
+    #[prop_or(CardFooterAlign::End)]
+    pub align: CardFooterAlign,
+    /// Actions (buttons, links), laid out in a row.
+    #[prop_or_default]
+    pub children: Children,
+}
+
+#[function_component(CardFooter)]
+pub fn card_footer(props: &CardFooterProps) -> Html {
+    html! { <div class={props.align.class()}>{ for props.children.iter() }</div> }
 }

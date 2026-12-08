@@ -9,12 +9,12 @@ use crate::atoms::{
 };
 use crate::molecules::{
     ActionMenu, ActionMenuItem, Alert, AlertVariant, AppModal, AppModalBody, AppModalFooter,
-    Breadcrumb, BreadcrumbItem, DescriptionLayout, DescriptionList, Drawer, EmptyState,
-    FormActions, FormActionsAlign, FormField, FormSection, MenuAlign, MenuToggle, ModalSize,
-    OverlayPlacement, PageHeader, Pagination, PaginationItem, PaginationItemKind, Popover,
-    PopoverTrigger, ProgressStepper, SearchInput, SectionHead, SidebarNav, SidebarNavGroup,
-    StepperOrientation, TabItem, Tabs, Toast, ToastPosition, ToastStack, Toolbar, ToolbarAlign,
-    ToolbarGroup, Tooltip,
+    Breadcrumb, BreadcrumbItem, Card, CardBody, CardFooter, CardFooterAlign, CardHeader,
+    DescriptionLayout, DescriptionList, Drawer, EmptyState, FormActions, FormActionsAlign,
+    FormField, FormSection, MenuAlign, MenuToggle, ModalSize, OverlayPlacement, PageHeader,
+    Pagination, PaginationItem, PaginationItemKind, Popover, PopoverTrigger, ProgressStepper,
+    SearchInput, SectionHead, SidebarNav, SidebarNavGroup, StepperOrientation, TabItem, Tabs,
+    Toast, ToastPosition, ToastStack, Toolbar, ToolbarAlign, ToolbarGroup, Tooltip,
 };
 use crate::organisms::{
     AppMain, AppMasthead, AppShell, AppSidebar, DataTable, DataTableStatus, ShellSidebar,
@@ -116,6 +116,23 @@ fn app_shell_section() -> Html {
                             </AppMain>
                         </AppShell>
                     </div>
+                </> }) }
+                { usage_example("usage-app-card", &["Card", "CardHeader", "CardBody", "CardFooter", "Button"], r##"<Card>
+    <CardHeader title="Flight schedule" />
+    <CardBody>{ "1 204 records, updated daily." }</CardBody>
+    <CardFooter align={CardFooterAlign::End}>
+        <Button label="Cancel" variant={ButtonVariant::Secondary} />
+        <Button label="Publish" />
+    </CardFooter>
+</Card>"##, html! { <>
+                    <Card>
+                        <CardHeader title="Flight schedule" />
+                        <CardBody><p>{ "1 204 records, updated daily." }</p></CardBody>
+                        <CardFooter align={CardFooterAlign::End}>
+                            <Button label="Cancel" variant={ButtonVariant::Secondary} compact=true />
+                            <Button label="Publish" compact=true />
+                        </CardFooter>
+                    </Card>
                 </> }) }
             </div>
         </section>

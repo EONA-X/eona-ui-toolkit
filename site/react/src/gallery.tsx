@@ -22,6 +22,7 @@ import {
   Callout,
   Card,
   CardBody,
+  CardFooter,
   CardHeader,
   CaseCard,
   Checkbox,
@@ -325,6 +326,16 @@ export const entries: Entry[] = [
       <CardBody>
         Children go here.
       </CardBody>
+    ),
+  },
+  {
+    name: "CardFooter",
+    source: "src/molecules/card.rs:95",
+    code: "import { CardFooter } from '@eona-x/ui-toolkit-react';\n\n<CardFooter align=\"start\">\n  Children go here.\n</CardFooter>",
+    element: (
+      <CardFooter align="start">
+        Children go here.
+      </CardFooter>
     ),
   },
   {

@@ -71,7 +71,8 @@ pub use bg_check_item::BgCheckItem;
 pub use breadcrumb::{Breadcrumb, BreadcrumbItem, BreadcrumbProps};
 pub use callout::Callout;
 pub use card::{
-    Card, CardBody, CardBodyProps, CardHeader, CardHeaderProps, CardProps, HeadingLevel,
+    Card, CardBody, CardBodyProps, CardFooter, CardFooterAlign, CardFooterProps, CardHeader,
+    CardHeaderProps, CardProps, HeadingLevel,
 };
 pub use case_card::CaseCard;
 pub use code_tabs::CodeTabs;
