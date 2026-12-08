@@ -421,7 +421,7 @@ fn app_overlay_section() -> Html {
     <div>{ "Main content" }</div>
     <Drawer id="gallery-drawer" title="Asset details" open=true inline=true>{ "…" }</Drawer>
 </div>
-<AppModal id="gallery-modal" title="Delete asset" size={ModalSize::Small}>
+<AppModal id="gallery-app-modal" title="Delete asset" size={ModalSize::Small}>
     <AppModalBody>{ "This cannot be undone." }</AppModalBody>
     <AppModalFooter>
         <Button label="Cancel" variant={ButtonVariant::Secondary} />
@@ -444,16 +444,18 @@ fn app_overlay_section() -> Html {
                             <p>{ "Flight schedule, 12 000 records." }</p>
                         </Drawer>
                     </div>
-                    <div class="gallery-row">
-                        <button type="button" class="btn btn-secondary" data-drawer-toggle="gallery-drawer-overlay" aria-controls="gallery-drawer-overlay" aria-expanded="false">{ "Open drawer" }</button>
+                    <div class="eona-drawer-frame" style="min-height:220px;">
+                        <div class="gallery-row">
+                            <button type="button" class="btn btn-secondary" data-drawer-toggle="gallery-drawer-overlay" aria-controls="gallery-drawer-overlay" aria-expanded="false">{ "Open drawer" }</button>
+                        </div>
+                        <Drawer id="gallery-drawer-overlay" title="Filters">
+                            <p>{ "Overlay drawer, closed until the opener is used." }</p>
+                        </Drawer>
                     </div>
-                    <Drawer id="gallery-drawer-overlay" title="Filters">
-                        <p>{ "Overlay drawer, closed until the opener is used." }</p>
-                    </Drawer>
                     <div class="gallery-row">
-                        <button type="button" class="btn btn-secondary" data-modal-open="gallery-modal" aria-controls="gallery-modal" aria-haspopup="dialog">{ "Delete asset" }</button>
+                        <button type="button" class="btn btn-secondary" data-modal-open="gallery-app-modal" aria-controls="gallery-app-modal" aria-haspopup="dialog">{ "Delete asset" }</button>
                     </div>
-                    <AppModal id="gallery-modal" title="Delete asset" size={ModalSize::Small}>
+                    <AppModal id="gallery-app-modal" title="Delete asset" size={ModalSize::Small}>
                         <AppModalBody><p>{ "This cannot be undone." }</p></AppModalBody>
                         <AppModalFooter>
                             <Button label="Cancel" variant={ButtonVariant::Secondary} />

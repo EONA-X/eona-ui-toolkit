@@ -1,5 +1,5 @@
 {
-  "srcHash": "e931a41c164d974c8f349005189815b757d71cb5f5d940478c1d750748e9ec3e",
+  "srcHash": "40a0b2a97bab36d9c56a41b53a87b625c5101f5ec2b8a0ef43c44a96172089b6",
   "generatorHash": "40ee953b1f3bce2b1f43190565d1a544a3f26d94718a514c85316a7960d0723e",
   "dir": "packages/svelte",
   "exported": [
@@ -103,7 +103,7 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "78365d0a306cb061d354e8c693c670422fa3bc5587ec7f65ecccd7cb8b5779ee"
+      "sha256": "d187068759d2654448f3d95d76fd2f66fec2c8e81a59a24861811b729d352871"
     },
     {
       "path": "package.json",
@@ -495,7 +495,7 @@
     },
     {
       "path": "src/index.ts",
-      "sha256": "834a2839baa1dc754ee55e8ca72cf437f6d83fcc85a7a0e3833688b5b9ef3ac0"
+      "sha256": "dfd17e341253804d2ae17f140532cc7adc092cdf1ffe169fb3af6ef4273c5b45"
     },
     {
       "path": "src/types.ts",
