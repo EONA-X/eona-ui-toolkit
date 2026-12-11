@@ -315,6 +315,8 @@ pub fn components_gallery() -> Html {
                            arithmetic, which is what keeps them in the React package instead of \
                            its quarantine list." }
                     </p>
+                    <article class="snippet-entry" id="charts-ScoreDonut">
+                        <h3 class="snippet-name">{ "ScoreDonut" }</h3>
                     { usage_example("usage-donut", &["ScoreDonut"], r##"let score = donut_arc(0.842);
 <ScoreDonut dash_array={score.dash_array} band={score.band}
             label={score.label} caption="Completeness" />"##, html! { <>
@@ -330,6 +332,9 @@ pub fn components_gallery() -> Html {
                                 }) }
                         </div>
                     </> }) }
+                    </article>
+                    <article class="snippet-entry" id="charts-MetricTile">
+                        <h3 class="snippet-name">{ "MetricTile + EvolutionBadge" }</h3>
                     { usage_example("usage-metric", &["MetricTile", "EvolutionBadge"], r##"<MetricTile label="Records analysed" value="128 430"
             help="Across 12 datasets">
     <EvolutionBadge value="+3.2 pts" trend={trend_of(3.2)} />
@@ -348,6 +353,7 @@ pub fn components_gallery() -> Html {
                             </MetricTile>
                         </div>
                     </> }) }
+                    </article>
                 </div>
             </section>
 
