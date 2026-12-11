@@ -9,7 +9,7 @@
 //! (xtask/src/parse.rs), and a generated file inside `src/` would be an input
 //! to the hash of the document that describes it.
 //!
-//! src_hash d3751f71260c1ebdd721072387d5f1924683a3f108e9a2feeaa5e62ef96193ef
+//! src_hash d00ababbd7dd65e668265cd1f67cca90f04ba09820b887e7e58e84230c688cd3
 
 /// One stack's half of a component's snippet.
 ///

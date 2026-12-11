@@ -1,5 +1,5 @@
 {
-  "srcHash": "d3751f71260c1ebdd721072387d5f1924683a3f108e9a2feeaa5e62ef96193ef",
+  "srcHash": "d00ababbd7dd65e668265cd1f67cca90f04ba09820b887e7e58e84230c688cd3",
   "generatorHash": "97b042333066a3b6dd01f0bab12446361e0a0d993970c55c62ab7509bb4291b7",
   "dir": "packages/react",
   "exported": [
@@ -104,7 +104,7 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "5b9abb1da790bff185bc3a58c6bb6e5811fb1db9fb2ff2a5e7e16204d4e220de"
+      "sha256": "436839344fa2b423539b0109ce311c9e823ed8a852cffcc8f8fce64cc0cc3490"
     },
     {
       "path": "package.json",
@@ -500,7 +500,7 @@
     },
     {
       "path": "src/index.ts",
-      "sha256": "caaf7a34cdd21ff938c86f2f3ede99ee87f67248b2f203f9b9e78e87dcd1421a"
+      "sha256": "0b3c8ca22a73d7eccb645d2ee3a56183bd7e513818047f70925876c85b554945"
     },
     {
       "path": "src/types.ts",

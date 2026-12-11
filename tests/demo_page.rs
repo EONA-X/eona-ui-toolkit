@@ -41,6 +41,33 @@ fn shell_links_the_assets_a_host_is_told_to_write() {
     }
 }
 
+/// Section 09's two usage examples each have a linkable sub-heading, in the
+/// same `.snippet-entry` / `.snippet-name` shape as sections 09b and 10.
+#[tokio::test]
+async fn chart_usage_examples_have_headings_and_anchors() {
+    let html = page_html().await;
+    let start = html.find(r#"id="charts""#).expect("section 09 is missing");
+    let section = &html[start..start + html[start..].find("</section>").unwrap()];
+
+    for (anchor, name, tabs) in [
+        ("charts-ScoreDonut", "ScoreDonut", "usage-donut"),
+        ("charts-MetricTile", "MetricTile + EvolutionBadge", "usage-metric"),
+    ] {
+        let at = section.find(&format!(r#"id="{anchor}""#))
+            .unwrap_or_else(|| panic!("#{anchor} is missing from section 09"));
+        let rest = &section[at..];
+        let heading = rest.find(&format!(r#"<h3 class="snippet-name">{name}</h3>"#))
+            .unwrap_or_else(|| panic!("no snippet-name heading {name:?} after #{anchor}"));
+        let example = rest.find(&format!(r#"id="{tabs}"#))
+            .unwrap_or_else(|| panic!("{tabs} does not follow #{anchor}"));
+        assert!(heading < example, "{name:?} must sit above its example");
+        assert_eq!(html.matches(&format!(r#" id="{anchor}""#)).count(), 1, "duplicate id {anchor}");
+    }
+    for c in ["ScoreDonut", "MetricTile", "EvolutionBadge"] {
+        assert!(html.contains(&format!(r#"id="snippet-{c}""#)), "snippet-{c} lost");
+    }
+}
+
 #[tokio::test]
 async fn page_renders_the_gallery_and_the_integration_guide() {
     let html = page_html().await;
