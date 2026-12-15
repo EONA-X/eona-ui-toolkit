@@ -18,7 +18,7 @@ Styling comes from `@eona-x/ui-toolkit-css` (`.site-header*`, `.pill-btn*`) plus
 <script src="menu.js" data-src="/menu.jsonld"></script>
 ```
 
-`dist/menu.js` is a classic script (about 8 KB gzipped). Attributes on its `<script>` tag:
+`dist/menu.js` is a classic script (about 9 KB gzipped). Attributes on its `<script>` tag:
 
 | attribute | meaning |
 |---|---|
@@ -37,7 +37,7 @@ import { mountMenu } from '@eona-x/ui-toolkit-menu';
 await mountMenu('#nav', '/menu.jsonld', { lang: 'fr', currentUrl: location.pathname });
 ```
 
-Exports: `mountMenu`, `loadMenu`, `renderMenuHtml`, `enhance`, `normalize`, `validate`, `fromJsonLd`, `jsonldToTriples`, `graphToModel`, `safeHref`, `pickLabel`, `escapeHtml`, `MENU_CONTEXT`, `MENU_CONTEXT_URL`, `MenuError`.
+Exports: `mountMenu`, `loadMenu`, `renderMenuHtml`, `enhance`, `normalize`, `validate`, `fromJsonLd`, `jsonldToTriples`, `graphToModel`, `safeHref`, `pickLabel`, `escapeHtml`, `setAccount`, `MENU_CONTEXT`, `MENU_CONTEXT_URL`, `MenuError`.
 
 ## Build time: Turtle
 
@@ -54,11 +54,11 @@ Namespace `https://eona-x.eu/ontology/ui-toolkit-menu#` (`vocab/menu.ttl`, the `
 
 Legacy alias: versions up to 0.10.x used `https://eona-x.eu/ns/menu#` and `https://eona-x.eu/ns/menu/context.jsonld`. The reader still accepts both and maps them to the terms above, so existing Turtle and JSON-LD files keep working; the context URL is not fetched either. Switch your files to the new namespace. The alias will be removed in 1.0.
 
-- Classes: `Menu`, `Item`, `Logo`, `LinkAction`, `LanguageSwitcher`, `Alternate`.
+- Classes: `Menu`, `Item`, `Logo`, `LinkAction`, `LanguageSwitcher`, `Alternate`, `AccountAction`, `AccountItem`.
 - Menu: `lang`, `ariaLabel`, `breakpoint` (1024), `collapseOffset` (200), `logo`, `items`, `actions`.
 - Item: `label` (one per language), `href`, `current`, `external`, `children`. Maximum depth 2.
 - Logo: `href`, `src`, `srcCompact`, `label`, `width`, `height`.
-- Action: `LinkAction` (`label`, `href`, `variant` = `glass` or `solid`) or `LanguageSwitcher` (`alternates`, each with `lang`, `label`, `href`, `current`).
+- Action: `LinkAction` (`label`, `href`, `variant` = `glass` or `solid`), `LanguageSwitcher` (`alternates`, each with `lang`, `label`, `href`, `current`) or `AccountAction` (`label`, `initials`, `image`, `accountItems`, each with `label` and `href` or `action`; see below).
 - Order: `items`, `children`, `actions`, `alternates` take an `rdf:List`. The singular forms (`item`, `child`, `action`, `alternate`) are unordered and sorted by `menu:order`.
 
 ```json
@@ -74,6 +74,66 @@ Legacy alias: versions up to 0.10.x used `https://eona-x.eu/ns/menu#` and `https
 ```
 
 A plain JSON object in the normalized shape (`version: 1`) is accepted too.
+
+## Account action
+
+An avatar button that opens a dropdown, for a signed-in user. It is an action like the link and the language switcher, in the top strip and in the pill, and it opens on hover, click and keyboard like the language switcher.
+
+```js
+{
+  kind: 'account',
+  label: {en: 'Account', fr: 'Compte'},          // accessible name of the avatar button
+  initials: 'AB',                                // default '?'
+  image: '/avatar.png',                          // optional, replaces the initials
+  items: [
+    {label: {en: 'Profile'}, href: '/me'},       // link
+    {label: {en: 'Log out'}, action: 'logout'}   // button
+  ]
+}
+```
+
+An item has `label` and exactly one of `href` (a link, same rules as elsewhere) or `action` (a button id matching `[a-zA-Z0-9_-]+`). At least one item is required. `image` is checked like any href.
+
+In JSON-LD:
+
+```json
+{"@type": "AccountAction", "label": {"en": "Account"}, "initials": "AB",
+ "accountItems": [
+   {"@type": "AccountItem", "label": {"en": "Profile"}, "href": "/me"},
+   {"@type": "AccountItem", "label": {"en": "Log out"}, "action": "logout"}
+ ]}
+```
+
+In Turtle:
+
+```turtle
+[ a menu:AccountAction ;
+  menu:label "Account"@en ;
+  menu:initials "AB" ;
+  menu:accountItems (
+    [ a menu:AccountItem ; menu:label "Profile"@en ; menu:href "/me" ]
+    [ a menu:AccountItem ; menu:label "Log out"@en ; menu:action "logout" ]
+  ) ]
+```
+
+Both go into the `menu:actions` / `actions` list. `menu:image` and `menu:initials` are optional.
+
+Clicking an action button closes the dropdown, returns focus to the avatar and dispatches a bubbling `CustomEvent` from the button. The toolkit does not act on it:
+
+```js
+document.addEventListener('eona-menu:action', (e) => {
+  if (e.detail.action === 'logout') location.assign('/logout');
+});
+```
+
+The initials and image are usually known only at runtime. `setAccount(root, {initials, label, image})` updates every avatar inside the menu root, before or after `enhance`; omitted fields are left alone, `image: null` goes back to the initials. Text is set with `textContent` and `setAttribute`, the image through a created `<img>` and only if its href is safe. It returns the number of avatars updated. `enhance()` returns it as `setAccount({...})`, and `window.EonaMenu.setAccount(root, {...})` is available with the bundle.
+
+```js
+import { setAccount } from '@eona-x/ui-toolkit-menu';
+setAccount(document.querySelector('[data-eona-menu]'), {initials: 'JD', label: 'Account of Jane Doe'});
+```
+
+Without JavaScript the avatar and the action buttons are hidden below the breakpoint; links stay.
 
 ## Behaviour and accessibility
 
