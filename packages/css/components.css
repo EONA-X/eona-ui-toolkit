@@ -839,8 +839,11 @@
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
 }
-.eona-ui .chart-donut { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.eona-ui .chart-donut__svg { width: 120px; height: 120px; display: block; }
+.eona-ui .chart-donut {
+  margin: 0; display: flex; flex-direction: column; align-items: center;
+  justify-content: flex-start; gap: 8px;
+}
+.eona-ui .chart-donut__svg { width: 120px; height: 120px; display: block; flex: none; }
 .eona-ui .chart-donut__track,
 .eona-ui .chart-donut__value { fill: none; stroke-width: 22.5; }
 .eona-ui .chart-donut__track { stroke: var(--eona-chart-track); }
@@ -866,7 +869,14 @@
   color: var(--eona-text-primary); line-height: 1.15;
 }
 .eona-ui .metric-tile__help { font-size: 12px; color: var(--eona-text-muted); }
-.eona-ui .metric-tile__delta { margin-top: 6px; }
+.eona-ui .metric-tile__delta { margin-top: auto; padding-top: 6px; }
+.eona-ui .chart-donut--bordered {
+  padding: 16px 18px; background: var(--eona-surface-raised);
+  border: 1px solid var(--eona-border-subtle); border-radius: var(--eona-radius-card);
+}
+.eona-ui .metric-tile--borderless { background: none; border-color: transparent; }
+.eona-ui .chart-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch; }
+.eona-ui .chart-row > .chart-donut { width: 168px; }
 .eona-ui .evolution-badge {
   display: inline-flex; align-items: center; gap: 5px;
   font-size: 13px; font-weight: var(--eona-weight-medium);

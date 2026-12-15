@@ -12,6 +12,7 @@ mod annotation;
 mod bg_check_item;
 mod breadcrumb;
 mod callout;
+mod chart_row;
 mod card;
 mod case_card;
 mod code_tabs;
@@ -70,6 +71,7 @@ pub use annotation::{OntoAnnotation, OntoAnnotationProps};
 pub use bg_check_item::BgCheckItem;
 pub use breadcrumb::{Breadcrumb, BreadcrumbItem, BreadcrumbProps};
 pub use callout::Callout;
+pub use chart_row::{ChartRow, ChartRowProps};
 pub use card::{
     Card, CardBody, CardBodyProps, CardFooter, CardFooterAlign, CardFooterProps, CardHeader,
     CardHeaderProps, CardProps, HeadingLevel,

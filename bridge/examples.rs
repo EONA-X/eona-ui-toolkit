@@ -9,7 +9,7 @@
 //! (xtask/src/parse.rs), and a generated file inside `src/` would be an input
 //! to the hash of the document that describes it.
 //!
-//! src_hash d00ababbd7dd65e668265cd1f67cca90f04ba09820b887e7e58e84230c688cd3
+//! src_hash 8df1ef0d9716e73df6f75ef2ad3020d00df95f8051e761f8138836ba279fff9b
 
 /// One stack's half of a component's snippet.
 ///
@@ -580,6 +580,26 @@ pub static SNIPPETS: &[Snippet] = &[
         react: StackSnippet::Available {
             import: r#"import { CaseCard } from '@eona-x/ui-toolkit-react';"#,
             code: r##"<CaseCard href="#" tag="Tag" title="Title" />"##,
+        },
+    },
+    Snippet {
+        component: r#"ChartRow"#,
+        source: r#"src/molecules/chart_row.rs:12"#,
+        yew_uses: r#"use eona_ui_toolkit::ChartRow;"#,
+        yew: r#"<ChartRow>
+    { "Children go here." }
+</ChartRow>"#,
+        svelte: StackSnippet::Available {
+            import: r#"import { ChartRow } from '@eona-x/ui-toolkit-svelte';"#,
+            code: r#"<ChartRow>
+  Children go here.
+</ChartRow>"#,
+        },
+        react: StackSnippet::Available {
+            import: r#"import { ChartRow } from '@eona-x/ui-toolkit-react';"#,
+            code: r#"<ChartRow>
+  Children go here.
+</ChartRow>"#,
         },
     },
     Snippet {
@@ -1366,20 +1386,35 @@ use eona_ui_toolkit::chart::Trend;"#,
     },
     Snippet {
         component: r#"MetricTile"#,
-        source: r#"src/molecules/metric_tile.rs:28"#,
+        source: r#"src/molecules/metric_tile.rs:32"#,
         yew_uses: r#"use eona_ui_toolkit::MetricTile;"#,
-        yew: r#"<MetricTile help="Help" label="Label" value="An annotation value">
+        yew: r#"<MetricTile
+    bordered={false}
+    help="Help"
+    label="Label"
+    value="An annotation value"
+>
     { "Children go here." }
 </MetricTile>"#,
         svelte: StackSnippet::Available {
             import: r#"import { MetricTile } from '@eona-x/ui-toolkit-svelte';"#,
-            code: r#"<MetricTile help="Help" label="Label" value="An annotation value">
+            code: r#"<MetricTile
+  bordered={false}
+  help="Help"
+  label="Label"
+  value="An annotation value"
+>
   Children go here.
 </MetricTile>"#,
         },
         react: StackSnippet::Available {
             import: r#"import { MetricTile } from '@eona-x/ui-toolkit-react';"#,
-            code: r#"<MetricTile help="Help" label="Label" value="An annotation value">
+            code: r#"<MetricTile
+  bordered={false}
+  help="Help"
+  label="Label"
+  value="An annotation value"
+>
   Children go here.
 </MetricTile>"#,
         },
@@ -1833,11 +1868,12 @@ use eona_ui_toolkit::ontology::LiteralValue;"#,
     },
     Snippet {
         component: r#"ScoreDonut"#,
-        source: r#"src/molecules/score_donut.rs:29"#,
+        source: r#"src/molecules/score_donut.rs:32"#,
         yew_uses: r#"use eona_ui_toolkit::ScoreDonut;
 use eona_ui_toolkit::chart::ScoreBand;"#,
         yew: r#"<ScoreDonut
     band={ScoreBand::Good}
+    bordered={true}
     caption="Caption"
     dash_array="Dash Array"
     label="Label"
@@ -1846,6 +1882,7 @@ use eona_ui_toolkit::chart::ScoreBand;"#,
             import: r#"import { ScoreDonut } from '@eona-x/ui-toolkit-svelte';"#,
             code: r#"<ScoreDonut
   band="good"
+  bordered
   caption="Caption"
   dashArray="Dash Array"
   label="Label"
@@ -1855,6 +1892,7 @@ use eona_ui_toolkit::chart::ScoreBand;"#,
             import: r#"import { ScoreDonut } from '@eona-x/ui-toolkit-react';"#,
             code: r#"<ScoreDonut
   band="good"
+  bordered
   caption="Caption"
   dashArray="Dash Array"
   label="Label"

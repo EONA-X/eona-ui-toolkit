@@ -1344,8 +1344,11 @@ section.block-alt { background: var(--eona-gray-bg); }
 /* ---------- charts (eona-x/backlog#822) ---------- */
 /* Pure SVG and no script: these render server-side and print. */
 
-.chart-donut { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.chart-donut__svg { width: 120px; height: 120px; display: block; }
+.chart-donut {
+  margin: 0; display: flex; flex-direction: column; align-items: center;
+  justify-content: flex-start; gap: 8px;
+}
+.chart-donut__svg { width: 120px; height: 120px; display: block; flex: none; }
 /* `fill: none` matters: a dashed circle is a ring only if it is unfilled. */
 .chart-donut__track,
 .chart-donut__value { fill: none; stroke-width: 22.5; }
@@ -1373,7 +1376,19 @@ section.block-alt { background: var(--eona-gray-bg); }
   color: var(--eona-text-primary); line-height: 1.15;
 }
 .metric-tile__help { font-size: 12px; color: var(--eona-text-muted); }
-.metric-tile__delta { margin-top: 6px; }
+.metric-tile__delta { margin-top: auto; padding-top: 6px; }
+
+/* Bordered donut: the same card surface as .metric-tile. */
+.chart-donut--bordered {
+  padding: 16px 18px; background: var(--eona-surface-raised);
+  border: 1px solid var(--eona-border-subtle); border-radius: var(--eona-radius-card);
+}
+/* Geometry kept (transparent border, same padding) so a borderless tile still lines up in a row. */
+.metric-tile--borderless { background: none; border-color: transparent; }
+
+/* A row of donuts or tiles at one height: stretch, and the content inside is top-aligned. */
+.chart-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch; }
+.chart-row > .chart-donut { width: 168px; }
 
 .evolution-badge {
   display: inline-flex; align-items: center; gap: 5px;

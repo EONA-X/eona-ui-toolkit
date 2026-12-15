@@ -4,7 +4,7 @@ use crate::atoms::{EvolutionBadge, PillButton, PillButtonKind, TagLabel, TagLabe
 use crate::chart::{donut_arc, trend_of};
 use crate::examples::{Snippet, StackSnippet, SNIPPETS};
 use crate::molecules::{
-    AccordionItem, CaseCard, MemberCard, MemberFilterCard, CodeTabs, MetricTile, Modal, NavDropdown,
+    AccordionItem, CaseCard, ChartRow, MemberCard, MemberFilterCard, CodeTabs, MetricTile, Modal, NavDropdown,
     NewsCard, PropSpec, PropsTable, ScoreDonut, SectionHead, TextField, TextFieldKind, UsageExample,
 };
 
@@ -317,29 +317,36 @@ pub fn components_gallery() -> Html {
                     </p>
                     <article class="snippet-entry" id="charts-ScoreDonut">
                         <h3 class="snippet-name">{ "ScoreDonut" }</h3>
-                    { usage_example("usage-donut", &["ScoreDonut"], r##"let score = donut_arc(0.842);
-<ScoreDonut dash_array={score.dash_array} band={score.band}
-            label={score.label} caption="Completeness" />"##, html! { <>
-                        <div class="gallery-row">
-                            { for [(0.842, "Completeness"), (0.63, "Validity"), (0.31, "Freshness")]
+                    { usage_example("usage-donut", &["ChartRow", "ScoreDonut"], r##"let score = donut_arc(0.842);
+<ChartRow>
+    <ScoreDonut dash_array={score.dash_array} band={score.band}
+                label={score.label} caption="Completeness" bordered={true} />
+</ChartRow>"##, html! { <>
+                        <ChartRow>
+                            { for [(0.842, "Completeness"), (0.63, "Validity of mandatory fields"), (0.31, "Freshness")]
                                 .into_iter()
                                 .map(|(score, caption)| {
                                     let arc = donut_arc(score);
                                     html! {
                                         <ScoreDonut dash_array={arc.dash_array} band={arc.band}
-                                                    label={arc.label} caption={caption} />
+                                                    label={arc.label} caption={caption} bordered={true} />
                                     }
                                 }) }
-                        </div>
+                        </ChartRow>
                     </> }) }
                     </article>
                     <article class="snippet-entry" id="charts-MetricTile">
                         <h3 class="snippet-name">{ "MetricTile + EvolutionBadge" }</h3>
-                    { usage_example("usage-metric", &["MetricTile", "EvolutionBadge"], r##"<MetricTile label="Records analysed" value="128 430"
-            help="Across 12 datasets">
-    <EvolutionBadge value="+3.2 pts" trend={trend_of(3.2)} />
-</MetricTile>"##, html! { <>
-                        <div class="gallery-row">
+                    { usage_example("usage-metric", &["ChartRow", "MetricTile", "EvolutionBadge"], r##"<ChartRow>
+    <MetricTile label="Records analysed" value="128 430"
+                help="Across 12 datasets">
+        <EvolutionBadge value="+3.2 pts" trend={trend_of(3.2)} />
+    </MetricTile>
+    <MetricTile label="Rules failing" value="47" bordered={false}>
+        <EvolutionBadge value="-11" trend={trend_of(-11.0)} />
+    </MetricTile>
+</ChartRow>"##, html! { <>
+                        <ChartRow>
                             <MetricTile label="Records analysed" value="128 430"
                                         help="Across 12 datasets">
                                 <EvolutionBadge value="+3.2 pts" trend={trend_of(3.2)} />
@@ -351,7 +358,7 @@ pub fn components_gallery() -> Html {
                                         help="Unchanged since the last run">
                                 <EvolutionBadge value="0" trend={trend_of(0.0)} />
                             </MetricTile>
-                        </div>
+                        </ChartRow>
                     </> }) }
                     </article>
                 </div>

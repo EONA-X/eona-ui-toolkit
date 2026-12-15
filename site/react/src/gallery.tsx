@@ -25,6 +25,7 @@ import {
   CardFooter,
   CardHeader,
   CaseCard,
+  ChartRow,
   Checkbox,
   CodeBlock,
   CodeTabs,
@@ -357,6 +358,16 @@ export const entries: Entry[] = [
     ),
   },
   {
+    name: "ChartRow",
+    source: "src/molecules/chart_row.rs:12",
+    code: "import { ChartRow } from '@eona-x/ui-toolkit-react';\n\n<ChartRow>\n  Children go here.\n</ChartRow>",
+    element: (
+      <ChartRow>
+        Children go here.
+      </ChartRow>
+    ),
+  },
+  {
     name: "Checkbox",
     source: "src/atoms/checkbox.rs:22",
     code: "import { Checkbox } from '@eona-x/ui-toolkit-react';\n\n<Checkbox\n  checked\n  describedBy=\"Described By\"\n  disabled\n  id=\"example\"\n  label=\"Label\"\n  name=\"Name\"\n  value=\"An annotation value\"\n/>",
@@ -663,10 +674,15 @@ export const entries: Entry[] = [
   },
   {
     name: "MetricTile",
-    source: "src/molecules/metric_tile.rs:28",
-    code: "import { MetricTile } from '@eona-x/ui-toolkit-react';\n\n<MetricTile help=\"Help\" label=\"Label\" value=\"An annotation value\">\n  Children go here.\n</MetricTile>",
+    source: "src/molecules/metric_tile.rs:32",
+    code: "import { MetricTile } from '@eona-x/ui-toolkit-react';\n\n<MetricTile\n  bordered={false}\n  help=\"Help\"\n  label=\"Label\"\n  value=\"An annotation value\"\n>\n  Children go here.\n</MetricTile>",
     element: (
-      <MetricTile help="Help" label="Label" value="An annotation value">
+      <MetricTile
+        bordered={false}
+        help="Help"
+        label="Label"
+        value="An annotation value"
+      >
         Children go here.
       </MetricTile>
     ),
@@ -879,11 +895,12 @@ export const entries: Entry[] = [
   },
   {
     name: "ScoreDonut",
-    source: "src/molecules/score_donut.rs:29",
-    code: "import { ScoreDonut } from '@eona-x/ui-toolkit-react';\n\n<ScoreDonut\n  band=\"good\"\n  caption=\"Caption\"\n  dashArray=\"Dash Array\"\n  label=\"Label\"\n/>",
+    source: "src/molecules/score_donut.rs:32",
+    code: "import { ScoreDonut } from '@eona-x/ui-toolkit-react';\n\n<ScoreDonut\n  band=\"good\"\n  bordered\n  caption=\"Caption\"\n  dashArray=\"Dash Array\"\n  label=\"Label\"\n/>",
     element: (
       <ScoreDonut
         band="good"
+        bordered
         caption="Caption"
         dashArray="Dash Array"
         label="Label"
