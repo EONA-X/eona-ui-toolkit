@@ -37,7 +37,7 @@ ex:docs a menu:Menu ;
 
 - `menu:items`, `menu:children`, `menu:actions` and `menu:alternates` take an `rdf:List`, which keeps the order. The singular forms (`menu:item`, `menu:child`, `menu:action`, `menu:alternate`) are unordered and sorted by `menu:order`.
 - An item has `menu:label` (one per language), `menu:href`, `menu:current`, `menu:external` and `menu:children`. An item with children and no `href` is a disclosure button. Maximum depth is 2.
-- The menu has `menu:lang`, `menu:ariaLabel`, `menu:breakpoint` (1024), `menu:collapseOffset` (200), `menu:logo`, `menu:items` and `menu:actions`. An action is a `menu:LinkAction` (`label`, `href`, `variant` `glass` or `solid`) or a `menu:LanguageSwitcher`.
+- The menu has `menu:lang`, `menu:ariaLabel`, `menu:breakpoint` (1024), `menu:collapseOffset` (200), `menu:logo`, `menu:items` and `menu:actions`. An action is a `menu:LinkAction` (`label`, `href`, `variant` `glass` or `solid`), a `menu:LanguageSwitcher` or a `menu:AccountAction` (an avatar dropdown, see below).
 - Write site-relative hrefs as string literals (`menu:href "/fr/"`). An IRI such as `</fr/>` is resolved against the base, which is a `file:` URL when building from a file.
 
 ## Configure in JSON-LD
@@ -77,7 +77,7 @@ const html = renderMenuHtml(model, { currentUrl: '/news/' });   // <header class
 
 `renderMenuHtml` options: `lang`, `currentUrl` (marks the item whose path matches with `aria-current="page"`; origin, query and hash are ignored, and `external` items never match), `idPrefix` and `labels` (`menu`, `submenu`). Every text node and attribute is escaped.
 
-Put the markup in the page and load `menu.js` (`dist/menu.js`, a classic script of about 8 KB gzipped). With no `data-src`, no inline config and an existing `[data-eona-menu]` element, it only enhances that markup: scroll collapse, disclosure buttons, the drawer.
+Put the markup in the page and load `menu.js` (`dist/menu.js`, a classic script of about 9 KB gzipped). With no `data-src`, no inline config and an existing `[data-eona-menu]` element, it only enhances that markup: scroll collapse, disclosure buttons, the drawer.
 
 ```html
 <body class="eona-ui">
@@ -112,7 +112,67 @@ import { mountMenu } from '@eona-x/ui-toolkit-menu';
 await mountMenu('#nav', '/menu.jsonld', { lang: 'fr', currentUrl: location.pathname });
 ```
 
-Exports: `mountMenu`, `loadMenu`, `renderMenuHtml`, `enhance`, `normalize`, `validate`, `fromJsonLd`, `jsonldToTriples`, `graphToModel`, `safeHref`, `pickLabel`, `escapeHtml`, `MENU_CONTEXT`, `MENU_CONTEXT_URL`, `MenuError`.
+Exports: `mountMenu`, `loadMenu`, `renderMenuHtml`, `enhance`, `normalize`, `validate`, `fromJsonLd`, `jsonldToTriples`, `graphToModel`, `safeHref`, `pickLabel`, `escapeHtml`, `setAccount`, `MENU_CONTEXT`, `MENU_CONTEXT_URL`, `MenuError`.
+
+## Account action
+
+An avatar button that opens a dropdown, for a signed-in user. It is an action like the link and the language switcher, in the top strip and in the pill, and it opens on hover, click and keyboard like the language switcher.
+
+```js
+{
+  kind: 'account',
+  label: {en: 'Account', fr: 'Compte'},          // accessible name of the avatar button
+  initials: 'AB',                                // default '?'
+  image: '/avatar.png',                          // optional, replaces the initials
+  items: [
+    {label: {en: 'Profile'}, href: '/me'},       // link
+    {label: {en: 'Log out'}, action: 'logout'}   // button
+  ]
+}
+```
+
+An item has `label` and exactly one of `href` (a link, same rules as elsewhere) or `action` (a button id matching `[a-zA-Z0-9_-]+`). At least one item is required. `image` is checked like any href.
+
+In JSON-LD:
+
+```json
+{"@type": "AccountAction", "label": {"en": "Account"}, "initials": "AB",
+ "accountItems": [
+   {"@type": "AccountItem", "label": {"en": "Profile"}, "href": "/me"},
+   {"@type": "AccountItem", "label": {"en": "Log out"}, "action": "logout"}
+ ]}
+```
+
+In Turtle:
+
+```turtle
+[ a menu:AccountAction ;
+  menu:label "Account"@en ;
+  menu:initials "AB" ;
+  menu:accountItems (
+    [ a menu:AccountItem ; menu:label "Profile"@en ; menu:href "/me" ]
+    [ a menu:AccountItem ; menu:label "Log out"@en ; menu:action "logout" ]
+  ) ]
+```
+
+Both go into the `menu:actions` / `actions` list. `menu:image` and `menu:initials` are optional.
+
+Clicking an action button closes the dropdown, returns focus to the avatar and dispatches a bubbling `CustomEvent` from the button. The toolkit does not act on it:
+
+```js
+document.addEventListener('eona-menu:action', (e) => {
+  if (e.detail.action === 'logout') location.assign('/logout');
+});
+```
+
+The initials and image are usually known only at runtime. `setAccount(root, {initials, label, image})` updates every avatar inside the menu root, before or after `enhance`; omitted fields are left alone, `image: null` goes back to the initials. Text is set with `textContent` and `setAttribute`, the image through a created `<img>` and only if its href is safe. It returns the number of avatars updated. `enhance()` returns it as `setAccount({...})`, and `window.EonaMenu.setAccount(root, {...})` is available with the bundle.
+
+```js
+import { setAccount } from '@eona-x/ui-toolkit-menu';
+setAccount(document.querySelector('[data-eona-menu]'), {initials: 'JD', label: 'Account of Jane Doe'});
+```
+
+Without JavaScript the avatar and the action buttons are hidden below the breakpoint; links stay.
 
 ## Without JavaScript
 
