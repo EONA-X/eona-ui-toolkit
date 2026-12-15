@@ -47,7 +47,7 @@ test('unknown remote context still throws', () => {
 test('vocab/menu.ttl local names equal the B3 ontology', () => {
   const names = (s) => [...s.matchAll(/^menu:([A-Za-z]+) a /gm)].map((m) => m[1]).sort();
   const vocab = rd('../vocab/menu.ttl');
-  assert.ok(names(vocab).length === 29);
+  assert.ok(names(vocab).length === 34);
   assert.deepEqual(names(vocab), names(rd('./fixtures/b3-ontology.ttl')));
   assert.equal(vocab, rd('./fixtures/b3-ontology.ttl'));
 });

@@ -52,10 +52,15 @@ export function graphToModel(rawTriples, opts) {
     external: flag(n, 'external'),
     children: depth > 4 ? [] : ordered(n, 'children', 'child').map((c) => item(c, depth + 1)),
   });
-  const action = (n) =>
-    isType(n, 'LanguageSwitcher')
+  const action = (n) => {
+    if (isType(n, 'AccountAction')) {
+      const head = one(n, 'accountItems');
+      return { kind: 'account', label: labels(n), initials: text(n, 'initials'), image: text(n, 'image'), items: (head ? readList(head) : []).map((a) => ({ label: labels(a), href: text(a, 'href'), action: text(a, 'action') })) };
+    }
+    return isType(n, 'LanguageSwitcher')
       ? { kind: 'language', alternates: ordered(n, 'alternates', 'alternate').map((a) => ({ lang: text(a, 'lang'), label: labels(a), href: text(a, 'href'), current: flag(a, 'current') })) }
       : { kind: 'link', label: labels(n), href: text(n, 'href'), external: flag(n, 'external'), variant: text(n, 'variant') };
+  };
 
   const menus = opts && opts.menu ? [{ type: 'iri', value: opts.menu }] : [...new Map(triples.filter((t) => t.p === RDF_NS + 'type' && t.o.value === NS + 'Menu').map((t) => [key(t.s), t.s])).values()];
   if (menus.length !== 1) throw new MenuError(menus.length ? 'Multiple menu:Menu nodes found; pass {menu} to choose one' : 'No menu:Menu found in graph');

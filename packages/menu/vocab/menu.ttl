@@ -41,6 +41,14 @@ menu:Alternate a rdfs:Class ;
   rdfs:label "Alternate"@en ;
   rdfs:comment "One language version of the current page."@en .
 
+menu:AccountAction a rdfs:Class ;
+  rdfs:label "Account action"@en ;
+  rdfs:comment "An avatar button that opens a dropdown of links and buttons."@en .
+
+menu:AccountItem a rdfs:Class ;
+  rdfs:label "Account item"@en ;
+  rdfs:comment "One entry of an AccountAction: a link (menu:href) or a button (menu:action)."@en .
+
 menu:lang a rdf:Property ;
   rdfs:label "language"@en ;
   rdfs:comment "Default language of a Menu, or the language of an Alternate (BCP 47)."@en ;
@@ -158,8 +166,7 @@ menu:child a rdf:Property ;
 
 menu:action a rdf:Property ;
   rdfs:label "action"@en ;
-  rdfs:comment "Unordered action, sorted by menu:order."@en ;
-  rdfs:domain menu:Menu ;
+  rdfs:comment "On a Menu: an unordered action, sorted by menu:order. On an AccountItem: the id of the button, matching [a-zA-Z0-9_-]+, reported in the eona-menu:action event."@en ;
   rdfs:range rdfs:Resource .
 
 menu:alternate a rdf:Property ;
@@ -172,3 +179,21 @@ menu:order a rdf:Property ;
   rdfs:label "order"@en ;
   rdfs:comment "Sort key for the singular forms. Missing sorts last."@en ;
   rdfs:range xsd:integer .
+
+menu:initials a rdf:Property ;
+  rdfs:label "initials"@en ;
+  rdfs:comment "Text of the avatar when there is no image. Default ?."@en ;
+  rdfs:domain menu:AccountAction ;
+  rdfs:range xsd:string .
+
+menu:image a rdf:Property ;
+  rdfs:label "image"@en ;
+  rdfs:comment "Avatar image URL. Takes the place of the initials."@en ;
+  rdfs:domain menu:AccountAction ;
+  rdfs:range xsd:string .
+
+menu:accountItems a rdf:Property ;
+  rdfs:label "account items"@en ;
+  rdfs:comment "Ordered list of AccountItem nodes. At least one."@en ;
+  rdfs:domain menu:AccountAction ;
+  rdfs:range rdf:List .

@@ -8,8 +8,12 @@
     "LinkAction": "menu:LinkAction",
     "LanguageSwitcher": "menu:LanguageSwitcher",
     "Alternate": "menu:Alternate",
+    "AccountAction": "menu:AccountAction",
+    "AccountItem": "menu:AccountItem",
     "id": "@id",
     "type": "@type",
+    "initials": "menu:initials",
+    "image": "menu:image",
     "lang": "menu:lang",
     "variant": "menu:variant",
     "src": "menu:src",
@@ -38,6 +42,10 @@
     },
     "alternates": {
       "@id": "menu:alternates",
+      "@container": "@list"
+    },
+    "accountItems": {
+      "@id": "menu:accountItems",
       "@container": "@list"
     },
     "item": "menu:item",
