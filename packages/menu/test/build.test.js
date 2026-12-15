@@ -61,7 +61,7 @@ const stubFetch = (body) => async () => ({ ok: true, status: 200, json: async ()
 
 test('window.EonaMenu members', () => {
   const w = run({ src: bundle(), attrs: { 'data-manual': '' } });
-  for (const k of ['mountMenu', 'loadMenu', 'renderMenuHtml', 'normalize', 'fromJsonLd', 'enhance', 'version']) assert.ok(w.EonaMenu[k] !== undefined, k);
+  for (const k of ['mountMenu', 'loadMenu', 'renderMenuHtml', 'normalize', 'fromJsonLd', 'enhance', 'setAccount', 'version']) assert.ok(w.EonaMenu[k] !== undefined, k);
   assert.equal(w.document.querySelector('[data-eona-menu]'), null);
 });
 
@@ -107,7 +107,27 @@ test('--config ttl equals jsonld', async (t) => {
 });
 
 test('size budgets', () => {
-  assert.ok(gzipSync(bundle()).length < 8448, 'js ' + gzipSync(bundle()).length);
+  assert.ok(gzipSync(bundle()).length < 9216, 'js ' + gzipSync(bundle()).length);
   const css = gzipSync(readFileSync(join(root, 'menu.css'))).length;
   assert.ok(css < 2048, 'css ' + css);
+});
+
+test('bundle: account action renders, emits eona-menu:action, setAccount updates', async () => {
+  const m = { ...model, actions: [{ kind: 'account', label: 'Account', initials: 'AB', items: [{ label: 'Log out', action: 'logout' }] }] };
+  const w = run({ src: bundle(), attrs: { 'data-src': '/m' } }, { fetch: stubFetch(m) });
+  await tick();
+  const seen = [];
+  w.document.addEventListener('eona-menu:action', (e) => seen.push(e.detail.action));
+  const root = w.document.querySelector('[data-eona-menu]');
+  assert.equal(w.EonaMenu.setAccount(root, { initials: 'XY' }), 2);
+  const b = root.querySelector('.eona-menu__avatar');
+  assert.equal(b.textContent, 'XY');
+  b.click();
+  root.querySelector('button[data-menu-action]').click();
+  assert.deepEqual(seen, ['logout']);
+});
+
+test('index exports setAccount', async () => {
+  const idx = await import('../src/index.js');
+  assert.equal(typeof idx.setAccount, 'function');
 });

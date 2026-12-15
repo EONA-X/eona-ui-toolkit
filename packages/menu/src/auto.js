@@ -3,7 +3,7 @@ import { mountMenu, loadMenu } from './mount.js';
 import { renderMenuHtml } from './render.js';
 import { normalize } from './model.js';
 import { fromJsonLd } from './jsonld.js';
-import { enhance } from './behavior.js';
+import { enhance, setAccount } from './behavior.js';
 const AUTO_VERSION = '0.12.1';
 const autoScript = typeof document !== 'undefined' ? document.currentScript : null;
 
@@ -33,7 +33,7 @@ function autoRun() {
 }
 
 if (typeof window !== 'undefined') {
-  window.EonaMenu = { mountMenu, loadMenu, renderMenuHtml, normalize, fromJsonLd, enhance, version: AUTO_VERSION };
+  window.EonaMenu = { mountMenu, loadMenu, renderMenuHtml, normalize, fromJsonLd, enhance, setAccount, version: AUTO_VERSION };
   if (autoScript === null || !autoScript.hasAttribute('data-manual')) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', autoRun);
     else autoRun();

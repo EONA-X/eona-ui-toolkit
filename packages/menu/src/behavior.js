@@ -1,7 +1,24 @@
 // Progressive enhancement: scroll collapse, disclosures, mobile drawer.
+import { safeHref } from './model.js';
 const BEH_BOX = '.eona-menu__item--parent, .eona-menu__lang';
 const BEH_DISC = '.eona-menu__disclosure';
 const BEH_FOCUS = 'a[href]:not(.site-header__logo--pill), button:not([disabled])';
+
+export function setAccount(root, a) {
+  const o = a || {};
+  const img = o.image ? safeHref(o.image) : null;
+  const avatars = [...root.querySelectorAll('.eona-menu__avatar')];
+  for (const b of avatars) {
+    if (o.label != null) b.setAttribute('aria-label', String(o.label));
+    if (img) {
+      const i = b.ownerDocument.createElement('img');
+      i.alt = '';
+      i.src = img;
+      b.replaceChildren(i);
+    } else if (o.initials != null || o.image === null) b.textContent = String(o.initials ?? '').trim() || '?';
+  }
+  return avatars.length;
+}
 
 export function enhance(root, opts) {
   const o = opts || {};
@@ -68,6 +85,19 @@ export function enhance(root, opts) {
 
   on(root, 'click', (e) => {
     const t = e.target;
+    const act = t.closest('[data-menu-action]');
+    const abox = act && act.closest(BEH_BOX);
+    if (abox) {
+      const d = abox.querySelector(BEH_DISC);
+      setExp(d, false);
+      d.focus();
+      if (drawerOpen()) {
+        setOpen(false);
+        toggle?.focus();
+      }
+      act.dispatchEvent(new win.CustomEvent('eona-menu:action', { bubbles: true, detail: { action: act.getAttribute('data-menu-action') } }));
+      return;
+    }
     const b = t.closest(BEH_DISC);
     if (b) {
       const box = b.closest(BEH_BOX);
@@ -171,6 +201,7 @@ export function enhance(root, opts) {
       root.classList.remove('is-enhanced', 'is-open', 'is-scrolled');
     },
     closeAll: () => closeAll(),
+    setAccount: (a) => setAccount(root, a),
     setOpen,
     update,
   };
