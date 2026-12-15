@@ -12,9 +12,9 @@ function jsonldContext() {
     const p = 'menu:' + k;
     c[k] = extra ? { '@id': p, ...extra } : p;
   });
-  add('Menu Item Logo LinkAction LanguageSwitcher Alternate lang variant src srcCompact href logo item child action alternate');
+  add('Menu Item Logo LinkAction LanguageSwitcher Alternate AccountAction AccountItem initials image lang variant src srcCompact href logo item child action alternate');
   add('label ariaLabel', { '@container': '@language' });
-  add('items children actions alternates', { '@container': '@list' });
+  add('items children actions alternates accountItems', { '@container': '@list' });
   for (const t of ['order', 'width', 'height', 'breakpoint', 'collapseOffset']) add(t, { '@type': 'xsd:integer' });
   add('current external', { '@type': 'xsd:boolean' });
   return c;
