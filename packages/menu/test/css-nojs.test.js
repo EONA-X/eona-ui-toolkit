@@ -61,3 +61,9 @@ test('no-JS: the header takes its place in the flow, so the taller menu does not
   assert.ok(root, 'missing .eona-menu:not(.is-enhanced) rule');
   assert.match(root.body, /position:relative/);
 });
+
+test('no-JS: account action buttons are dead and hidden, links stay', () => {
+  const hidden = staticRules.filter((r) => /display:none/.test(r.body)).flatMap((r) => r.selectors).join(' ');
+  assert.match(hidden, /button\.eona-menu__sublink/);
+  assert.doesNotMatch(hidden, /a\.eona-menu__sublink/);
+});
