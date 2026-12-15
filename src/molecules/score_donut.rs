@@ -23,6 +23,9 @@ pub struct ScoreDonutProps {
     /// What the score is of. Rendered under the ring and used as the figure's
     /// accessible name, so the donut is never a bare number.
     pub caption: AttrValue,
+    /// Draws the card border of `MetricTile` around the donut.
+    #[prop_or_default]
+    pub bordered: bool,
 }
 
 #[function_component(ScoreDonut)]
@@ -31,7 +34,7 @@ pub fn score_donut(props: &ScoreDonutProps) -> Html {
     // `chart.rs`, which is why the circumference is a public constant.
     let full = DONUT_CIRCUMFERENCE.to_string();
     html! {
-        <figure class="chart-donut">
+        <figure class={classes!("chart-donut", props.bordered.then_some("chart-donut--bordered"))}>
             <svg class="chart-donut__svg" viewBox="0 0 120 120" role="img"
                  aria-label={format!("{}: {}", props.caption, props.label)}>
                 <circle class="chart-donut__track" cx="60" cy="60" r="45"

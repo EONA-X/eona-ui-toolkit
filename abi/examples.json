@@ -1,6 +1,6 @@
 {
   "examplesVersion": 3,
-  "srcHash": "d00ababbd7dd65e668265cd1f67cca90f04ba09820b887e7e58e84230c688cd3",
+  "srcHash": "8df1ef0d9716e73df6f75ef2ad3020d00df95f8051e761f8138836ba279fff9b",
   "components": [
     {
       "component": "AccordionItem",
@@ -420,6 +420,25 @@
         "state": "available",
         "import": "import { CaseCard } from '@eona-x/ui-toolkit-react';",
         "code": "<CaseCard href=\"#\" tag=\"Tag\" title=\"Title\" />"
+      }
+    },
+    {
+      "component": "ChartRow",
+      "source": "src/molecules/chart_row.rs:12",
+      "status": "ok",
+      "yew": {
+        "uses": "use eona_ui_toolkit::ChartRow;",
+        "snippet": "<ChartRow>\n    { \"Children go here.\" }\n</ChartRow>"
+      },
+      "svelte": {
+        "state": "available",
+        "import": "import { ChartRow } from '@eona-x/ui-toolkit-svelte';",
+        "code": "<ChartRow>\n  Children go here.\n</ChartRow>"
+      },
+      "react": {
+        "state": "available",
+        "import": "import { ChartRow } from '@eona-x/ui-toolkit-react';",
+        "code": "<ChartRow>\n  Children go here.\n</ChartRow>"
       }
     },
     {
@@ -1041,21 +1060,21 @@
     },
     {
       "component": "MetricTile",
-      "source": "src/molecules/metric_tile.rs:28",
+      "source": "src/molecules/metric_tile.rs:32",
       "status": "ok",
       "yew": {
         "uses": "use eona_ui_toolkit::MetricTile;",
-        "snippet": "<MetricTile help=\"Help\" label=\"Label\" value=\"An annotation value\">\n    { \"Children go here.\" }\n</MetricTile>"
+        "snippet": "<MetricTile\n    bordered={false}\n    help=\"Help\"\n    label=\"Label\"\n    value=\"An annotation value\"\n>\n    { \"Children go here.\" }\n</MetricTile>"
       },
       "svelte": {
         "state": "available",
         "import": "import { MetricTile } from '@eona-x/ui-toolkit-svelte';",
-        "code": "<MetricTile help=\"Help\" label=\"Label\" value=\"An annotation value\">\n  Children go here.\n</MetricTile>"
+        "code": "<MetricTile\n  bordered={false}\n  help=\"Help\"\n  label=\"Label\"\n  value=\"An annotation value\"\n>\n  Children go here.\n</MetricTile>"
       },
       "react": {
         "state": "available",
         "import": "import { MetricTile } from '@eona-x/ui-toolkit-react';",
-        "code": "<MetricTile help=\"Help\" label=\"Label\" value=\"An annotation value\">\n  Children go here.\n</MetricTile>"
+        "code": "<MetricTile\n  bordered={false}\n  help=\"Help\"\n  label=\"Label\"\n  value=\"An annotation value\"\n>\n  Children go here.\n</MetricTile>"
       }
     },
     {
@@ -1460,21 +1479,21 @@
     },
     {
       "component": "ScoreDonut",
-      "source": "src/molecules/score_donut.rs:29",
+      "source": "src/molecules/score_donut.rs:32",
       "status": "ok",
       "yew": {
         "uses": "use eona_ui_toolkit::ScoreDonut;\nuse eona_ui_toolkit::chart::ScoreBand;",
-        "snippet": "<ScoreDonut\n    band={ScoreBand::Good}\n    caption=\"Caption\"\n    dash_array=\"Dash Array\"\n    label=\"Label\"\n/>"
+        "snippet": "<ScoreDonut\n    band={ScoreBand::Good}\n    bordered={true}\n    caption=\"Caption\"\n    dash_array=\"Dash Array\"\n    label=\"Label\"\n/>"
       },
       "svelte": {
         "state": "available",
         "import": "import { ScoreDonut } from '@eona-x/ui-toolkit-svelte';",
-        "code": "<ScoreDonut\n  band=\"good\"\n  caption=\"Caption\"\n  dashArray=\"Dash Array\"\n  label=\"Label\"\n/>"
+        "code": "<ScoreDonut\n  band=\"good\"\n  bordered\n  caption=\"Caption\"\n  dashArray=\"Dash Array\"\n  label=\"Label\"\n/>"
       },
       "react": {
         "state": "available",
         "import": "import { ScoreDonut } from '@eona-x/ui-toolkit-react';",
-        "code": "<ScoreDonut\n  band=\"good\"\n  caption=\"Caption\"\n  dashArray=\"Dash Array\"\n  label=\"Label\"\n/>"
+        "code": "<ScoreDonut\n  band=\"good\"\n  bordered\n  caption=\"Caption\"\n  dashArray=\"Dash Array\"\n  label=\"Label\"\n/>"
       }
     },
     {

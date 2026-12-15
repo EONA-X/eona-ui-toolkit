@@ -1,7 +1,7 @@
 {
   "abiVersion": 1,
-  "srcHash": "d00ababbd7dd65e668265cd1f67cca90f04ba09820b887e7e58e84230c688cd3",
-  "generatorHash": "97b042333066a3b6dd01f0bab12446361e0a0d993970c55c62ab7509bb4291b7",
+  "srcHash": "8df1ef0d9716e73df6f75ef2ad3020d00df95f8051e761f8138836ba279fff9b",
+  "generatorHash": "0b4374a40444b663d74d8661289552c60fca5bbcb282b53f0f4de1fe147ebe48",
   "components": [
     {
       "name": "AccordionItem",
@@ -852,6 +852,23 @@
           "optional": false,
           "default": "required",
           "source": "src/molecules/case_card.rs:11"
+        }
+      ]
+    },
+    {
+      "name": "ChartRow",
+      "status": "ok",
+      "tier": "presentational",
+      "source": "src/molecules/chart_row.rs:12",
+      "cells": 1,
+      "props": [
+        {
+          "name": "children",
+          "rust": "Children",
+          "ts": "ReactNode",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/molecules/chart_row.rs:7"
         }
       ]
     },
@@ -2127,16 +2144,26 @@
       "name": "MetricTile",
       "status": "ok",
       "tier": "presentational",
-      "source": "src/molecules/metric_tile.rs:28",
-      "cells": 2,
+      "source": "src/molecules/metric_tile.rs:32",
+      "cells": 4,
       "props": [
+        {
+          "name": "bordered",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "expr",
+          "expr": "true",
+          "defaultTs": "true",
+          "source": "src/molecules/metric_tile.rs:25"
+        },
         {
           "name": "children",
           "rust": "Children",
           "ts": "ReactNode",
           "optional": false,
           "default": "default-trait",
-          "source": "src/molecules/metric_tile.rs:24"
+          "source": "src/molecules/metric_tile.rs:28"
         },
         {
           "name": "help",
@@ -2898,8 +2925,8 @@
       "name": "ScoreDonut",
       "status": "ok",
       "tier": "presentational",
-      "source": "src/molecules/score_donut.rs:29",
-      "cells": 3,
+      "source": "src/molecules/score_donut.rs:32",
+      "cells": 6,
       "props": [
         {
           "name": "band",
@@ -2908,6 +2935,14 @@
           "optional": false,
           "default": "required",
           "source": "src/molecules/score_donut.rs:20"
+        },
+        {
+          "name": "bordered",
+          "rust": "bool",
+          "ts": "boolean",
+          "optional": false,
+          "default": "default-trait",
+          "source": "src/molecules/score_donut.rs:28"
         },
         {
           "name": "caption",

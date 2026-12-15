@@ -7,7 +7,7 @@ of truth is the Yew crate in this repository (`src/`): each component here was p
 rendering the Rust component with Yew's own server renderer and splicing the props back
 into the resulting markup, so the React and Yew renders are the same HTML by construction.
 
-Generated from src_hash `d00ababbd7dd65e668265cd1f67cca90f04ba09820b887e7e58e84230c688cd3`.
+Generated from src_hash `8df1ef0d9716e73df6f75ef2ad3020d00df95f8051e761f8138836ba279fff9b`.
 
 ## Documentation
 
@@ -83,7 +83,7 @@ snapshot test that diffs this package's SSR bytes against the Yew portal's:
    every `<img src>` it renders, and omits `src=""` entirely (with a warning) where Yew
    emits it.
 
-## Components (97)
+## Components (98)
 
 - `AccordionItem` — `src/molecules/accordion_item.rs:17`
 - `ActionMenu` — `src/molecules/action_menu.rs:49`
@@ -106,6 +106,7 @@ snapshot test that diffs this package's SSR bytes against the Yew portal's:
 - `CardFooter` — `src/molecules/card.rs:95`
 - `CardHeader` — `src/molecules/card.rs:39`
 - `CaseCard` — `src/molecules/case_card.rs:15`
+- `ChartRow` — `src/molecules/chart_row.rs:12`
 - `Checkbox` — `src/atoms/checkbox.rs:22`
 - `CodeBlock` — `src/atoms/code_block.rs:27`
 - `CodeTabs` — `src/molecules/code_tabs.rs:38`
@@ -132,7 +133,7 @@ snapshot test that diffs this package's SSR bytes against the Yew portal's:
 - `MainNav` — `src/organisms/main_nav.rs:26`
 - `MemberCard` — `src/molecules/member_card.rs:11`
 - `MemberFilterCard` — `src/molecules/member_filter_card.rs:18`
-- `MetricTile` — `src/molecules/metric_tile.rs:28`
+- `MetricTile` — `src/molecules/metric_tile.rs:32`
 - `Modal` — `src/molecules/modal.rs:28`
 - `MvoCard` — `src/molecules/mvo_card.rs:11`
 - `NavDropdown` — `src/molecules/nav_dropdown.rs:22`
@@ -153,7 +154,7 @@ snapshot test that diffs this package's SSR bytes against the Yew portal's:
 - `PropsTable` — `src/molecules/props_table.rs:40`
 - `RefCard` — `src/molecules/ref_card.rs:14`
 - `RuleListItem` — `src/molecules/rule_list_item.rs:28`
-- `ScoreDonut` — `src/molecules/score_donut.rs:29`
+- `ScoreDonut` — `src/molecules/score_donut.rs:32`
 - `SearchInput` — `src/molecules/search_input.rs:37`
 - `SectionHead` — `src/molecules/section_head.rs:15`
 - `Select` — `src/atoms/select.rs:28`

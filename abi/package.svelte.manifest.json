@@ -1,6 +1,6 @@
 {
-  "srcHash": "d00ababbd7dd65e668265cd1f67cca90f04ba09820b887e7e58e84230c688cd3",
-  "generatorHash": "97b042333066a3b6dd01f0bab12446361e0a0d993970c55c62ab7509bb4291b7",
+  "srcHash": "8df1ef0d9716e73df6f75ef2ad3020d00df95f8051e761f8138836ba279fff9b",
+  "generatorHash": "0b4374a40444b663d74d8661289552c60fca5bbcb282b53f0f4de1fe147ebe48",
   "dir": "packages/svelte",
   "exported": [
     "AccordionItem",
@@ -24,6 +24,7 @@
     "CardFooter",
     "CardHeader",
     "CaseCard",
+    "ChartRow",
     "Checkbox",
     "CodeBlock",
     "CodeTabs",
@@ -104,7 +105,7 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "6bf6f03f6ae800a1be4b28fbf72cf2c235d67f4f12cd3201f48515a2a262aa9b"
+      "sha256": "1c13454f6f29cc04055bb5301d6da68c1a8a20eb8fcfb46a699e9a0291e9d2fa"
     },
     {
       "path": "package.json",
@@ -193,6 +194,10 @@
     {
       "path": "src/CaseCard.svelte",
       "sha256": "f263f0f01bdca7e47f8115b64268adcde30df132202b5eb1b0723d98c640d41d"
+    },
+    {
+      "path": "src/ChartRow.svelte",
+      "sha256": "fd9fd41df5565bc9c3fb04a2d5f7d80c37cfe72106830b0dc17f177b8502e505"
     },
     {
       "path": "src/Checkbox.svelte",
@@ -300,7 +305,7 @@
     },
     {
       "path": "src/MetricTile.svelte",
-      "sha256": "5ab3cbfe56023cff87a3e162d63520a0a5e7c95850a304d67dcfd58ad7ce0025"
+      "sha256": "a628491868ab70aa6f081bc8dc6f6c6dbdef65508d0004dc1504b7893cc7d888"
     },
     {
       "path": "src/Modal.svelte",
@@ -384,7 +389,7 @@
     },
     {
       "path": "src/ScoreDonut.svelte",
-      "sha256": "686b30425bf89b7bdd5f0468cf2bb73df0435cafc8003b30a4756220734953a5"
+      "sha256": "c14640be1ebf2d9d20044321bf405304dc756891cfecc5f2e7560cd8fde1fbd4"
     },
     {
       "path": "src/SearchInput.svelte",
@@ -500,7 +505,7 @@
     },
     {
       "path": "src/index.ts",
-      "sha256": "959044490788fce7f7276a91fb99161622bc9e5c64a2da1eb3b486dfa7947659"
+      "sha256": "810ba5b989dbbb5c16fd349ea3cb058c5b78d7bcb39db85a442292e7050ceb27"
     },
     {
       "path": "src/types.ts",

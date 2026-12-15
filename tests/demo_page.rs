@@ -68,6 +68,34 @@ async fn chart_usage_examples_have_headings_and_anchors() {
     }
 }
 
+/// Section 09 lays its examples out in `ChartRow`s and shows the bordered donut.
+#[tokio::test]
+async fn section_09_uses_chart_row_with_bordered_examples() {
+    let html = page_html().await;
+    let start = html.find(r#"id="charts""#).expect("section 09 is missing");
+    let section = &html[start..start + html[start..].find("</section>").unwrap()];
+
+    assert_eq!(section.matches(r#"class="chart-row""#).count(), 2);
+    assert!(!section.contains(r#"class="gallery-row""#));
+    assert!(section.contains("chart-donut chart-donut--bordered"));
+    let rules = section.find("Rules failing").expect("Rules failing tile");
+    let tile = &section[rules..rules + section[rules..].find("</div>").unwrap()];
+    assert!(!tile.contains("metric-tile__help"), "{tile}");
+
+    for chunk in section.split(r#" class=""#).skip(1) {
+        let value = chunk.split('"').next().unwrap_or_default();
+        for class in value.split_whitespace() {
+            if class.starts_with("language-") {
+                continue;
+            }
+            assert!(
+                eona_ui_toolkit::COMPONENTS_CSS.contains(&format!(".{class}")),
+                "section 09 emits `.{class}`, which components.css does not define"
+            );
+        }
+    }
+}
+
 #[tokio::test]
 async fn page_renders_the_gallery_and_the_integration_guide() {
     let html = page_html().await;

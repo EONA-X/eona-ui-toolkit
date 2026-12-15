@@ -19,6 +19,10 @@ pub struct MetricTileProps {
     /// than hidden behind a tooltip — the target is a printed page.
     #[prop_or_default]
     pub help: Option<AttrValue>,
+    /// Draws the card border. `false` keeps the geometry but hides the border,
+    /// so a borderless tile still lines up in a `ChartRow`.
+    #[prop_or(true)]
+    pub bordered: bool,
     /// An `EvolutionBadge`, or nothing.
     #[prop_or_default]
     pub children: Children,
@@ -27,7 +31,7 @@ pub struct MetricTileProps {
 #[function_component(MetricTile)]
 pub fn metric_tile(props: &MetricTileProps) -> Html {
     html! {
-        <div class="metric-tile">
+        <div class={classes!("metric-tile", (!props.bordered).then_some("metric-tile--borderless"))}>
             <span class="metric-tile__label">{ &props.label }</span>
             <span class="metric-tile__value">{ &props.value }</span>
             { for props.help.as_ref().map(|h| html! {
