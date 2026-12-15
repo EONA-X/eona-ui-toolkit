@@ -132,3 +132,78 @@ test('deterministic, no inter-tag whitespace', () => {
   assert.equal(/>\s+</.test(a), false);
   assert.ok(a.startsWith('<header class="site-header eona-menu" data-eona-menu data-breakpoint="1024" data-collapse-offset="200"><div class="wrap site-header__wrap"><a class="site-header__logo site-header__logo--top" href="/fr/" aria-label="EONA-X"><img src="/logo/logo-transparent.svg" alt="" width="38" height="36"></a>'));
 });
+
+const accountModel = (extra = {}) => normalize({ actions: [{ kind: 'account', label: 'Account', initials: 'AB', items: [{ label: 'Profile', href: '/me' }, { label: 'Log out', action: 'logout' }], ...extra }] });
+const ACC = '.eona-menu__lang.eona-menu__account';
+
+test('account action structure', () => {
+  const d = render(accountModel());
+  const box = d.querySelector('.site-header__actions--top > div' + ACC);
+  assert.ok(box);
+  const b = box.querySelector('button.site-header__lang.eona-menu__disclosure.eona-menu__avatar');
+  assert.equal(b.getAttribute('type'), 'button');
+  assert.equal(b.getAttribute('aria-expanded'), 'false');
+  assert.equal(b.getAttribute('aria-label'), 'Account');
+  assert.equal(b.textContent, 'AB');
+  const ul = d.getElementById(b.getAttribute('aria-controls'));
+  assert.equal(ul.tagName, 'UL');
+  assert.ok(ul.classList.contains('eona-menu__sub'));
+  assert.equal(b.nextElementSibling, ul);
+  const [a, btn] = [...ul.querySelectorAll('li > .eona-menu__sublink')];
+  assert.equal(a.tagName, 'A');
+  assert.equal(a.getAttribute('href'), '/me');
+  assert.equal(a.textContent, 'Profile');
+  assert.equal(btn.tagName, 'BUTTON');
+  assert.equal(btn.getAttribute('type'), 'button');
+  assert.equal(btn.getAttribute('data-menu-action'), 'logout');
+  assert.equal(btn.hasAttribute('href'), false);
+  assert.equal(btn.textContent, 'Log out');
+});
+
+test('account action in both containers with unique ids', () => {
+  const d = render(accountModel());
+  assert.equal(d.querySelectorAll(ACC).length, 2);
+  assert.ok(d.querySelector('.site-header__actions--top #eona-menu-sub-a0'));
+  assert.ok(d.querySelector('.site-header__actions--pill #eona-menu-sub-a0-pill'));
+  const ids = [...d.querySelectorAll('[id]')].map((e) => e.id);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const b of d.querySelectorAll('.eona-menu__avatar')) assert.ok(d.getElementById(b.getAttribute('aria-controls')));
+});
+
+test('account action next to language switcher and link', () => {
+  const d = render(normalize({ ...fixture, actions: [...fixture.actions, { kind: 'account', label: 'Account', items: [{ label: 'Out', action: 'out' }] }] }));
+  assert.equal(d.querySelectorAll('.site-header__actions--top .eona-menu__lang').length, 2);
+  assert.equal(d.querySelector('.eona-menu__account .eona-menu__avatar').textContent, '?');
+  assert.equal(d.querySelectorAll('.eona-menu__avatar').length, 2);
+});
+
+test('account avatar image', () => {
+  const b = render(accountModel({ image: '/me.png?a=1&b="2"' })).querySelector('.eona-menu__avatar');
+  const img = b.querySelector('img');
+  assert.equal(img.getAttribute('src'), '/me.png?a=1&b="2"');
+  assert.equal(img.getAttribute('alt'), '');
+  assert.equal(b.textContent, '');
+  assert.equal(b.getAttribute('aria-label'), 'Account');
+});
+
+test('account action escaping', () => {
+  const m = accountModel({ label: 'Acc"ount\'s <i>', initials: '<b>x</b>', items: [{ label: '<img src=x onerror=alert(1)>', href: '/a" onmouseover="x' }, { label: '"><script>', action: 'ok' }] });
+  const html = renderMenuHtml(m);
+  const d = dom(html);
+  assert.equal(d.querySelectorAll('b, i, img, script').length, 0);
+  const b = d.querySelector('.eona-menu__avatar');
+  assert.equal(b.textContent, '<b>x</b>');
+  assert.equal(b.getAttribute('aria-label'), 'Acc"ount\'s <i>');
+  const [a, btn] = d.querySelectorAll('.eona-menu__sublink');
+  assert.equal(a.textContent, '<img src=x onerror=alert(1)>');
+  assert.equal(a.getAttribute('href'), '/a" onmouseover="x');
+  assert.equal(a.hasAttribute('onmouseover'), false);
+  assert.equal(btn.textContent, '"><script>');
+});
+
+test('account action label follows lang', () => {
+  const m = accountModel({ label: { fr: 'Compte', en: 'Account' }, items: [{ label: { fr: 'Sortir', en: 'Log out' }, action: 'out' }] });
+  const d = render(m, { lang: 'fr' });
+  assert.equal(d.querySelector('.eona-menu__avatar').getAttribute('aria-label'), 'Compte');
+  assert.equal(d.querySelector('button.eona-menu__sublink').textContent, 'Sortir');
+});

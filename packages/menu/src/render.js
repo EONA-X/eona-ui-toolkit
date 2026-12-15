@@ -41,8 +41,14 @@ export function renderMenuHtml(model, opts) {
 
   const action = (a, suffix) => {
     if (a.kind === 'link') return tag('a', { class: 'pill-btn pill-btn-' + (a.variant === 'solid' ? 'solid' : 'glass-light'), href: a.href, ...ext(a.external) }, escapeHtml(pick(a.label)));
-    const cur = a.alternates.find((x) => x.current) || a.alternates.find((x) => x.lang.toLowerCase() === String(lang).toLowerCase());
     const sid = p + '-sub-' + a.id + suffix;
+    if (a.kind === 'account') {
+      const lis = a.items.map((x) => tag('li', {}, x.href === null
+        ? tag('button', { class: 'eona-menu__sublink', type: 'button', 'data-menu-action': x.action }, escapeHtml(pick(x.label)))
+        : tag('a', { class: 'eona-menu__sublink', href: x.href }, escapeHtml(pick(x.label))))).join('');
+      return tag('div', { class: 'eona-menu__lang eona-menu__account' }, button('site-header__lang eona-menu__disclosure eona-menu__avatar', sid, a.image ? tag('img', { src: a.image, alt: '' }) : escapeHtml(a.initials), { 'aria-label': pick(a.label) }) + sub(sid, lis));
+    }
+    const cur = a.alternates.find((x) => x.current) || a.alternates.find((x) => x.lang.toLowerCase() === String(lang).toLowerCase());
     const lis = a.alternates.map((x) => tag('li', {}, tag('a', { class: 'eona-menu__sublink', href: x.href, hreflang: x.lang, lang: x.lang, 'aria-current': x === cur ? 'true' : null }, escapeHtml(pick(x.label))))).join('');
     return tag('div', { class: 'eona-menu__lang' }, button('site-header__lang eona-menu__disclosure', sid, escapeHtml((cur ? cur.lang : lang).toUpperCase())) + sub(sid, lis));
   };
