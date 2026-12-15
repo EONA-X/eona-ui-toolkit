@@ -34,10 +34,16 @@ function coerceItem(x, id) {
   return { id, label: langMap(o.label), href: href(o.href), current: bool(o.current), external: bool(o.external), children: arr(o.children).map((c, i) => coerceItem(c, id + '-' + i)) };
 }
 
+function coerceAccountItem(x) {
+  const o = isObj(x) ? x : {};
+  return { label: langMap(o.label), href: href(o.href), action: o.action == null ? null : String(o.action).trim() || null };
+}
+
 function coerceAction(x, i) {
   const o = isObj(x) ? x : {};
   const id = 'a' + i;
   const kind = o.kind === undefined ? 'link' : o.kind;
+  if (kind === 'account') return { id, kind, label: langMap(o.label), initials: String(o.initials ?? '').trim() || '?', image: href(o.image), items: arr(o.items).map(coerceAccountItem) };
   if (kind !== 'language') return { id, kind, label: langMap(o.label), href: href(o.href), external: bool(o.external), variant: o.variant === undefined ? 'glass' : o.variant };
   const alternates = arr(o.alternates).map((a) => {
     const p = isObj(a) ? a : {};
@@ -107,6 +113,17 @@ export function validate(model) {
       alts.forEach((x, j) => {
         label(x.label, p + '.alternates[' + j + '].label');
         url(x.href, p + '.alternates[' + j + '].href', true);
+      });
+    } else if (a.kind === 'account') {
+      label(a.label, p + '.label');
+      url(a.image, p + '.image');
+      if (!arr(a.items).length) err(p + '.items', 'none');
+      arr(a.items).forEach((x, j) => {
+        const q = p + '.items[' + j + ']';
+        label(x.label, q + '.label');
+        if ((x.href == null) === (x.action == null)) err(q, 'exactly one of href and action');
+        else if (x.href != null) url(x.href, q + '.href');
+        else if (!/^[a-zA-Z0-9_-]+$/.test(x.action)) err(q + '.action', 'invalid');
       });
     } else err(p + '.kind', 'bad kind');
   });

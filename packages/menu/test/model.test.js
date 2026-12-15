@@ -80,3 +80,40 @@ test('idempotent and fixture stable', () => {
   assert.deepStrictEqual(once, fixture);
   assert.deepStrictEqual(normalize(once), once);
 });
+
+const acct = (extra = {}) => ({ kind: 'account', label: 'Account', initials: 'AB', items: [{ label: 'Log out', action: 'logout' }], ...extra });
+const acctErrs = (extra) => errPaths({ actions: [acct(extra)] }).map((e) => e.path);
+
+test('account action coercion', () => {
+  const a = normalize({ actions: [acct({ image: ' /me.png ', junk: 1, items: [{ label: { FR: 'Profil' }, href: '/p', extra: 1 }, { label: 'Out', action: 'logout' }] })] }).actions[0];
+  assert.deepEqual(a, { id: 'a0', kind: 'account', label: { '': 'Account' }, initials: 'AB', image: '/me.png', items: [
+    { label: { fr: 'Profil' }, href: '/p', action: null },
+    { label: { '': 'Out' }, href: null, action: 'logout' }] });
+});
+
+test('account action defaults', () => {
+  for (const initials of [undefined, null, '', '  ']) assert.equal(normalize({ actions: [acct({ initials })] }).actions[0].initials, '?');
+  assert.equal(normalize({ actions: [acct()] }).actions[0].image, null);
+  assert.equal(normalize({ actions: [acct({ image: '' })] }).actions[0].image, null);
+});
+
+test('account action validation', () => {
+  assert.deepEqual(acctErrs(), []);
+  assert.deepEqual(acctErrs({ label: '' }), ['actions[0].label']);
+  assert.deepEqual(acctErrs({ items: [] }), ['actions[0].items']);
+  assert.deepEqual(acctErrs({ items: undefined }), ['actions[0].items']);
+  assert.deepEqual(acctErrs({ items: [{ label: 'X', href: '/x', action: 'x' }] }), ['actions[0].items[0]']);
+  assert.deepEqual(acctErrs({ items: [{ label: 'X' }] }), ['actions[0].items[0]']);
+  assert.deepEqual(acctErrs({ items: [{ label: '', action: 'x' }] }), ['actions[0].items[0].label']);
+  for (const action of ['a b', 'a.b', 'é', 'a"b', '<x>']) assert.deepEqual(acctErrs({ items: [{ label: 'X', action }] }), ['actions[0].items[0].action'], action);
+  for (const action of ['a', 'log-out_2', 'A9']) assert.deepEqual(acctErrs({ items: [{ label: 'X', action }] }), [], action);
+  assert.deepEqual(acctErrs({ items: [{ label: 'X', href: 'javascript:alert(1)' }] }), ['actions[0].items[0].href']);
+  assert.deepEqual(acctErrs({ image: 'javascript:alert(1)' }), ['actions[0].image']);
+  assert.deepEqual(acctErrs({ image: 'data:image/png;base64,AA' }), ['actions[0].image']);
+  assert.deepEqual(acctErrs({ image: 'https://x/me.png' }), []);
+});
+
+test('account ids stay positional next to other actions', () => {
+  const m = normalize({ actions: [{ label: 'L', href: '/l' }, acct()] });
+  assert.deepEqual(m.actions.map((a) => a.id), ['a0', 'a1']);
+});
