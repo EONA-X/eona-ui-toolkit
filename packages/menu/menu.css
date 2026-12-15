@@ -11,6 +11,9 @@
 .eona-menu .eona-menu__sublink{display:block;padding:8px 12px;border-radius:10px;color:rgba(255,255,255,.75);font-size:14px}
 .eona-menu .eona-menu__sublink:hover{background:rgba(255,255,255,.1);color:#fff;text-decoration:none}
 .eona-menu .eona-menu__sublink[aria-current]{background:#fff;color:var(--eona-navy)}
+.eona-menu button.eona-menu__sublink{box-sizing:border-box;width:100%;margin:0;border:0;background:transparent;font:inherit;font-size:14px;text-align:left;cursor:pointer}
+.eona-menu .site-header__lang.eona-menu__avatar{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-width:2rem;height:2rem;padding:0;border-radius:50%;line-height:1;overflow:hidden}
+.eona-menu .eona-menu__avatar img{display:block;width:100%;height:100%;object-fit:cover}
 .eona-menu .is-current-ancestor>.site-header__link{color:#fff}
 .eona-menu.is-scrolled .site-header__actions--pill{overflow:visible}
 .eona-menu.is-scrolled .site-header__pill,.eona-menu.is-scrolled .site-header__lang{background:var(--eona-menu-chip,rgba(9,27,59,.82))}
@@ -44,6 +47,7 @@ html.eona-menu-lock{overflow:hidden}
 .eona-menu:not(.is-enhanced) .eona-menu__item--parent{display:block}
 .eona-menu:not(.is-enhanced) .eona-menu__sub,.eona-menu:not(.is-enhanced) .eona-menu__lang .eona-menu__sub{display:block;position:static;min-width:0;padding:0 0 0 12px;background:none;border:0;box-shadow:none}
 .eona-menu:not(.is-enhanced) .eona-menu__lang .eona-menu__sub{display:flex;flex-wrap:wrap;gap:4px;padding:0}
+.eona-menu:not(.is-enhanced) button.eona-menu__sublink{display:none}
 .eona-menu:not(.is-enhanced) .site-header__link{display:inline-block}
 .eona-menu:not(.is-enhanced) .site-header__logo--pill{display:none}
 .eona-menu:not(.is-enhanced) .site-header__actions--pill{display:none}
