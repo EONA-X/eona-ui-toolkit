@@ -49,8 +49,13 @@ export function renderMenuHtml(model, opts) {
       return tag('div', { class: 'eona-menu__lang eona-menu__account' }, button('site-header__lang eona-menu__disclosure eona-menu__avatar', sid, a.image ? tag('img', { src: a.image, alt: '' }) : escapeHtml(a.initials), { 'aria-label': pick(a.label) }) + sub(sid, lis));
     }
     const cur = a.alternates.find((x) => x.current) || a.alternates.find((x) => x.lang.toLowerCase() === String(lang).toLowerCase());
-    const lis = a.alternates.map((x) => tag('li', {}, tag('a', { class: 'eona-menu__sublink', href: x.href, hreflang: x.lang, lang: x.lang, 'aria-current': x === cur ? 'true' : null }, escapeHtml(pick(x.label))))).join('');
-    return tag('div', { class: 'eona-menu__lang' }, button('site-header__lang eona-menu__disclosure', sid, escapeHtml((cur ? cur.lang : lang).toUpperCase())) + sub(sid, lis));
+    const flag = (x) => (x.flag ? tag('img', { class: 'eona-menu__flag', src: x.flag, alt: '', width: 16, height: 16 }) : '');
+    const lis = a.alternates.map((x) => {
+      const at = { class: 'eona-menu__sublink', lang: x.lang, 'aria-current': x === cur ? 'true' : null };
+      const inner = flag(x) + escapeHtml(pick(x.label));
+      return tag('li', {}, x.href === null ? tag('button', { ...at, type: 'button', 'data-menu-lang': x.lang }, inner) : tag('a', { ...at, href: x.href, hreflang: x.lang }, inner));
+    }).join('');
+    return tag('div', { class: 'eona-menu__lang eona-menu__language' }, button('site-header__lang eona-menu__disclosure', sid, flag(cur || {}) + tag('span', { class: 'eona-menu__lang-code' }, escapeHtml((cur ? cur.lang : lang).toUpperCase())), { 'aria-label': (lb.language || 'Language') + ': ' + pick(cur ? cur.label : {}) }) + sub(sid, lis));
   };
   const actions = (where, suffix) => tag('div', { class: 'site-header__actions site-header__actions--' + where }, model.actions.map((a) => action(a, suffix)).join(''));
   const g = model.logo;
