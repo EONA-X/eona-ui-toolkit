@@ -1,6 +1,6 @@
 {
   "srcHash": "8df1ef0d9716e73df6f75ef2ad3020d00df95f8051e761f8138836ba279fff9b",
-  "generatorHash": "dfe81313fb3c884325fd9437264321f363485e3f0c393150e1c77b57d1d8b93c",
+  "generatorHash": "0769bec942c30f8473377e9b92e717ea49e57883b8a4b234a9d64517cdc1543c",
   "dir": "packages/svelte",
   "exported": [
     "AccordionItem",
@@ -513,11 +513,11 @@
     },
     {
       "path": "src/wasm/CubeChart.svelte",
-      "sha256": "198df5a5838abe244259568f1755077218480a7f292e546b2ff7cb31aeb3659d"
+      "sha256": "bb49ced1e32a4047f2bbf3bfcda6558c1f842ec1c757cd27a3b34b085c7bd348"
     },
     {
       "path": "src/wasm/YewMount.svelte",
-      "sha256": "06017197e4225b3915dae0d88c4d7fcae8783cc5ce46cc590143f515515f4310"
+      "sha256": "df6740f57801c4270fff629a85be83b4c20583733b7d1199ba422491bc4afb40"
     },
     {
       "path": "src/wasm/action.ts",
