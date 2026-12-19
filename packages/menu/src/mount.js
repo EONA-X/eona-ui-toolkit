@@ -3,7 +3,7 @@ import { MenuError } from './errors.js';
 import { normalize } from './model.js';
 import { fromJsonLd } from './jsonld.js';
 import { renderMenuHtml } from './render.js';
-import { enhance } from './behavior.js';
+import { enhance, snapshot, restore } from './behavior.js';
 
 const MOUNT_SERVER = '[data-eona-menu]:not(script)';
 const mounted = new WeakMap();
@@ -35,9 +35,14 @@ export const mountMenu = async (target, source, opts) => {
     }
     const model = typeof source === 'string' ? await loadMenu(source, o) : mountToModel(source);
     const html = renderMenuHtml(model, o);
+    const old = o.keepState ? el.querySelector(MOUNT_SERVER) : null;
+    const snap = old && snapshot(old);
     mounted.get(el)?.destroy();
     el.innerHTML = html;
-    return mounted.set(el, enhance(el.querySelector(MOUNT_SERVER), { ...o, window: win })).get(el);
+    const root = el.querySelector(MOUNT_SERVER);
+    const handle = mounted.set(el, enhance(root, { ...o, window: win })).get(el);
+    if (snap) restore(root, handle, snap);
+    return handle;
   } catch (e) {
     console.error(e);
     throw e instanceof MenuError ? e : new MenuError(String(e?.message ?? e));

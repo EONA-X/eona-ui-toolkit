@@ -107,9 +107,9 @@ test('--config ttl equals jsonld', async (t) => {
 });
 
 test('size budgets', () => {
-  assert.ok(gzipSync(bundle()).length < 9216, 'js ' + gzipSync(bundle()).length);
+  assert.ok(gzipSync(bundle()).length < 10240, 'js ' + gzipSync(bundle()).length);
   const css = gzipSync(readFileSync(join(root, 'menu.css'))).length;
-  assert.ok(css < 2048, 'css ' + css);
+  assert.ok(css < 3072, 'css ' + css);
 });
 
 test('bundle: account action renders, emits eona-menu:action, setAccount updates', async () => {

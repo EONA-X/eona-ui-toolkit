@@ -3,7 +3,7 @@ import { mountMenu, loadMenu } from './mount.js';
 import { renderMenuHtml } from './render.js';
 import { normalize } from './model.js';
 import { fromJsonLd } from './jsonld.js';
-import { enhance, setAccount } from './behavior.js';
+import { enhance, setAccount, snapshot, restore } from './behavior.js';
 const AUTO_VERSION = '0.12.1';
 const autoScript = typeof document !== 'undefined' ? document.currentScript : null;
 
@@ -16,6 +16,7 @@ function autoRun() {
   const lang = autoAttr('data-lang') || document.documentElement.lang;
   if (lang) opts.lang = lang;
   if (autoAttr('data-current') === 'auto') opts.currentUrl = location.pathname;
+  if (autoScript && autoScript.hasAttribute('data-glow')) opts.glow = true;
   const source = autoAttr('data-src') || (inline && JSON.parse(inline.textContent)) || config;
   if (!source) {
     const existing = document.querySelector('[data-eona-menu]:not(script)');
@@ -33,7 +34,7 @@ function autoRun() {
 }
 
 if (typeof window !== 'undefined') {
-  window.EonaMenu = { mountMenu, loadMenu, renderMenuHtml, normalize, fromJsonLd, enhance, setAccount, version: AUTO_VERSION };
+  window.EonaMenu = { mountMenu, loadMenu, renderMenuHtml, normalize, fromJsonLd, enhance, setAccount, snapshot, restore, version: AUTO_VERSION };
   if (autoScript === null || !autoScript.hasAttribute('data-manual')) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', autoRun);
     else autoRun();

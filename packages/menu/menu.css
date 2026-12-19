@@ -17,6 +17,15 @@
 .eona-menu .is-current-ancestor>.site-header__link{color:#fff}
 .eona-menu.is-scrolled .site-header__actions--pill{overflow:visible}
 .eona-menu.is-scrolled .site-header__pill,.eona-menu.is-scrolled .site-header__lang{background:var(--eona-menu-chip,rgba(9,27,59,.82))}
+/* Hover glow, opt-in: enhance(root,{glow:true}) sets --eona-menu-glow-x/-y and .is-glowing. The pill's backdrop-filter and this isolation make it a stacking context, so z-index:-1 paints over its background and under the links. */
+.eona-menu.is-enhanced .site-header__pill{position:relative;isolation:isolate}
+.eona-menu.is-enhanced .site-header__pill::before{content:"";position:absolute;left:calc(var(--eona-menu-glow-x,50%) - 20px);top:calc(var(--eona-menu-glow-y,50%) - 20px);width:40px;height:40px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--eona-white,#fff) 80%,transparent) 0,color-mix(in srgb,var(--eona-white,#fff) 40%,transparent) 40%,transparent 70%);filter:blur(2px);opacity:0;transition:opacity .2s ease;pointer-events:none;z-index:-1}
+.eona-menu.is-enhanced .site-header__pill.is-glowing::before{opacity:1}
+/* Submenu fade: visibility flips after the fade-out, and a closed menu stays out of the tab order. */
+@media (min-width:1024px){
+.eona-menu .eona-menu__sub{display:block;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .5s ease,visibility 0s .5s}
+.eona-menu [aria-expanded=true]+.eona-menu__sub,.eona-menu [aria-expanded=true]~.eona-menu__sub,.eona-menu:not(.is-enhanced) .eona-menu__item--parent:is(:hover,:focus-within)>.eona-menu__sub{visibility:visible;opacity:1;pointer-events:auto;transition:opacity .5s ease}
+}
 .eona-menu a:focus-visible,.eona-menu button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .eona-menu .eona-menu__toggle{display:none}
 html.eona-menu-lock{overflow:hidden}
@@ -54,5 +63,6 @@ html.eona-menu-lock{overflow:hidden}
 .eona-menu:not(.is-enhanced){position:relative}
 }
 @media (prefers-reduced-motion:reduce){
+.eona-menu.is-enhanced .site-header__pill::before{display:none}
 .eona-menu,.eona-menu *{transition:none!important;animation:none!important}
 }
