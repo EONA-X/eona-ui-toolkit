@@ -18,7 +18,7 @@ Styling comes from `@eona-x/ui-toolkit-css` (`.site-header*`, `.pill-btn*`) plus
 <script src="menu.js" data-src="/menu.jsonld"></script>
 ```
 
-`dist/menu.js` is a classic script (about 9.5 KB gzipped). Attributes on its `<script>` tag:
+`dist/menu.js` is a classic script (about 9.8 KB gzipped). Attributes on its `<script>` tag:
 
 | attribute | meaning |
 |---|---|
@@ -48,6 +48,7 @@ await mountMenu('#nav', '/menu.jsonld', { lang: 'fr', currentUrl: location.pathn
 | `hoverDelay` | | `150` | ms before a hover-opened submenu closes |
 | `glow` | `data-glow` | off | mouse-following highlight on the pill (`data-glow="false"` is off) |
 | `keepState` | | `false` | `mountMenu` only: when it re-renders, carry over the drawer, open submenu and focus (see below) |
+| `labels.language` | | `'Language'` | prefix of the language toggle's accessible name (`Language: Français`); `labels.menu` and `labels.submenu` work the same way |
 | `window` | | `window` | window to use (tests, iframes) |
 
 Exports: `mountMenu`, `loadMenu`, `renderMenuHtml`, `enhance`, `snapshot`, `restore`, `normalize`, `validate`, `fromJsonLd`, `jsonldToTriples`, `graphToModel`, `safeHref`, `pickLabel`, `escapeHtml`, `setAccount`, `MENU_CONTEXT`, `MENU_CONTEXT_URL`, `MenuError`.
@@ -63,7 +64,7 @@ npx eona-menu-build --config menu.ttl --name eona-x   # dist/menu.eona-x.js, mod
 
 ## Vocabulary
 
-Namespace `https://eona-x.eu/ontology/ui-toolkit-menu#` (`vocab/menu.ttl`, the `eonax-ui-toolkit-menu` v0.1.0 ontology). The JSON-LD context is built in (`https://eona-x.eu/ontology/ui-toolkit-menu/context.jsonld`, also `vocab/context.jsonld`) and is never fetched.
+Namespace `https://eona-x.eu/ontology/ui-toolkit-menu#` (`vocab/menu.ttl`, the `eonax-ui-toolkit-menu` v0.2.0 ontology). The JSON-LD context is built in (`https://eona-x.eu/ontology/ui-toolkit-menu/context.jsonld`, also `vocab/context.jsonld`) and is never fetched.
 
 Legacy alias: versions up to 0.10.x used `https://eona-x.eu/ns/menu#` and `https://eona-x.eu/ns/menu/context.jsonld`. The reader still accepts both and maps them to the terms above, so existing Turtle and JSON-LD files keep working; the context URL is not fetched either. Switch your files to the new namespace. The alias will be removed in 1.0.
 
@@ -71,7 +72,7 @@ Legacy alias: versions up to 0.10.x used `https://eona-x.eu/ns/menu#` and `https
 - Menu: `lang`, `ariaLabel`, `breakpoint` (1024), `collapseOffset` (200; integer), `logo`, `items`, `actions`.
 - Item: `label` (one per language), `href`, `current`, `external`, `children`. Maximum depth 2.
 - Logo: `href`, `src`, `srcCompact`, `label`, `width`, `height`.
-- Action: `LinkAction` (`label`, `href`, `variant` = `glass` or `solid`), `LanguageSwitcher` (`alternates`, each with `lang`, `label`, `href`, `current`) or `AccountAction` (`label`, `initials`, `image`, `accountItems`, each with `label` and `href` or `action`; see below).
+- Action: `LinkAction` (`label`, `href`, `variant` = `glass` or `solid`), `LanguageSwitcher` (`alternates`, each with `lang`, `label`, `href` (optional), `flag`, `current`; see below) or `AccountAction` (`label`, `initials`, `image`, `accountItems`, each with `label` and `href` or `action`; see below).
 - Order: `items`, `children`, `actions`, `alternates` take an `rdf:List`. The singular forms (`item`, `child`, `action`, `alternate`) are unordered and sorted by `menu:order`.
 
 ```json
@@ -87,6 +88,35 @@ Legacy alias: versions up to 0.10.x used `https://eona-x.eu/ns/menu#` and `https
 ```
 
 A plain JSON object in the normalized shape (`version: 1`) is accepted too.
+
+## Language switcher
+
+A `LanguageSwitcher` action shows the current language code (with its flag, if any) in a glass pill that opens a list of alternates. Each alternate has `lang` (BCP 47), `label`, optional `href`, optional `flag` (image URL) and `current`. With `href` the item is a link (`hreflang`, `lang`); without it, a button. Both can be mixed.
+
+```json
+{"@type": "LanguageSwitcher", "alternates": [
+  {"@type": "Alternate", "lang": "fr", "label": {"fr": "Français", "en": "French"}, "href": "/fr/", "flag": "/img/fr.svg"},
+  {"@type": "Alternate", "lang": "en", "label": {"fr": "Anglais", "en": "English"}, "flag": "/img/en.svg"}
+]}
+```
+
+```turtle
+[ a menu:LanguageSwitcher ; menu:alternates (
+  [ a menu:Alternate ; menu:lang "fr" ; menu:label "Français"@fr ; menu:href "/fr/" ; menu:flag "/img/fr.svg" ]
+  [ a menu:Alternate ; menu:lang "en" ; menu:label "English"@en ]
+) ]
+```
+
+Clicking a button item closes the list and fires a bubbling `eona-menu:language` event with `detail.lang`. The toolkit does nothing else; the page decides. Link items just navigate and fire nothing.
+
+```js
+document.addEventListener('eona-menu:language', (e) => {
+  setLanguage(e.detail.lang);
+  mountMenu('#nav', model, { lang: e.detail.lang, keepState: true });
+});
+```
+
+No flags are bundled: `flag` is an image URL you host. Without one the toggle shows the language code in upper case (`FR`). When switching at runtime, omit `current` from the model and pass the `lang` option: the current item is the one whose `lang` equals it (`mountMenu(..., {keepState: true, lang})` keeps the list open and the focus).
 
 ## Account action
 
@@ -165,6 +195,7 @@ const root2 = document.querySelector('[data-eona-menu]');
 restore(root2, enhance(root2), snap);
 ```
 
+- Language switcher without JavaScript: button items are hidden and link items stay reachable; above the breakpoint the list opens on hover and keyboard focus.
 - Reduced motion is honoured in CSS.
 
 ## Security
@@ -173,4 +204,4 @@ Every text node and attribute is HTML-escaped. Hrefs are limited to `http`, `htt
 
 ## Background
 
-At the top of a page on desktop the menu sits on a fixed navy strip. Once scrolled, and on mobile, the pill, language chip and hamburger use an opaque-ish navy glass so they stay legible over any page background. Override it with `--eona-menu-chip` (default `rgba(9,27,59,.82)`).
+At the top of a page on desktop the menu sits on a fixed navy strip. Once scrolled, and on mobile, the pill, language chip and hamburger use an opaque-ish navy glass so they stay legible over any page background. Override it with `--eona-menu-chip` (default `rgba(9,27,59,.82)`). The language switcher is a translucent dark glass pill; its open state and the hover colour of its items use `--eona-menu-lang-active` (default `--eona-logo-light-blue`) and `--eona-menu-lang-hover` (default `--eona-blue-action`).
