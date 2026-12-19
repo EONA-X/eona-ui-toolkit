@@ -131,3 +131,15 @@ test('index exports setAccount', async () => {
   const idx = await import('../src/index.js');
   assert.equal(typeof idx.setAccount, 'function');
 });
+
+test('bundle: language switcher with a button item emits eona-menu:language', async () => {
+  const m = { ...model, actions: [{ kind: 'language', alternates: [{ lang: 'fr', label: 'Français', href: '/fr/' }, { lang: 'en', label: 'English' }] }] };
+  const w = run({ src: bundle(), attrs: { 'data-src': '/m' } }, { fetch: stubFetch(m) });
+  await tick();
+  const seen = [];
+  w.document.addEventListener('eona-menu:language', (e) => seen.push(e.detail.lang));
+  const root = w.document.querySelector('[data-eona-menu]');
+  root.querySelector('.eona-menu__language .eona-menu__disclosure').click();
+  root.querySelector('button[data-menu-lang]').click();
+  assert.deepEqual(seen, ['en']);
+});
