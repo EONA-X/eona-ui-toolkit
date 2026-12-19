@@ -22,4 +22,5 @@
   let { module, component, props = {}, class: className }: Props = $props();
 </script>
 
+<!-- svelte-ignore action_deprecated: attachments need svelte >= 5.29; the peer range starts at 5.0 -->
 <div class={className} data-yew-component={component} use:yew={{ module, component, props }}></div>
