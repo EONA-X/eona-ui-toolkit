@@ -171,7 +171,7 @@ export function enhance(root, opts) {
 
   on(root, 'click', (e) => {
     const t = e.target;
-    const act = t.closest('[data-menu-action]');
+    const act = t.closest('[data-menu-action],[data-menu-lang]');
     const abox = act && act.closest(BEH_BOX);
     if (abox) {
       const d = abox.querySelector(BEH_DISC);
@@ -181,7 +181,8 @@ export function enhance(root, opts) {
         setOpen(false);
         toggle?.focus();
       }
-      act.dispatchEvent(new win.CustomEvent('eona-menu:action', { bubbles: true, detail: { action: act.getAttribute('data-menu-action') } }));
+      const lg = act.getAttribute('data-menu-lang');
+      act.dispatchEvent(new win.CustomEvent(lg === null ? 'eona-menu:action' : 'eona-menu:language', { bubbles: true, detail: lg === null ? { action: act.getAttribute('data-menu-action') } : { lang: lg } }));
       return;
     }
     const b = t.closest(BEH_DISC);
