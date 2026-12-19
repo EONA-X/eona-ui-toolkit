@@ -15,6 +15,7 @@
     "initials": "menu:initials",
     "image": "menu:image",
     "lang": "menu:lang",
+    "flag": "menu:flag",
     "variant": "menu:variant",
     "src": "menu:src",
     "srcCompact": "menu:srcCompact",

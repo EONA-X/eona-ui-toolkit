@@ -58,7 +58,7 @@ export function graphToModel(rawTriples, opts) {
       return { kind: 'account', label: labels(n), initials: text(n, 'initials'), image: text(n, 'image'), items: (head ? readList(head) : []).map((a) => ({ label: labels(a), href: text(a, 'href'), action: text(a, 'action') })) };
     }
     return isType(n, 'LanguageSwitcher')
-      ? { kind: 'language', alternates: ordered(n, 'alternates', 'alternate').map((a) => ({ lang: text(a, 'lang'), label: labels(a), href: text(a, 'href'), current: flag(a, 'current') })) }
+      ? { kind: 'language', alternates: ordered(n, 'alternates', 'alternate').map((a) => ({ lang: text(a, 'lang'), label: labels(a), href: text(a, 'href'), flag: text(a, 'flag'), current: flag(a, 'current') })) }
       : { kind: 'link', label: labels(n), href: text(n, 'href'), external: flag(n, 'external'), variant: text(n, 'variant') };
   };
 

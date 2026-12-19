@@ -47,7 +47,7 @@ function coerceAction(x, i) {
   if (kind !== 'language') return { id, kind, label: langMap(o.label), href: href(o.href), external: bool(o.external), variant: o.variant === undefined ? 'glass' : o.variant };
   const alternates = arr(o.alternates).map((a) => {
     const p = isObj(a) ? a : {};
-    return { lang: p.lang == null ? '' : String(p.lang), label: langMap(p.label), href: href(p.href), current: bool(p.current) };
+    return { lang: p.lang == null ? '' : String(p.lang), label: langMap(p.label), href: href(p.href), current: bool(p.current), ...(href(p.flag) && { flag: href(p.flag) }) };
   });
   return { id, kind, alternates };
 }
@@ -112,7 +112,10 @@ export function validate(model) {
       if (!alts.length) err(p + '.alternates', 'none');
       alts.forEach((x, j) => {
         label(x.label, p + '.alternates[' + j + '].label');
-        url(x.href, p + '.alternates[' + j + '].href', true);
+        const q = p + '.alternates[' + j + ']';
+        url(x.href, q + '.href');
+        url(x.flag, q + '.flag');
+        if (!/^[a-zA-Z]{2,8}(-[a-zA-Z0-9]{1,8})*$/.test(x.lang)) err(q + '.lang', 'invalid');
       });
     } else if (a.kind === 'account') {
       label(a.label, p + '.label');
