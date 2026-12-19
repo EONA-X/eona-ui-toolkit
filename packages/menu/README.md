@@ -18,7 +18,7 @@ Styling comes from `@eona-x/ui-toolkit-css` (`.site-header*`, `.pill-btn*`) plus
 <script src="menu.js" data-src="/menu.jsonld"></script>
 ```
 
-`dist/menu.js` is a classic script (about 9 KB gzipped). Attributes on its `<script>` tag:
+`dist/menu.js` is a classic script (about 9.5 KB gzipped). Attributes on its `<script>` tag:
 
 | attribute | meaning |
 |---|---|
@@ -37,7 +37,20 @@ import { mountMenu } from '@eona-x/ui-toolkit-menu';
 await mountMenu('#nav', '/menu.jsonld', { lang: 'fr', currentUrl: location.pathname });
 ```
 
-Exports: `mountMenu`, `loadMenu`, `renderMenuHtml`, `enhance`, `normalize`, `validate`, `fromJsonLd`, `jsonldToTriples`, `graphToModel`, `safeHref`, `pickLabel`, `escapeHtml`, `setAccount`, `MENU_CONTEXT`, `MENU_CONTEXT_URL`, `MenuError`.
+### Options
+
+`mountMenu(target, source, opts)` passes `opts` on to `enhance(root, opts)`. Each behaviour option has a `data-*` attribute on the `[data-eona-menu]` root as fallback (for server-rendered markup); the bundle takes `data-glow` on its own `<script>` tag.
+
+| option | attribute | default | meaning |
+|---|---|---|---|
+| `breakpoint` | `data-breakpoint` | `1024` | width in px from which the menu is the desktop pill |
+| `collapseOffset` | `data-collapse-offset` | `200` | scroll distance in px after which the header collapses (`is-scrolled`). `'auto'` is the default 200. Either way the value is clamped to what the page can scroll (see below) |
+| `hoverDelay` | | `150` | ms before a hover-opened submenu closes |
+| `glow` | `data-glow` | off | mouse-following highlight on the pill (`data-glow="false"` is off) |
+| `keepState` | | `false` | `mountMenu` only: when it re-renders, carry over the drawer, open submenu and focus (see below) |
+| `window` | | `window` | window to use (tests, iframes) |
+
+Exports: `mountMenu`, `loadMenu`, `renderMenuHtml`, `enhance`, `snapshot`, `restore`, `normalize`, `validate`, `fromJsonLd`, `jsonldToTriples`, `graphToModel`, `safeHref`, `pickLabel`, `escapeHtml`, `setAccount`, `MENU_CONTEXT`, `MENU_CONTEXT_URL`, `MenuError`.
 
 ## Build time: Turtle
 
@@ -55,7 +68,7 @@ Namespace `https://eona-x.eu/ontology/ui-toolkit-menu#` (`vocab/menu.ttl`, the `
 Legacy alias: versions up to 0.10.x used `https://eona-x.eu/ns/menu#` and `https://eona-x.eu/ns/menu/context.jsonld`. The reader still accepts both and maps them to the terms above, so existing Turtle and JSON-LD files keep working; the context URL is not fetched either. Switch your files to the new namespace. The alias will be removed in 1.0.
 
 - Classes: `Menu`, `Item`, `Logo`, `LinkAction`, `LanguageSwitcher`, `Alternate`, `AccountAction`, `AccountItem`.
-- Menu: `lang`, `ariaLabel`, `breakpoint` (1024), `collapseOffset` (200), `logo`, `items`, `actions`.
+- Menu: `lang`, `ariaLabel`, `breakpoint` (1024), `collapseOffset` (200; integer), `logo`, `items`, `actions`.
 - Item: `label` (one per language), `href`, `current`, `external`, `children`. Maximum depth 2.
 - Logo: `href`, `src`, `srcCompact`, `label`, `width`, `height`.
 - Action: `LinkAction` (`label`, `href`, `variant` = `glass` or `solid`), `LanguageSwitcher` (`alternates`, each with `lang`, `label`, `href`, `current`) or `AccountAction` (`label`, `initials`, `image`, `accountItems`, each with `label` and `href` or `action`; see below).
@@ -140,6 +153,18 @@ Without JavaScript the avatar and the action buttons are hidden below the breakp
 - Disclosure buttons use `aria-expanded` and `aria-controls`. Escape closes and returns focus. Arrow keys, Home and End move between sublinks. Hover opens on pointer devices only.
 - Drawer: focus moves into the panel, Tab is trapped between the toggle and the panel, Escape and link clicks close it, and `html` gets `eona-menu-lock`.
 - Without JavaScript (no `.is-enhanced` on the root), above the breakpoint submenus open on hover and focus. Below it the menu is static: the toggle, the chevrons and the icon and language disclosure buttons are hidden (a parent item without a link keeps its label as an inactive button above its expanded submenu), the panel stays in the header flow, every submenu is expanded inline and the actions stay visible, so every link is reachable by tap and Tab; the header is in the page flow (`position: relative`) so it does not cover the content. The drawer rules apply only under `.is-enhanced`.
+- Collapse threshold: the header collapses when `scrollY` exceeds `min(collapseOffset, max(scrollable height - viewport height - 8, 1))`, recomputed on scroll and resize. On a page taller than the offset plus a viewport this is the plain `collapseOffset`; on a short page it still fires before the bottom. The `collapseOffset` in a Turtle or JSON-LD model stays a positive integer; `'auto'` is accepted by the option and the attribute only.
+- Hover glow (`glow: true`): a 40px soft white spot follows the mouse over `.site-header__pill`. `enhance` sets `--eona-menu-glow-x` and `--eona-menu-glow-y` (px, relative to the pill) and `is-glowing` on `pointermove` (mouse only, throttled with `requestAnimationFrame`) and removes the class on `pointerleave`. The spot is drawn by `menu.css` (`::before` under the links, colours from `--eona-white`). With `prefers-reduced-motion: reduce` or `(hover: none)` no listener is attached; `destroy()` removes listeners, class and variables. Calling `enhance` twice on the same root attaches one set of listeners.
+- Submenus fade in and out over .5s on desktop (opacity, with `visibility` switched after the fade so closed submenus leave the tab order). Reduced motion turns the fade off.
+- Re-rendering the header, for example on a language change, drops the drawer, the open submenu and the focus. `snapshot(root)` records them before the HTML is replaced and `restore(root, handle, snap)` reapplies them to the new root after `enhance`; `mountMenu(..., { keepState: true })` does both. The focus is matched by `id`, else by position among the links and buttons.
+
+```js
+const snap = snapshot(root);
+root.parentNode.innerHTML = renderMenuHtml(model, { lang: 'fr' });
+const root2 = document.querySelector('[data-eona-menu]');
+restore(root2, enhance(root2), snap);
+```
+
 - Reduced motion is honoured in CSS.
 
 ## Security
