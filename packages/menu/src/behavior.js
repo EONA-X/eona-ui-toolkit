@@ -20,13 +20,93 @@ export function setAccount(root, a) {
   return avatars.length;
 }
 
+const GLOW_PILL = '.site-header__pill';
+const glows = new WeakMap();
+
+// Mouse-following spot on the pill; menu.css draws it from --eona-menu-glow-x/-y and .is-glowing.
+function attachGlow(root, win) {
+  const pill = root.querySelector(GLOW_PILL);
+  if (!pill) return null;
+  if (glows.has(pill)) return glows.get(pill);
+  const mm = (q) => Boolean(win.matchMedia && win.matchMedia(q).matches);
+  if (mm('(prefers-reduced-motion: reduce)') || mm('(hover: none)')) return null;
+  let frame = 0;
+  let x = 0;
+  let y = 0;
+  const paint = () => {
+    frame = 0;
+    const r = pill.getBoundingClientRect();
+    pill.style.setProperty('--eona-menu-glow-x', x - r.left + 'px');
+    pill.style.setProperty('--eona-menu-glow-y', y - r.top + 'px');
+  };
+  const cancel = () => {
+    if (frame && win.cancelAnimationFrame) win.cancelAnimationFrame(frame);
+    frame = 0;
+  };
+  const move = (e) => {
+    if (e.pointerType !== 'mouse') return;
+    x = e.clientX;
+    y = e.clientY;
+    pill.classList.add('is-glowing');
+    if (!win.requestAnimationFrame) paint();
+    else frame ||= win.requestAnimationFrame(paint);
+  };
+  const leave = () => {
+    cancel();
+    pill.classList.remove('is-glowing');
+  };
+  pill.addEventListener('pointermove', move);
+  pill.addEventListener('pointerleave', leave);
+  const h = {
+    destroy() {
+      cancel();
+      pill.removeEventListener('pointermove', move);
+      pill.removeEventListener('pointerleave', leave);
+      pill.classList.remove('is-glowing');
+      pill.style.removeProperty('--eona-menu-glow-x');
+      pill.style.removeProperty('--eona-menu-glow-y');
+      glows.delete(pill);
+    },
+  };
+  glows.set(pill, h);
+  return h;
+}
+
+const focusKeys = (root) => [...root.querySelectorAll('a[href], button')];
+
+// State to carry over a re-render: drawer, open disclosure (its aria-controls) and the focused control.
+export function snapshot(root) {
+  const open = root.querySelector(BEH_DISC + '[aria-expanded=true]');
+  const a = root.ownerDocument.activeElement;
+  const i = a && root.contains(a) ? focusKeys(root).indexOf(a) : -1;
+  return {
+    drawer: root.classList.contains('is-open'),
+    disclosure: open ? open.getAttribute('aria-controls') : null,
+    focus: i < 0 ? null : { id: a.id || null, index: i, tag: a.tagName },
+  };
+}
+
+// Reapply a snapshot to a freshly enhanced root. Focus goes last: setOpen(true) moves it into the drawer.
+export function restore(root, handle, snap) {
+  if (!snap) return;
+  if (snap.drawer) handle.setOpen(true);
+  if (snap.disclosure) handle.openDisclosure(snap.disclosure);
+  const f = snap.focus;
+  if (!f) return;
+  const list = focusKeys(root);
+  const el = (f.id && root.ownerDocument.getElementById(f.id)) || (list[f.index] && list[f.index].tagName === f.tag ? list[f.index] : null);
+  if (el && root.contains(el)) el.focus();
+}
+
 export function enhance(root, opts) {
   const o = opts || {};
   const win = o.window || window;
   const doc = root.ownerDocument;
   const html = doc.documentElement;
   const bp = Number(o.breakpoint ?? root.getAttribute('data-breakpoint')) || 1024;
+  // 'auto' is NaN here and falls back to 200.
   const offset = Number(o.collapseOffset ?? root.getAttribute('data-collapse-offset')) || 200;
+  const glow = o.glow ?? (root.hasAttribute('data-glow') && root.getAttribute('data-glow') !== 'false');
   const delay = o.hoverDelay ?? 150;
   const media = (q) => (win.matchMedia ? win.matchMedia(q) : { matches: true });
   const mq = media('(min-width: ' + bp + 'px)');
@@ -50,8 +130,13 @@ export function enhance(root, opts) {
   const drawerOpen = () => root.classList.contains('is-open');
 
   let frame = 0;
+  // A short page cannot scroll 200px: clamp the threshold to what is scrollable (ignored without layout).
+  const limit = () => {
+    const room = (html.scrollHeight || 0) - (win.innerHeight || 0) - 8;
+    return html.scrollHeight ? Math.min(offset, Math.max(room, 1)) : offset;
+  };
   const update = () => {
-    root.classList.toggle('is-scrolled', Boolean(mq.matches) && (win.scrollY || 0) > offset);
+    root.classList.toggle('is-scrolled', Boolean(mq.matches) && (win.scrollY || 0) > limit());
   };
   const onScroll = () => {
     if (!win.requestAnimationFrame) return update();
@@ -82,6 +167,7 @@ export function enhance(root, opts) {
   };
   if (mq.addEventListener) on(mq, 'change', onMq);
   on(win, 'scroll', onScroll, { passive: true });
+  on(win, 'resize', onScroll);
 
   on(root, 'click', (e) => {
     const t = e.target;
@@ -188,10 +274,12 @@ export function enhance(root, opts) {
 
   root.classList.add('is-enhanced');
   update();
+  const glowing = glow ? attachGlow(root, win) : null;
 
   return {
     destroy() {
       undo.splice(0).forEach((f) => f());
+      if (glowing) glowing.destroy();
       if (frame) win.cancelAnimationFrame(frame);
       timers.forEach((id) => clearTimeout(id));
       timers.clear();
@@ -203,6 +291,12 @@ export function enhance(root, opts) {
     closeAll: () => closeAll(),
     setAccount: (a) => setAccount(root, a),
     setOpen,
+    openDisclosure(id) {
+      const b = discs().find((d) => d.getAttribute('aria-controls') === id);
+      if (!b) return;
+      closeAll(b);
+      setExp(b, true);
+    },
     update,
   };
 }
