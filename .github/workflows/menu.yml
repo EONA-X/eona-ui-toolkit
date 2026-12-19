@@ -2,6 +2,7 @@ name: menu
 
 on:
   push:
+    branches: [main]
     paths: ['packages/menu/**', '.github/workflows/menu.yml']
   pull_request:
     paths: ['packages/menu/**', '.github/workflows/menu.yml']
