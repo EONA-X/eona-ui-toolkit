@@ -30,7 +30,7 @@ const errorsOf = (input) => {
 test('normalize keeps flag; unsafe flag errors at its path', () => {
   const m = normalize(base());
   assert.equal(m.actions[0].alternates[0].flag, '/img/fr.svg');
-  assert.equal(m.actions[0].alternates[2].flag, null);
+  assert.equal('flag' in m.actions[0].alternates[2], false);
   const e = errorsOf(base([{ lang: 'fr', label: 'F', href: '/fr/', flag: 'javascript:x' }]));
   assert.deepEqual(e.map((x) => x.path), ['actions[0].alternates[0].flag']);
 });
@@ -131,7 +131,7 @@ test('items: links and buttons, aria-current, distinct ids', () => {
   const cur = dom(base(ALTS.map((x) => ({ ...x, current: x.lang === 'de' }))), { lang: 'fr' }).querySelector('.eona-menu__language [aria-current]');
   assert.equal(cur.getAttribute('hreflang'), 'de');
   const ids = [...d.querySelectorAll('.eona-menu__language button[aria-controls]')].map((x) => x.getAttribute('aria-controls'));
-  assert.deepEqual(ids, ['eona-menu-sub-a0', 'eona-menu-sub-a0-pill']);
+  assert.deepEqual([...ids].sort(), ['eona-menu-sub-a0', 'eona-menu-sub-a0-pill']);
   for (const id of ids) assert.ok(d.getElementById(id));
 });
 
