@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const css = readFileSync(new URL('../menu.css', import.meta.url), 'utf8');
+const rule = (sel) => css.split('}').find((r) => r.includes(sel + '{') || r.includes(sel + ',')) || '';
 const mobileToggle = css.split('}').find((r) => r.includes('.eona-menu__toggle{display:inline-flex')) || '';
 
 test('mobile toggle uses the same 25% black glass as the pill', () => {

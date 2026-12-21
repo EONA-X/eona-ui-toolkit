@@ -9,7 +9,7 @@
 //! (xtask/src/parse.rs), and a generated file inside `src/` would be an input
 //! to the hash of the document that describes it.
 //!
-//! src_hash 8df1ef0d9716e73df6f75ef2ad3020d00df95f8051e761f8138836ba279fff9b
+//! src_hash 7daa8936c1e820acc79e1eb50b52491edc854ae4e1892323cc071ed90c70dd90
 
 /// One stack's half of a component's snippet.
 ///
@@ -2118,7 +2118,7 @@ use yew::prelude::*;"#,
     },
     Snippet {
         component: r#"SiteHeader"#,
-        source: r#"src/organisms/site_header.rs:96"#,
+        source: r#"src/organisms/site_header.rs:42"#,
         yew_uses: r#"use eona_ui_toolkit::{SiteHeader, SiteNavLink};"#,
         yew: r##"<SiteHeader
     links={vec![SiteNavLink { href: "#".into(), label: "Label".into(), current: false }]}

@@ -7,7 +7,7 @@ of truth is the Yew crate in this repository (`src/`): each component here was p
 rendering the Rust component with Yew's own server renderer and splicing the props back
 into the resulting markup, so the React and Yew renders are the same HTML by construction.
 
-Generated from src_hash `8df1ef0d9716e73df6f75ef2ad3020d00df95f8051e761f8138836ba279fff9b`.
+Generated from src_hash `7daa8936c1e820acc79e1eb50b52491edc854ae4e1892323cc071ed90c70dd90`.
 
 ## Documentation
 
@@ -164,7 +164,7 @@ snapshot test that diffs this package's SSR bytes against the Yew portal's:
 - `SidebarNavGroup` — `src/molecules/sidebar_nav_group.rs:13`
 - `SidebarNavItem` — `src/atoms/sidebar_nav_item.rs:16`
 - `SimpleFooter` — `src/organisms/simple_footer.rs:13`
-- `SiteHeader` — `src/organisms/site_header.rs:96`
+- `SiteHeader` — `src/organisms/site_header.rs:42`
 - `Skeleton` — `src/atoms/skeleton.rs:51`
 - `Spinner` — `src/atoms/spinner.rs:30`
 - `StatusLabel` — `src/atoms/status_label.rs:53`
