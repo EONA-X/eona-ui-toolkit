@@ -15,7 +15,7 @@ fn rule<'a>(css: &'a str, selector: &str) -> &'a str {
 
 #[test]
 fn the_backdrop_is_anchored_to_the_document_and_only_with_a_hero() {
-    let block = rule(COMPONENTS_CSS, "html > body:has(.hero, .libhero)::before {");
+    let block = rule(COMPONENTS_CSS, "html > body:has(.hero, .libhero, .hero-filter)::before {");
     assert!(block.contains("position: absolute"), "{block}");
     assert!(!block.contains("fixed"), "{block}");
     assert!(block.contains("top: 0"), "{block}");
@@ -35,7 +35,7 @@ fn the_backdrop_is_not_painted_by_the_header_any_more() {
 fn without_a_hero_the_chips_are_dark_glass() {
     let block = rule(
         COMPONENTS_CSS,
-        "html > body:not(:has(.hero, .libhero)) .site-header__lang {",
+        "html > body:not(:has(.hero, .libhero, .hero-filter)) .site-header__lang {",
     );
     assert!(block.contains("--eona-menu-chip"), "{block}");
 }

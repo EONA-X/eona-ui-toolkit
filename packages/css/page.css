@@ -25,7 +25,7 @@ html > body { padding-top: 156px; }
 @media (max-width: 720px) {
   html > body { padding-top: 224px; }
 }
-html > body:has(.hero, .libhero)::before {
+html > body:has(.hero, .libhero, .hero-filter)::before {
   content: "";
   position: absolute;
   top: 0; left: 0; right: 0;
@@ -34,9 +34,9 @@ html > body:has(.hero, .libhero)::before {
   z-index: -1;
 }
 @media (max-width: 1023px) {
-  html > body:has(.hero, .libhero)::before { content: none; }
+  html > body:has(.hero, .libhero, .hero-filter)::before { content: none; }
 }
-html > body:not(:has(.hero, .libhero)) .site-header__pill,
-html > body:not(:has(.hero, .libhero)) .site-header__lang {
+html > body:not(:has(.hero, .libhero, .hero-filter)) .site-header__pill,
+html > body:not(:has(.hero, .libhero, .hero-filter)) .site-header__lang {
   background: var(--eona-menu-chip, rgba(9,27,59,.82));
 }
