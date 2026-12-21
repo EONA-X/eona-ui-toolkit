@@ -1,6 +1,6 @@
 {
   "srcHash": "7daa8936c1e820acc79e1eb50b52491edc854ae4e1892323cc071ed90c70dd90",
-  "generatorHash": "580ea4b6ac673c75042f9fe18b812b4c69408636dc99c7ce0995c3b8beb75978",
+  "generatorHash": "00454c93ecd09de8484d321a5bc1a93df2fc0862c55c2ec068d13b73e6259504",
   "dir": "packages/react",
   "exported": [
     "AccordionItem",
@@ -109,7 +109,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "2c3fb8aba80e8c72c05dd8c1d235f1168117d44f16e118e02ea422db2a53f50e"
+      "sha256": "a757d2a5322caecc70377cc6edb17ac899c59b4ac5e5a33fc616643d5dc77467"
     },
     {
       "path": "src/AccordionItem.tsx",
