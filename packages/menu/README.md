@@ -116,7 +116,7 @@ document.addEventListener('eona-menu:language', (e) => {
 });
 ```
 
-No flags are bundled: `flag` is an image URL you host. Without one the toggle shows the language code in upper case (`FR`). When switching at runtime, omit `current` from the model and pass the `lang` option: the current item is the one whose `lang` equals it (`mountMenu(..., {keepState: true, lang})` keeps the list open and the focus).
+English and French flags (`en`, `fr`, also for tags such as `fr-CA`) are built in, 18x12, shown in the toggle and the list. `flag` (an image URL you host) overrides them and is the way to add other languages; a language without a flag shows only its code in upper case (`FR`). When switching at runtime, omit `current` from the model and pass the `lang` option: the current item is the one whose `lang` equals it (`mountMenu(..., {keepState: true, lang})` keeps the list open and the focus).
 
 ## Account action
 

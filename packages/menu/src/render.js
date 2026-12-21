@@ -1,5 +1,6 @@
 // Model to HTML string. Every text node and attribute value is escaped.
 import { pickLabel } from './model.js';
+import { FLAGS } from './flags.js';
 
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
@@ -49,7 +50,10 @@ export function renderMenuHtml(model, opts) {
       return tag('div', { class: 'eona-menu__lang eona-menu__account' }, button('site-header__lang eona-menu__disclosure eona-menu__avatar', sid, a.image ? tag('img', { src: a.image, alt: '' }) : escapeHtml(a.initials), { 'aria-label': pick(a.label) }) + sub(sid, lis));
     }
     const cur = a.alternates.find((x) => x.current) || a.alternates.find((x) => x.lang.toLowerCase() === String(lang).toLowerCase());
-    const flag = (x) => (x.flag ? tag('img', { class: 'eona-menu__flag', src: x.flag, alt: '', width: 16, height: 16 }) : '');
+    const flag = (x) => {
+      const src = x.flag || FLAGS[String(x.lang || '').toLowerCase().split('-')[0]];
+      return src ? tag('img', { class: 'eona-menu__flag', src, alt: '', width: 18, height: 12 }) : '';
+    };
     const lis = a.alternates.map((x) => {
       const at = { class: 'eona-menu__sublink', lang: x.lang, 'aria-current': x === cur ? 'true' : null };
       const inner = flag(x) + escapeHtml(pick(x.label));
