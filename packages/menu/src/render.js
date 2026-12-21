@@ -55,9 +55,11 @@ export function renderMenuHtml(model, opts) {
       const inner = flag(x) + escapeHtml(pick(x.label));
       return tag('li', {}, x.href === null ? tag('button', { ...at, type: 'button', 'data-menu-lang': x.lang }, inner) : tag('a', { ...at, href: x.href, hreflang: x.lang }, inner));
     }).join('');
-    return tag('div', { class: 'eona-menu__lang eona-menu__language' }, button('site-header__lang eona-menu__disclosure', sid, flag(cur || {}) + tag('span', { class: 'eona-menu__lang-code' }, escapeHtml((cur ? cur.lang : lang).toUpperCase())), { 'aria-label': (lb.language || 'Language') + ': ' + pick(cur ? cur.label : {}) }) + sub(sid, lis));
+    return tag('div', { class: 'eona-menu__lang eona-menu__language' }, button('site-header__lang eona-menu__disclosure', sid, flag(cur || {}) + tag('span', { class: 'eona-menu__lang-code' }, escapeHtml((cur ? cur.lang : lang).toUpperCase())) + chevron, { 'aria-label': (lb.language || 'Language') + ': ' + pick(cur ? cur.label : {}) }) + sub(sid, lis));
   };
-  const actions = (where, suffix) => tag('div', { class: 'site-header__actions site-header__actions--' + where }, model.actions.map((a) => action(a, suffix)).join(''));
+  const isCta = (a) => a.kind === 'link' && a.variant === 'solid';
+  const cta = model.actions.filter(isCta).map((a) => tag('li', { class: 'eona-menu__item eona-menu__item--cta' }, action(a, ''))).join('');
+  const actions = (where, suffix) => tag('div', { class: 'site-header__actions site-header__actions--' + where }, model.actions.filter((a) => !isCta(a)).map((a) => action(a, suffix)).join(''));
   const g = model.logo;
   const logo = (kind, src, width, height) => (g ? tag('a', { class: 'site-header__logo site-header__logo--' + kind, href: g.href, 'aria-label': pick(g.alt) }, tag('img', { src, alt: '', width, height })) : '');
   const panel = p + '-panel';
@@ -67,6 +69,6 @@ export function renderMenuHtml(model, opts) {
       logo('top', g && g.src, g && g.width, g && g.height)
       + tag('button', { class: 'eona-menu__toggle', type: 'button', 'aria-expanded': 'false', 'aria-controls': panel, 'aria-label': lb.menu || 'Menu' }, tag('span', { class: 'eona-menu__bars', 'aria-hidden': 'true' }, ''))
       + tag('nav', { class: 'site-header__pill eona-menu__panel', id: panel, 'aria-label': pick(model.ariaLabel) },
-        logo('pill', g && g.srcCompact, 28, 27) + tag('ul', { class: 'eona-menu__list' }, model.items.map(item).join('')) + actions('pill', '-pill'))
+        logo('pill', g && g.srcCompact, 28, 27) + tag('ul', { class: 'site-header__links eona-menu__list' }, model.items.map(item).join('') + cta) + actions('pill', '-pill'))
       + actions('top', '')));
 }

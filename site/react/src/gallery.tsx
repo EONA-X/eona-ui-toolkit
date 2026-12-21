@@ -1009,7 +1009,7 @@ export const entries: Entry[] = [
   },
   {
     name: "SiteHeader",
-    source: "src/organisms/site_header.rs:96",
+    source: "src/organisms/site_header.rs:42",
     code: "import { SiteHeader } from '@eona-x/ui-toolkit-react';\n\n<SiteHeader\n  links={[{ href: \"#\", label: \"Label\", current: false }]}\n  showLogin\n/>",
     element: (
       <SiteHeader
