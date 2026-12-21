@@ -311,314 +311,146 @@ footer.icons-footer .bottom-line { font-size: 12.5px; display: flex; justify-con
 
 /* ==================================================================== */
 /* Components extracted from eona-x.eu (the live corporate site, WordPress
-   "solanum" theme) — not the brand-guide slides above. Colors reuse this
-   crate's existing --eona-* tokens rather than introducing a parallel set,
-   since the live site's own palette already matches them almost exactly
-   (its --c-blue-dark-secondary #040553 is our --eona-navy, its
-   --c-blue-third #006ef0 is our --eona-blue-action, etc.). See
-   crates/site's README for the deliberate simplifications: the real header
-   floats each piece as its own frosted-glass chip over a photo/hero
-   backdrop; SiteHeader below keeps the same colors/shape/button but as a
-   solid navy strip (no photo backdrop on every page for glass-over-nothing
-   to make sense). The fixed-position + scroll-collapse *mechanics* ARE
-   faithfully reproduced (reverse-engineered from the real site's own
-   header.js) — see SiteHeader's doc comment and
-   crates/site/assets/site-header.js. */
+   "solanum" theme). Colors reuse the --eona-* tokens: the live palette matches
+   them (--c-blue-dark-secondary #040553 is --eona-navy, --c-blue-third
+   #006ef0 is --eona-blue-action, ...). */
 /* ==================================================================== */
 
 /* ---------- SiteHeader (unified portal nav, all pages) ---------- */
-/* Vertical spacing lives on .site-header itself (a unique element, not
-   sharing the .wrap class) rather than on a bare .site-header__wrap rule —
-   an earlier version put `padding` on .site-header__wrap and it collided
-   with icons.html's own copy of the base .wrap rule at equal specificity,
-   silently losing that padding on that page only (see the "Fix site-header
-   padding lost on icons.html" commit). Keeping .site-header__wrap free of
-   its own padding/margin sidesteps that whole class of bug rather than just
-   patching this one instance of it -- same reasoning applies again below to
-   the body top-offset compensation. */
+/* Geometry, glass and scroll behaviour measured on eona-x.eu (header.js:
+   ScrollTrigger at 200px, >=1024px). Sizes use the live site's own clamps, so
+   every box has the same inner and outer size at every width:
+   --sh-w   logo / language chip width   100px at 1440
+   --sh-pad pill + link vertical padding   8px at 1440
+   --sh-px  link horizontal padding       16px at 1440
+   --sh-fs  link font size                15px at 1440 */
 .site-header {
+  --sh-w: clamp(5.2083rem, 83.333px + 27.778*(100vw - 1200px)/400, 6.9444rem);
+  --sh-pad: clamp(.41667rem, 6.667px + 2.2222*(100vw - 1200px)/400, .55556rem);
+  --sh-px: clamp(.83333rem, 13.333px + 4.4444*(100vw - 1200px)/400, 1.11111rem);
+  --sh-fs: clamp(.78125rem, 12.5px + 4.1667*(100vw - 1200px)/400, 1.04167rem);
+  --sh-ls: clamp(-.01667rem, -.2667px + -.0889*(100vw - 1200px)/400, -.02222rem);
   position: fixed; top: 0; left: 0; right: 0; z-index: 999;
-  /* Genuinely transparent -- matches eona-x.eu's own #en-tete, verified with
-     getComputedStyle() directly on the live site: `background-color:
-     rgba(0, 0, 0, 0)` both at rest AND once its `.is-scrolled`-equivalent
-     class is on (scrolled 1000px down, still transparent). The real header
-     never paints itself at all; its dark-bar *look* at rest is its hero's
-     own full-bleed background showing through from y:0, and once scrolled
-     past the hero it stays see-through over whatever page content follows
-     -- legible there only because each piece (`.header-menu`'s glass pill,
-     `.header-lang`) carries its own frosted chip, not because the bar
-     behind them is opaque. This was a real, previously-undetected
-     difference: this rule used to paint a solid `var(--eona-navy-deep)`
-     bar across the full width in both scroll states, which is why scrolling
-     over light page content used to still show a solid navy strip instead
-     of the content underneath.
-     Our own resting-state "continuous dark surface" look (needed because,
-     unlike the real site, none of this portal's pages have a hero that
-     starts at the true viewport top -- see the padding-top comment above)
-     is now reproduced by `.site-header::before` below instead of by
-     painting this element, so `.site-header` itself stays honestly
-     transparent like the real one; once `.is-scrolled` that backdrop drops
-     out too (see its own rule) and this header becomes just as see-through
-     as the real site's. */
-  padding: 20px 0;
-  transition: padding .2s ease, top .2s ease;
+  /* Transparent like the live #en-tete: only the pill and the language chip
+     are glass. */
+  padding: 0;
+  transition: top .2s ease .2s;
 }
+@media (max-width: 767px) { .site-header { padding: .5rem; } }
 @media (min-width: 1024px) {
   .site-header { top: 2rem; }
-  /* Real site's own class name (`.header.is-scrolled`), kept as-is here. */
   .site-header.is-scrolled { top: 0; }
 }
-.site-header.is-scrolled { padding: 10px 0; }
-/* Fixed positioning takes .site-header out of flow -- compensate with
-   padding-top on `body` itself (not on whatever follows .site-header in the
-   DOM) so the reserved gap shows body's own light --eona-gray-bg, not one
-   of DeckTop's/HeroFilter's own darker backgrounds stretching upward into
-   it, and so neither of those elements' own shape gets distorted. Targets
-   `html > body`, not a bare `body` selector -- icons-page.css has its own
-   copy of `body {...}` (same specificity as a bare `body` rule here would
-   be) that loads after this file on that one page and would silently win
-   the tie, the exact bug class already fixed once for .site-header__wrap
-   (see that comment above and the "Fix site-header padding lost on
-   icons.html" commit) -- `html > body` (0,0,2) reliably outranks a bare
-   `body` (0,0,1) regardless of load order. Sized for the resting
-   (unscrolled, desktop) header height; when scrolled the real header
-   shrinks and this becomes a bit more space than strictly needed rather
-   than too little -- erring toward "never clips" over pixel-perfect
-   tracking of the header's animated height. 156px = the header's own
-   measured 116px content height (governed by the standalone logo at 76px
-   tall, its tallest child -- see the logo-sizing comment below) plus its
-   32px top offset, rounded up a little for the same "never clips" margin
-   as everywhere else in this file; re-check this measurement again if the
-   logo's own height changes. */
+/* Fixed positioning takes .site-header out of flow; reserve its footprint on
+   `html > body` (outranks a bare `body` rule whatever the load order). */
 html > body { padding-top: 156px; }
-@media (max-width: 720px) {
-  /* The pill can wrap to two rows at this width (see .site-header__wrap
-     media query below), so the reserved space is larger here too -- 224px,
-     re-measured for the fourth nav link: a real worst-case two-row header
-     (four links, "Design System"+"Icons" over "Components"+"Data Space")
-     renders 207.4px tall, and this follows the same "erring toward never
-     clips" margin as the desktop value above rather than tracking that
-     number exactly. (An earlier version of this value, 194px, predated the
-     fourth link and the two-row pill it can now produce -- see the
-     .site-header__pill width-glitch fix below for why a two-row pill only
-     became reachable once a fourth link was added.) */
-  html > body { padding-top: 224px; }
-}
-/* Stands in for the real site's own hero -- now that .site-header itself is
-   honestly transparent (see its own comment above), SOMETHING has to fill
-   the area behind it at rest or every page's header would float over plain
-   body background, not a "continuous dark surface." The real site gets
-   this for free (its hero starts at the true viewport top, y:0, so the
-   transparent header always has the hero's own dark background directly
-   behind it); none of this portal's pages do that (each one's first
-   section is pushed below .site-header by the padding-top reserve above),
-   so a dedicated backdrop reproduces the same *look* without moving
-   Hero/DeckTop/HeroFilter's own box -- one fixed rectangle, independent of
-   whatever each page's first section happens to be, sized to the header's
-   own resting footprint (32px top offset + 116px header height -- 156px,
-   the same number as the desktop padding-top reserve above, and for the
-   same reason: err toward covering slightly more than the measured header
-   height rather than clipping it if content nudges it taller. Keep this
-   in sync with that value -- both move together whenever the header's own
-   resting height does, e.g. the logo-sizing change below).
-   This is scoped to exactly the situation the real site doesn't have to
-   solve: it disappears below 1024px and once `.is-scrolled` (both cases
-   the header sits flush at `top: 0`, so there is no gap above it left to
-   fill), at which point .site-header is just as see-through as the real
-   one, over whatever the page happens to be showing at that scroll
-   position -- matching the real header's own tolerance for that (confirmed
-   on the live site: scrolled past its hero, the transparent bar shows
-   arbitrary page content behind it too, legible only via each piece's own
-   glass chip, not the bar itself). */
+@media (max-width: 720px) { html > body { padding-top: 224px; } }
+/* Dark backdrop for pages with no hero behind the transparent header (the live
+   site has its hero there). Gone once scrolled or below 1024px. */
 .site-header::before {
-  content: "";
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  height: 156px;
-  background: var(--eona-navy-deep);
-  /* Without this, the standalone logo silently disappears behind this
-     backdrop (confirmed empirically -- getBoundingClientRect() and
-     computed opacity/visibility all said it should be showing, only
-     elementFromPoint() at its own center gave it away, returning
-     .site-header instead of the logo's <img>). Cause: this pseudo-element
-     is `position: fixed`, a *positioned* box, so CSS painting order puts
-     it in the same layer as -- and, being earlier in the generated-content
-     order, *underneath* -- any other positioned-or-equivalent sibling; but
-     `.site-header__pill` and `.site-header__lang` each carry their own
-     `backdrop-filter`, which (per spec) promotes an element into that same
-     positioned paint layer even without `position` of its own, so they
-     ended up above this backdrop by DOM-order coincidence while the
-     standalone logo -- a plain, unpromoted, non-positioned <a> -- painted
-     in the *earlier*, non-positioned layer, underneath it. `z-index: -1`
-     sidesteps the coincidence entirely: it forces this backdrop into the
-     negative-z-index layer, which paints before (behind) every other kind
-     of child of `.site-header` regardless of which of them happen to have
-     their own stacking context. Only became visible once this rule grew
-     from a 2rem sliver (which never overlapped the header's own content
-     box) to its current full-header-height -- see this rule's own comment
-     above for why. */
-  z-index: -1;
+  content: ""; position: fixed; top: 0; left: 0; right: 0; height: 156px;
+  background: var(--eona-navy-deep); z-index: -1;
 }
-@media (max-width: 1023px) {
-  .site-header::before { content: none; }
-}
+@media (max-width: 1023px) { .site-header::before { content: none; } }
 .site-header.is-scrolled::before { content: none; }
+
 .site-header .site-header__wrap {
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
 }
-/* Three independent pieces, mirroring eona-x.eu's real #en-tete layout
-   (standalone logo | centered glass pill nav | standalone action pill —
-   its lang switcher's slot on the real site) rather than one flat bar, plus
-   a second hidden copy of the logo/actions inside the pill (--pill variants
-   below) that swap places with the standalone ones on scroll. */
+/* Desktop: logo | pill | actions as three columns, the pill centred whatever
+   the width of the outer pieces. */
+@media (min-width: 1024px) {
+  .site-header > .site-header__wrap {
+    display: grid; grid-template-columns: 1fr auto 1fr; max-width: none; margin: 0;
+    padding: 0 48px;
+  }
+}
 .site-header__logo { display: flex; align-items: center; flex: none; }
-/* Re-measured directly on eona-x.eu (getBoundingClientRect on its
-   `.header-logo-link svg` and its nav pill, `nav.menu`/`.menu-hover`):
-   logo height 98px against a ~67-69px pill -- a ratio of about 1.43-1.47,
-   the real site's logo running notably taller than its pill, not just as
-   tall. An earlier pass here landed on 60px against this pill's own
-   (unrelated, independently-sized) ~54px resting height -- a ratio of
-   only ~1.12 -- which is closer to "a bit taller" than the real site's
-   "clearly taller." 76px against that same ~54px brings the ratio to
-   ~1.41, matching what was actually measured rather than the earlier
-   pass's apparent estimate. (rather than the original 36px, which read as
-   an afterthought next to the pill, undersized on both counts.) Changing
-   this changes the header's own resting content height, which both the
-   desktop `html > body` padding-top reserve and `.site-header::before`'s
-   height below have to keep matching -- see their own comments. */
-.site-header__logo--top img { display: block; height: 76px; width: auto; }
+.site-header__logo--top { width: var(--sh-w); aspect-ratio: 68 / 64; justify-self: start; }
+@media (max-width: 1023px) { .site-header__logo--top { width: 4rem; } }
+.site-header__logo--top img,
+.site-header__logo--pill img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+/* The pill: logo | links | actions. Left / centre / right alignment, so the
+   gathered outer pieces stick to the edges and the links stay centred. */
 .site-header__pill {
-  display: flex; align-items: center; justify-content: center; gap: 2px;
-  flex: 1; max-width: 460px; margin: 0 auto;
-  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.14);
-  backdrop-filter: blur(var(--eona-blur, 16px));
-  border-radius: var(--eona-radius-pill); padding: 6px;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center;
+  justify-self: center; width: max-content; max-width: 100%;
+  padding: calc(var(--sh-pad) + 1px);
+  background: rgba(0,0,0,.25); backdrop-filter: blur(1.5rem);
+  border-radius: 50rem;
+}
+.site-header__links {
+  display: flex; align-items: center; justify-self: center; min-height: 3.125rem;
+  list-style: none; margin: 0; padding: 0;
 }
 .site-header__link {
-  color: rgba(255,255,255,.75); font-size: 14px; font-weight: var(--eona-weight-medium);
-  padding: 8px 16px; border-radius: var(--eona-radius-pill); white-space: nowrap;
+  display: flex; align-items: center;
+  color: #fff; font-size: var(--sh-fs); font-weight: 400; line-height: 2; letter-spacing: var(--sh-ls);
+  padding: var(--sh-pad) var(--sh-px); border-radius: 50rem; white-space: nowrap;
+  transition: all .3s;
 }
-.site-header__link:hover { background: rgba(255,255,255,.1); color: #fff; text-decoration: none; }
+.site-header__link:hover { color: #bfd1fe; text-decoration: none; }
 .site-header__link[aria-current=page] { background: #fff; color: var(--eona-navy); }
-.site-header__actions {
-  display: flex; align-items: center; gap: 8px; flex: none;
+/* The primary action (live "Contact") lives in the links column, as in eona-x.eu. */
+.site-header__links .pill-btn {
+  padding: var(--sh-pad) var(--sh-px); font-size: var(--sh-fs); line-height: 2; font-weight: 500;
 }
-/* No chip background of its own -- eona-x.eu doesn't wrap its lang switcher
-   and its (absent, here) CTA in one shared box either, each floats as its
-   own independent glass piece directly on the header. `.site-header__lang`
-   below carries that look now instead, so a future `show_login` button
-   (already self-styled, `.pill-btn-glass-light`) sits next to it as its own
-   chip rather than nesting inside this wrapper's. */
+.site-header__links .pill-btn-solid { background: var(--eona-blue-royal); }
+.site-header__links .pill-btn-solid:hover { background: #0b2242; }
+.site-header__actions { display: flex; align-items: center; gap: 1rem; flex: none; }
+.site-header__actions--top { justify-self: end; }
+.site-header__actions--pill { justify-self: end; gap: 0; }
+/* Standalone language chip: a fixed-width glass pill, like the live .header-lang. */
 .site-header__lang {
-  color: rgba(255,255,255,.75); font-size: 14px; font-weight: var(--eona-weight-medium);
-  padding: 8px 16px; border-radius: var(--eona-radius-pill); white-space: nowrap;
-  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.14);
-  backdrop-filter: blur(var(--eona-blur, 16px));
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box;
+  width: var(--sh-w); padding: calc(var(--sh-pad) * 2) calc(var(--sh-pad) + var(--sh-px));
+  color: #fff; font-size: var(--sh-fs); line-height: 2; letter-spacing: var(--sh-ls);
+  border-radius: 50rem; white-space: nowrap;
+  background: rgba(0,0,0,.25); backdrop-filter: blur(1.5rem);
+}
+/* Inside the pill the language switch is a plain link: no chip of its own. */
+.site-header__actions--pill .site-header__lang {
+  width: auto; padding: var(--sh-pad) var(--sh-px); background: none; backdrop-filter: none;
 }
 
-/* ---------- scroll-collapse: standalone <-> pill-internal swap ---------- */
+/* ---------- scroll collapse: standalone pieces <-> pill-internal copies ----------
+   Mirrors the GSAP timeline: standalone pieces scale/fade out in .3s, the pill
+   copies come in .2s later (the "-=0.1" overlap), and the reverse on scroll up. */
 .site-header__logo--top,
 .site-header__actions--top {
-  transition: opacity .3s ease, transform .3s ease;
+  transition: opacity .3s cubic-bezier(.5,1,.89,1) .2s, transform .3s cubic-bezier(.5,1,.89,1) .2s;
 }
 .site-header.is-scrolled .site-header__logo--top,
 .site-header.is-scrolled .site-header__actions--top {
   opacity: 0; transform: scale(0); pointer-events: none;
+  transition: opacity .3s cubic-bezier(.45,0,.55,1), transform .3s cubic-bezier(.45,0,.55,1);
 }
 .site-header__logo--pill,
 .site-header__actions--pill {
   width: 0; opacity: 0; visibility: hidden; transform: scale(0); overflow: hidden;
-  transition: width .3s ease, opacity .3s ease, transform .3s ease, visibility 0s .3s;
+  transition: width .3s cubic-bezier(.45,0,.55,1), opacity .3s cubic-bezier(.45,0,.55,1),
+    transform .3s cubic-bezier(.45,0,.55,1), visibility 0s .3s;
 }
-.site-header__logo--pill img { display: block; height: 27px; width: auto; }
+.site-header__logo--pill { height: 3.125rem; justify-self: start; }
+.site-header.is-scrolled .site-header__logo--pill { width: 3.125rem; }
+.site-header.is-scrolled .site-header__actions--pill { width: auto; }
 .site-header.is-scrolled .site-header__logo--pill,
 .site-header.is-scrolled .site-header__actions--pill {
-  width: auto; opacity: 1; visibility: visible; transform: scale(1);
-  transition: width .3s ease, opacity .3s ease, transform .3s ease;
+  opacity: 1; visibility: visible; transform: scale(1);
+  transition: width .3s cubic-bezier(.5,1,.89,1) .2s, opacity .3s cubic-bezier(.5,1,.89,1) .2s,
+    transform .3s cubic-bezier(.5,1,.89,1) .2s, visibility 0s .2s;
 }
-/* A regression in the fix directly above this comment: `.site-header__pill`
-   keeps `flex: 1; max-width: 460px` (its own resting-state rule, above) in
-   BOTH scroll states, but that cap was only ever measured against the
-   resting content -- the four nav links alone, ~444.5px, the internal
-   logo/actions copies contributing 0px width (`width: 0` two rules up).
-   Once `.is-scrolled`, those two copies stop being 0-width and join the
-   four links as real content the pill has to fit -- and the 460px cap,
-   already at its own near-zero slack for the links alone (see the 720px
-   fix's own comment below: "4.8px of slack at 1024px"), falls far short of
-   the larger total. Measured directly (getBoundingClientRect from the
-   internal logo's left edge to the internal actions chip's right edge,
-   both visible post-`.is-scrolled`, transitions settled): logo 28.5px +
-   four links 444.5px + EN actions chip 51.4px + the pill's five 2px
-   inter-child gaps 10px = 534.3px of content -- constant across every
-   desktop width tested (1024/1200/1536px, the only widths `.is-scrolled`
-   can ever apply at, gated by site-header.js's own 1024px `matchMedia`)
-   since none of these pieces scale with viewport. Add the pill's own 6px+
-   6px padding and 1px+1px border (both included in `max-width`, since this
-   project's global box-sizing is border-box) and it needs 548.3px overall,
-   ~88px past the inherited 460px cap -- confirmed the bug this produces:
-   the logo and EN chip visibly spill out past the pill's own rounded glass
-   edges on both sides (content is centered, via the pill's own `margin: 0
-   auto`, so it overflows symmetrically), exactly the look eona-x.eu's own
-   scrolled/consolidated pill does NOT have (screenshot-verified there: logo
-   + links + lang switcher all sit inside one glass bar with zero overflow).
-   560px covers the measured 548.3px with a bit of real slack this time,
-   rather than repeating the ~4.8px margin that let this regress the moment
-   new content joined the pill in the first place. Re-measure this again if
-   `show_login` is ever flipped on (its PillButton would join this same
-   internal actions chip) or if the nav gains a fifth link. */
-.site-header.is-scrolled .site-header__pill { max-width: 560px; }
 
+/* Below 1024px there is no collapse: the pill is a plain flex box (menu.css turns it into the drawer). */
+@media (max-width: 1023px) {
+  .site-header__pill { display: flex; justify-content: center; }
+}
 @media (max-width: 720px) {
   .site-header .site-header__wrap { flex-wrap: wrap; justify-content: center; }
-  /* The width glitch: `.site-header__pill` was sized (`max-width: 460px`,
-     above) back when the nav held three links; with the fourth ("Data
-     Space") its own natural content width -- four `white-space: nowrap`
-     labels plus their gaps and the pill's own padding, a fixed ~462px that
-     does NOT shrink with the viewport since flex items can't shrink a
-     no-wrap label below its own text width -- is already *right at* that
-     460px cap on desktop (confirmed empirically: 4.8px of slack at 1024px
-     and up) and comfortably exceeds it on any narrower one. Below this
-     720px breakpoint `max-width: 100%` replaces the 460px cap so the pill
-     can span the full stacked-below-the-logo row, but "100%" is still
-     nowhere near enough once that row itself is narrower than ~462px --
-     confirmed on a real render at 480px and 375px, where the links visibly
-     spilled out past the pill's own rounded edges on both sides (content
-     centered, so it overflows left and right symmetrically) rather than
-     staying inside its glass background. `flex-wrap: wrap` here lets the
-     four links fold onto a second internal row *inside* the pill's own
-     rounded box instead of spilling past its edges -- costs nothing at
-     widths where they already fit in one row (wrapping only ever engages
-     once content actually doesn't fit) and keeps working arbitrarily
-     narrow, unlike a fixed-width/padding tweak that would just move the
-     breakpoint where it starts failing again. The real site sidesteps this
-     entirely with a hamburger/off-canvas menu below its own ~1024px
-     breakpoint (confirmed on eona-x.eu) -- a bigger feature than this
-     fix's scope, so this keeps the existing inline-pill mobile pattern and
-     makes it survive a fourth link instead of replacing it.
-     `flex: 0 0 100%` replacing the pill's own base `flex: 1` here -- not
-     just adding `flex-wrap` alone -- because of a second, narrower glitch
-     that surfaced only once links could wrap: `.site-header__pill`'s base
-     rule (above) is `flex: 1`, i.e. `flex-basis: 0%` plus `flex-grow: 1`,
-     which asks the browser to size the pill by *growing it from zero*
-     using its wrapped content as the yardstick -- a flex-basis:0%
-     auto-sizing negotiation that is a known Chromium fixed-point edge
-     case for a *wrapping* flex item, and it really did misfire here:
-     confirmed empirically at exactly 375px wide, where the pill measured
-     only 203px (every link forced onto its own row, 4 total) while both
-     480px and 320px -- narrower *and* wider -- correctly measured
-     308px/257px (2 rows). That is the signature of an intrinsic-sizing
-     quirk, not a real too-little-room case (there was room; the pill just
-     didn't claim it) -- and it didn't even respond to an explicit
-     `width: 100%` added alongside the inherited `flex: 1`, because
-     `flex-basis` (the inherited `0%`) takes precedence over `width` for a
-     flex item's main size regardless of what `width` says. `flex: 0 0
-     100%` sidesteps the negotiation entirely: basis is a definite 100% of
-     the line (correct anyway, since the pill is alone on its wrapped row)
-     and grow/shrink are both zeroed so nothing renegotiates it afterward.
-     Scoped to this media query only, since the bug is specific to a
-     *wrapping* flex item computing its own size and doesn't reproduce in
-     desktop's single-row `flex: 1` layout above. */
-  .site-header__pill { order: 3; flex: 0 0 100%; max-width: 100%; flex-wrap: wrap; }
+  /* Below this width the pill spans its own row and its links wrap inside it. */
+  .site-header__pill { order: 3; flex-wrap: wrap; width: auto; flex: 0 0 100%; justify-content: center; }
+  .site-header__links { flex-wrap: wrap; justify-content: center; }
 }
 
 /* ---------- HeroFilter (.hero__filter — listing-page hero) ---------- */

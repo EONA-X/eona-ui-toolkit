@@ -681,7 +681,7 @@
   <SimpleFooter link={{ href: "#", label: "Label" }} text="Text" />
 </Entry>
 
-<Entry name="SiteHeader" source="src/organisms/site_header.rs:96" code={"import { SiteHeader } from '@eona-x/ui-toolkit-svelte';\n\n<SiteHeader\n  links={[{ href: \"#\", label: \"Label\", current: false }]}\n  showLogin\n/>"}>
+<Entry name="SiteHeader" source="src/organisms/site_header.rs:42" code={"import { SiteHeader } from '@eona-x/ui-toolkit-svelte';\n\n<SiteHeader\n  links={[{ href: \"#\", label: \"Label\", current: false }]}\n  showLogin\n/>"}>
   <SiteHeader
     links={[{ href: "#", label: "Label", current: false }]}
     showLogin

@@ -1,25 +1,19 @@
-// The chips must stay legible over any page background: they cannot be white-on-white.
+// The chips follow eona-x.eu: 25% black glass, 1.5rem blur, no border.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const css = readFileSync(new URL('../menu.css', import.meta.url), 'utf8');
-const rule = (sel) => css.split('}').find((r) => r.includes(sel + '{') || r.includes(sel + ',')) || '';
 const mobileToggle = css.split('}').find((r) => r.includes('.eona-menu__toggle{display:inline-flex')) || '';
 
-test('chip background is a themable navy glass, not translucent white', () => {
-  assert.match(css, /--eona-menu-chip/);
-  assert.match(css, /rgba\(9,\s*27,\s*59/);
+test('mobile toggle uses the same 25% black glass as the pill', () => {
+  assert.match(mobileToggle, /background:rgba\(0,0,0,\.25\)/);
+  assert.match(mobileToggle, /blur\(1\.5rem\)/);
+  assert.doesNotMatch(mobileToggle, /border:1px/);
 });
 
-test('scrolled pill and language chip use the chip background', () => {
-  const r = rule('.eona-menu.is-scrolled .site-header__pill');
-  assert.match(r, /var\(--eona-menu-chip/);
-  assert.match(rule('.eona-menu.is-scrolled .site-header__lang'), /var\(--eona-menu-chip/);
-});
-
-test('mobile toggle uses the chip background', () => {
-  assert.match(mobileToggle, /var\(--eona-menu-chip/);
+test('no navy chip token is left', () => {
+  assert.doesNotMatch(css, /--eona-menu-chip/);
 });
 
 test('account avatar is a round chip with a covering image', () => {

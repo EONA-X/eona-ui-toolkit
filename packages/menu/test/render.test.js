@@ -31,6 +31,7 @@ test('root structure', () => {
   const nav = d.querySelector('nav.site-header__pill.eona-menu__panel#eona-menu-panel');
   assert.equal(nav.getAttribute('aria-label'), 'Navigation principale');
   assert.ok(nav.querySelector('.site-header__logo--pill'));
+  assert.ok(nav.querySelector('ul.site-header__links.eona-menu__list'), 'links column');
   assert.ok(d.querySelector('.site-header__actions--pill'));
   assert.ok(d.querySelector('.site-header__actions--top'));
 });
@@ -206,4 +207,12 @@ test('account action label follows lang', () => {
   const d = render(m, { lang: 'fr' });
   assert.equal(d.querySelector('.eona-menu__avatar').getAttribute('aria-label'), 'Compte');
   assert.equal(d.querySelector('button.eona-menu__sublink').textContent, 'Sortir');
+test('solid link action sits once in the pill links column, like the live Contact button', () => {
+  const m = normalize({ items: [{ label: 'A', href: '/a' }], actions: [{ label: 'Contact', href: '/c', variant: 'solid' }, { label: 'Log in', href: '/l', variant: 'glass' }] });
+  const d = render(m);
+  const solid = d.querySelectorAll('a.pill-btn-solid');
+  assert.equal(solid.length, 1);
+  assert.ok(solid[0].closest('ul.site-header__links li.eona-menu__item--cta'));
+  assert.equal(d.querySelectorAll('.site-header__actions a.pill-btn-solid').length, 0);
+  assert.equal(d.querySelectorAll('.site-header__actions a.pill-btn-glass-light').length, 2);
 });
