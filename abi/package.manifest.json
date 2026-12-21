@@ -1,6 +1,6 @@
 {
   "srcHash": "7daa8936c1e820acc79e1eb50b52491edc854ae4e1892323cc071ed90c70dd90",
-  "generatorHash": "5bc470594e64693a2cac9af5ced6768c9678d5ef4e71bfaf85ec7904a15da6b7",
+  "generatorHash": "580ea4b6ac673c75042f9fe18b812b4c69408636dc99c7ce0995c3b8beb75978",
   "dir": "packages/react",
   "exported": [
     "AccordionItem",

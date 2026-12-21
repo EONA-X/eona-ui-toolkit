@@ -197,9 +197,10 @@ fn split_rule(r: &Rule) -> (String, String) {
 }
 
 /// A selector that names no class, id or attribute styles the page, not a
-/// component: `*`, `html > body`, `a:hover`, `h1`.
+/// component: `*`, `html > body`, `a:hover`, `h1`. So does any rule that starts
+/// at `html`, class or not (`html > body:has(.hero)::before`).
 fn is_page(sel: &str) -> bool {
-    !sel.contains(['.', '#', '['])
+    !sel.contains(['.', '#', '[']) || head(sel) == "html"
 }
 
 /// The first compound's element name (`html` of `html > body`, `a` of `a:hover`).
@@ -450,6 +451,18 @@ mod tests {
             }
         }
         out
+    }
+
+    /// A rule on `html > body` styles the document even when it names a class
+    /// (`:has(.hero)`): it goes to `page.css` only, never under the scope, where
+    /// `.eona-ui html > body` could not match.
+    #[test]
+    fn document_rules_with_a_class_stay_in_the_page_shell() {
+        let out = split("html > body:has(.hero)::before { content: \"\"; }\n.card { color: red; }\n").unwrap();
+        assert!(out.page.contains("html > body:has(.hero)::before"), "{}", out.page);
+        assert!(!out.scoped.contains("html"), "{}", out.scoped);
+        assert!(out.scoped.contains(".eona-ui .card"));
+        assert!(!out.page.contains(".card"));
     }
 
     #[test]
