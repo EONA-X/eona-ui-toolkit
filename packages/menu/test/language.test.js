@@ -123,7 +123,7 @@ test('items: links and buttons, aria-current, distinct ids', () => {
   assert.equal(btn.getAttribute('type'), 'button');
   assert.equal(btn.getAttribute('lang'), 'en');
   assert.equal(btn.hasAttribute('href'), false);
-  assert.equal(btn.textContent, 'Anglais');
+  assert.equal(btn.getAttribute('aria-label'), 'Anglais');
   assert.equal(top.querySelector('a[hreflang="de"] img'), null);
   assert.deepEqual([...top.querySelectorAll('[aria-current]')], [a]);
   const en = dom(base(), { lang: 'en' }).querySelector('.eona-menu__language [aria-current]');
@@ -139,7 +139,7 @@ test('xss: flag and label are escaped', () => {
   const d = dom(base([{ lang: 'en', label: '<b>"x"</b>', flag: '/f.svg" onerror="x' }]), { lang: 'en' });
   assert.equal(d.querySelectorAll('.eona-menu__language [onerror]').length, 0);
   assert.equal(d.querySelector('.eona-menu__language b'), null);
-  assert.equal(d.querySelector('.eona-menu__sublink').textContent, '<b>"x"</b>');
+  assert.equal(d.querySelector('.eona-menu__sublink').getAttribute('aria-label'), '<b>"x"</b>');
   assert.equal(d.querySelector('.eona-menu__flag').getAttribute('src'), '/f.svg" onerror="x');
 });
 
@@ -247,7 +247,7 @@ const rule = (sel) => rules.filter((r) => r.split('{')[0].split(',').map((x) => 
 const minBlock = flat.slice(flat.indexOf('@media (min-width:1024px){'));
 
 test('css: expanded colour, flag, card', () => {
-  assert.match(rule('.eona-menu .eona-menu__language>.site-header__lang[aria-expanded=true]'), /var\(--eona-menu-lang-active,#bfd1fe\)/);
+  assert.match(rule('.eona-menu .eona-menu__language .site-header__lang[aria-expanded=true]'), /var\(--eona-menu-lang-active,#bfd1fe\)/);
   const f = rule('.eona-menu .eona-menu__flag');
   assert.match(f, /width:18px/);
   assert.match(f, /height:12px/);
@@ -265,8 +265,7 @@ test('css: no-JS desktop opens the language list on hover and focus', () => {
 
 test('css: desktop dropdown follows eona-x.eu (card, no shadow, 1.5rem radius, other languages only)', () => {
   const sub = minBlock.match(/\.eona-menu \.eona-menu__language \.eona-menu__sub\{([^}]*)\}/)[1];
-  assert.match(sub, /min-width:100%/);
-  assert.match(sub, /width:max-content/);
+  assert.match(sub, /width:100%/);
   assert.match(sub, /padding:var\(--sh-px\)/);
   assert.match(sub, /border:0/);
   assert.match(sub, /box-shadow:none/);
@@ -276,7 +275,45 @@ test('css: desktop dropdown follows eona-x.eu (card, no shadow, 1.5rem radius, o
   assert.match(link, /gap:\.5rem/);
   assert.match(link, /font-size:1rem/);
   assert.match(link, /font-weight:500/);
+  assert.match(link, /line-height:1\.5/);
   assert.match(link, /padding:0/);
-  assert.match(css, /\.eona-menu__language>\.site-header__lang \.eona-menu__flag\{border-radius:0\}/);
+  assert.match(css, /\.eona-menu__language \.site-header__lang \.eona-menu__flag\{border-radius:0\}/);
   assert.match(minBlock, /\.eona-menu__language li:has\(>\[aria-current\]\)\{display:none\}/);
+});
+
+// ---- exact live-site structure: chip > box(natural width) > toggle + card; code-only items
+test('language markup: chip wraps a natural-width box holding toggle and card', () => {
+  const html = renderMenuHtml(normalize(base()));
+  const d = new JSDOM('<body>' + html + '</body>').window.document;
+  const box = d.querySelector('.site-header__actions--top .eona-menu__language > .eona-menu__langbox');
+  assert.ok(box);
+  const [btn, ul] = box.children;
+  assert.equal(btn.tagName, 'BUTTON');
+  assert.equal(ul.tagName, 'UL');
+  assert.ok(ul.classList.contains('eona-menu__sub'));
+  assert.equal(btn.getAttribute('aria-controls'), ul.id);
+});
+
+test('language items show the upper-case code; the full name is the aria-label', () => {
+  const d = new JSDOM('<body>' + renderMenuHtml(normalize(base())) + '</body>').window.document;
+  const fr = d.querySelector('.site-header__actions--top a[hreflang=fr]');
+  assert.equal(fr.textContent, 'FR');
+  assert.equal(fr.getAttribute('aria-label'), 'French');
+  const de = d.querySelector('.site-header__actions--top a[hreflang=de]');
+  assert.equal(de.textContent, 'DE');
+  assert.equal(de.getAttribute('aria-label'), 'Deutsch');
+  assert.equal(fr.querySelector('.eona-menu__flag') !== null, true);
+});
+
+test('css: chip lives on the top language wrapper, not on the toggle', () => {
+  const chip = css.match(/\.eona-menu \.site-header__actions--top \.eona-menu__language\{([^}]*)\}/)[1];
+  assert.match(chip, /width:var\(--sh-w\)/);
+  assert.match(chip, /padding:var\(--sh-pad\)/);
+  assert.match(chip, /background:rgba\(0,0,0,\.25\)/);
+  assert.match(chip, /blur\(1\.5rem\)/);
+  assert.match(css, /\.eona-menu \.eona-menu__langbox\{[^}]*position:relative[^}]*flex:none/);
+  const sub = minBlock.match(/\.eona-menu \.eona-menu__language \.eona-menu__sub\{([^}]*)\}/)[1];
+  assert.match(sub, /left:0/);
+  assert.match(sub, /width:100%/);
+  assert.doesNotMatch(sub, /max-content/);
 });

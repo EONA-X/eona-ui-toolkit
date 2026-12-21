@@ -105,7 +105,7 @@ test('language switcher', () => {
   assert.equal(b.textContent, 'FR');
   const en = d.querySelector('.eona-menu__lang a[hreflang="en"]');
   assert.equal(en.getAttribute('lang'), 'en');
-  assert.equal(en.textContent, 'English');
+  assert.equal(en.getAttribute('aria-label'), 'English');
   assert.equal(d.querySelector('.eona-menu__lang a[hreflang="fr"]').getAttribute('aria-current'), 'true');
 });
 

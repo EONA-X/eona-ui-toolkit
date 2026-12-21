@@ -6,6 +6,9 @@
 .eona-menu .eona-menu__chevron{display:inline-block;flex:none;width:1em;height:1em;margin-left:0;vertical-align:middle;background:currentColor;-webkit-mask:var(--eona-menu-chevron) center/100% 100% no-repeat;mask:var(--eona-menu-chevron) center/100% 100% no-repeat;transition:transform .2s}
 .eona-menu{--eona-menu-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 16'%3E%3Cpath d='M4.03 5.6 8.83 10.4 13.63 5.6' fill='none' stroke='%23000' stroke-width='.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .eona-menu .site-header__lang{justify-content:flex-start}
+.eona-menu .eona-menu__langbox{position:relative;flex:none}
+.eona-menu .eona-menu__langbox>.site-header__lang{display:flex;width:auto;padding:var(--sh-pad) var(--sh-px);background:none;backdrop-filter:none;border-radius:50rem}
+.eona-menu .site-header__actions--top .eona-menu__language{box-sizing:border-box;display:flex;width:var(--sh-w);padding:var(--sh-pad);border-radius:50rem;background:rgba(0,0,0,.25);backdrop-filter:blur(1.5rem)}
 .eona-menu [aria-expanded=true]>.eona-menu__chevron{transform:rotate(180deg)}
 .eona-menu .eona-menu__sub{display:none;position:absolute;top:calc(100% + 8px);left:0;min-width:220px;padding:8px;list-style:none;margin:0;background:var(--eona-navy-deep);border:1px solid rgba(255,255,255,.14);border-radius:16px;box-shadow:var(--eona-shadow-card);z-index:1}
 .eona-menu .eona-menu__lang .eona-menu__sub{left:auto;right:0}
@@ -18,7 +21,7 @@
 .eona-menu .eona-menu__avatar img{display:block;width:100%;height:100%;object-fit:cover}
 .eona-menu .is-current-ancestor>.site-header__link{color:#fff}
 .eona-menu.is-scrolled .site-header__actions--pill{overflow:visible}
-.eona-menu .eona-menu__language>.site-header__lang[aria-expanded=true]{color:var(--eona-menu-lang-active,#bfd1fe)}
+.eona-menu .eona-menu__language .site-header__lang[aria-expanded=true]{color:var(--eona-menu-lang-active,#bfd1fe)}
 .eona-menu .eona-menu__flag{width:18px;height:12px;border-radius:2px;object-fit:cover;flex:none}
 .eona-menu .eona-menu__sublink:has(.eona-menu__flag){display:flex;align-items:center;gap:.5rem}
 /* Hover glow, opt-in: enhance(root,{glow:true}) sets --eona-menu-glow-x/-y and .is-glowing. The pill's backdrop-filter and this isolation make it a stacking context, so z-index:-1 paints over its background and under the links. */
@@ -29,10 +32,10 @@
 @media (min-width:1024px){
 .eona-menu .eona-menu__sub{display:block;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .5s ease,visibility 0s .5s}
 .eona-menu [aria-expanded=true]+.eona-menu__sub,.eona-menu [aria-expanded=true]~.eona-menu__sub,.eona-menu:not(.is-enhanced) .eona-menu__item--parent:is(:hover,:focus-within)>.eona-menu__sub,.eona-menu:not(.is-enhanced) .eona-menu__language:is(:hover,:focus-within)>.eona-menu__sub{visibility:visible;opacity:1;pointer-events:auto;transition:opacity .5s ease}
-.eona-menu .eona-menu__language .eona-menu__sub{top:calc(100% + .8rem);display:flex;flex-direction:column;gap:.6rem;min-width:100%;width:max-content;padding:var(--sh-px);border:0;box-shadow:none;background:var(--eona-white);border-radius:1.5rem}
+.eona-menu .eona-menu__language .eona-menu__sub{top:calc(100% + .8rem);display:flex;flex-direction:column;gap:.6rem;left:0;right:auto;min-width:0;width:100%;padding:var(--sh-px);border:0;box-shadow:none;background:var(--eona-white);border-radius:1.5rem}
 .eona-menu .eona-menu__language li:has(>[aria-current]){display:none}
-.eona-menu .eona-menu__language>.site-header__lang .eona-menu__flag{border-radius:0}
-.eona-menu .eona-menu__language .eona-menu__sublink{display:flex;align-items:center;gap:.5rem;padding:0;border-radius:0;font-size:1rem;font-weight:500;color:var(--eona-menu-lang-color,#000);transition:all .3s ease}
+.eona-menu .eona-menu__language .site-header__lang .eona-menu__flag{border-radius:0}
+.eona-menu .eona-menu__language .eona-menu__sublink{display:flex;align-items:center;gap:.5rem;padding:0;border-radius:0;font-size:1rem;line-height:1.5;font-weight:500;color:var(--eona-menu-lang-color,#000);transition:all .3s ease}
 .eona-menu .eona-menu__language .eona-menu__sublink:hover{color:var(--eona-menu-lang-hover,var(--eona-blue-royal));background:transparent}
 .eona-menu .eona-menu__language .eona-menu__sublink[aria-current]{background:var(--eona-navy);color:var(--eona-white)}
 .eona-menu .eona-menu__language .eona-menu__sublink:focus-visible{outline-color:var(--eona-navy)}
