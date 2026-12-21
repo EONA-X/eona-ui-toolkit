@@ -7,7 +7,7 @@ import { gzipSync } from 'node:zlib';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const pkg = resolve(here, '..');
-const ORDER = ['errors', 'model', 'rdf', 'jsonld', 'render', 'behavior', 'mount', 'auto'];
+const ORDER = ['errors', 'model', 'rdf', 'jsonld', 'flags', 'render', 'behavior', 'mount', 'auto'];
 
 // Drop spaces around punctuation outside strings and regex literals. Sources never divide,
 // so any '/' that opens neither a comment nor a closing delimiter starts a regex.
