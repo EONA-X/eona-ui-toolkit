@@ -345,14 +345,29 @@ footer.icons-footer .bottom-line { font-size: 12.5px; display: flex; justify-con
    `html > body` (outranks a bare `body` rule whatever the load order). */
 html > body { padding-top: 156px; }
 @media (max-width: 720px) { html > body { padding-top: 224px; } }
-/* Dark backdrop for pages with no hero behind the transparent header (the live
-   site has its hero there). Gone once scrolled or below 1024px. */
-.site-header::before {
-  content: ""; position: fixed; top: 0; left: 0; right: 0; height: 156px;
-  background: var(--eona-navy-deep); z-index: -1;
+/* Dark backdrop above a hero, behind the transparent header. It belongs to the
+   page, not to the viewport: `position: absolute` on `body::before` anchors it
+   to the top of the document, so it scrolls away with the hero instead of
+   staying fixed under the header until `.is-scrolled`. `z-index: -1` keeps it
+   behind the logo, which is not a glass piece. Below 1024px the header sits
+   flush at `top: 0` and the hero already reaches it. */
+html > body:has(.hero, .libhero)::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 156px;
+  background: var(--eona-navy-deep);
+  z-index: -1;
 }
-@media (max-width: 1023px) { .site-header::before { content: none; } }
-.site-header.is-scrolled::before { content: none; }
+@media (max-width: 1023px) {
+  html > body:has(.hero, .libhero)::before { content: none; }
+}
+/* No hero, no backdrop: the pill and the language chip take the dark glass
+   they get once scrolled, so the white text stays legible on a light page. */
+html > body:not(:has(.hero, .libhero)) .site-header__pill,
+html > body:not(:has(.hero, .libhero)) .site-header__lang {
+  background: var(--eona-menu-chip, rgba(9,27,59,.82));
+}
 
 .site-header .site-header__wrap {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;

@@ -280,14 +280,6 @@
   .eona-ui .site-header { top: 2rem; }
   .eona-ui .site-header.is-scrolled { top: 0; }
 }
-.eona-ui .site-header::before {
-  content: ""; position: fixed; top: 0; left: 0; right: 0; height: 156px;
-  background: var(--eona-navy-deep); z-index: -1;
-}
-@media (max-width: 1023px) {
-  .eona-ui .site-header::before { content: none; }
-}
-.eona-ui .site-header.is-scrolled::before { content: none; }
 .eona-ui .site-header .site-header__wrap {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
 }

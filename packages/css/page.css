@@ -25,3 +25,18 @@ html > body { padding-top: 156px; }
 @media (max-width: 720px) {
   html > body { padding-top: 224px; }
 }
+html > body:has(.hero, .libhero)::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 156px;
+  background: var(--eona-navy-deep);
+  z-index: -1;
+}
+@media (max-width: 1023px) {
+  html > body:has(.hero, .libhero)::before { content: none; }
+}
+html > body:not(:has(.hero, .libhero)) .site-header__pill,
+html > body:not(:has(.hero, .libhero)) .site-header__lang {
+  background: var(--eona-menu-chip, rgba(9,27,59,.82));
+}
