@@ -55,11 +55,11 @@ export function renderMenuHtml(model, opts) {
       return src ? tag('img', { class: 'eona-menu__flag', src, alt: '', width: 18, height: 12 }) : '';
     };
     const lis = a.alternates.map((x) => {
-      const at = { class: 'eona-menu__sublink', lang: x.lang, 'aria-current': x === cur ? 'true' : null };
-      const inner = flag(x) + escapeHtml(pick(x.label));
+      const at = { class: 'eona-menu__sublink', lang: x.lang, 'aria-label': pick(x.label), 'aria-current': x === cur ? 'true' : null };
+      const inner = flag(x) + escapeHtml(String(x.lang).toUpperCase());
       return tag('li', {}, x.href === null ? tag('button', { ...at, type: 'button', 'data-menu-lang': x.lang }, inner) : tag('a', { ...at, href: x.href, hreflang: x.lang }, inner));
     }).join('');
-    return tag('div', { class: 'eona-menu__lang eona-menu__language' }, button('site-header__lang eona-menu__disclosure', sid, flag(cur || {}) + tag('span', { class: 'eona-menu__lang-code' }, escapeHtml((cur ? cur.lang : lang).toUpperCase())) + chevron, { 'aria-label': (lb.language || 'Language') + ': ' + pick(cur ? cur.label : {}) }) + sub(sid, lis));
+    return tag('div', { class: 'eona-menu__lang eona-menu__language' }, tag('div', { class: 'eona-menu__langbox' }, button('site-header__lang eona-menu__disclosure', sid, flag(cur || {}) + tag('span', { class: 'eona-menu__lang-code' }, escapeHtml((cur ? cur.lang : lang).toUpperCase())) + chevron, { 'aria-label': (lb.language || 'Language') + ': ' + pick(cur ? cur.label : {}) }) + sub(sid, lis)));
   };
   const isCta = (a) => a.kind === 'link' && a.variant === 'solid';
   const cta = model.actions.filter(isCta).map((a) => tag('li', { class: 'eona-menu__item eona-menu__item--cta' }, action(a, ''))).join('');
