@@ -247,18 +247,36 @@ const rule = (sel) => rules.filter((r) => r.split('{')[0].split(',').map((x) => 
 const minBlock = flat.slice(flat.indexOf('@media (min-width:1024px){'));
 
 test('css: expanded colour, flag, card', () => {
-  assert.match(rule('.eona-menu .eona-menu__language>.site-header__lang[aria-expanded=true]'), /var\(--eona-menu-lang-active,var\(--eona-logo-light-blue\)\)/);
+  assert.match(rule('.eona-menu .eona-menu__language>.site-header__lang[aria-expanded=true]'), /var\(--eona-menu-lang-active,#bfd1fe\)/);
   const f = rule('.eona-menu .eona-menu__flag');
   assert.match(f, /width:18px/);
   assert.match(f, /height:12px/);
   assert.match(f, /border-radius:2px/);
   assert.match(f, /object-fit:cover/);
   assert.match(minBlock, /\.eona-menu__language \.eona-menu__sub\{[^}]*top:calc\(100% \+ \.8rem\)/);
-  assert.match(minBlock, /--eona-menu-lang-hover,var\(--eona-blue-action\)/);
+  assert.match(minBlock, /--eona-menu-lang-hover,var\(--eona-blue-royal\)/);
 });
 
 test('css: no-JS desktop opens the language list on hover and focus', () => {
   const sel = '.eona-menu:not(.is-enhanced) .eona-menu__language:is(:hover,:focus-within)>.eona-menu__sub';
   assert.ok(flat.split(sel).length >= 3, 'base rule and min-width rule');
   assert.ok(minBlock.includes(sel));
+});
+
+test('css: desktop dropdown follows eona-x.eu (card, no shadow, 1.5rem radius, other languages only)', () => {
+  const sub = minBlock.match(/\.eona-menu \.eona-menu__language \.eona-menu__sub\{([^}]*)\}/)[1];
+  assert.match(sub, /min-width:100%/);
+  assert.match(sub, /width:max-content/);
+  assert.match(sub, /padding:var\(--sh-px\)/);
+  assert.match(sub, /border:0/);
+  assert.match(sub, /box-shadow:none/);
+  assert.match(sub, /border-radius:1\.5rem/);
+  const link = minBlock.match(/\.eona-menu \.eona-menu__language \.eona-menu__sublink\{([^}]*)\}/)[1];
+  assert.match(link, /display:flex/);
+  assert.match(link, /gap:\.5rem/);
+  assert.match(link, /font-size:1rem/);
+  assert.match(link, /font-weight:500/);
+  assert.match(link, /padding:0/);
+  assert.match(css, /\.eona-menu__language>\.site-header__lang \.eona-menu__flag\{border-radius:0\}/);
+  assert.match(minBlock, /\.eona-menu__language li:has\(>\[aria-current\]\)\{display:none\}/);
 });
