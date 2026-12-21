@@ -351,7 +351,7 @@ html > body { padding-top: 156px; }
    staying fixed under the header until `.is-scrolled`. `z-index: -1` keeps it
    behind the logo, which is not a glass piece. Below 1024px the header sits
    flush at `top: 0` and the hero already reaches it. */
-html > body:has(.hero, .libhero)::before {
+html > body:has(.hero, .libhero, .hero-filter)::before {
   content: "";
   position: absolute;
   top: 0; left: 0; right: 0;
@@ -360,12 +360,12 @@ html > body:has(.hero, .libhero)::before {
   z-index: -1;
 }
 @media (max-width: 1023px) {
-  html > body:has(.hero, .libhero)::before { content: none; }
+  html > body:has(.hero, .libhero, .hero-filter)::before { content: none; }
 }
 /* No hero, no backdrop: the pill and the language chip take the dark glass
    they get once scrolled, so the white text stays legible on a light page. */
-html > body:not(:has(.hero, .libhero)) .site-header__pill,
-html > body:not(:has(.hero, .libhero)) .site-header__lang {
+html > body:not(:has(.hero, .libhero, .hero-filter)) .site-header__pill,
+html > body:not(:has(.hero, .libhero, .hero-filter)) .site-header__lang {
   background: var(--eona-menu-chip, rgba(9,27,59,.82));
 }
 
