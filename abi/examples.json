@@ -1,6 +1,6 @@
 {
   "examplesVersion": 3,
-  "srcHash": "8df1ef0d9716e73df6f75ef2ad3020d00df95f8051e761f8138836ba279fff9b",
+  "srcHash": "7daa8936c1e820acc79e1eb50b52491edc854ae4e1892323cc071ed90c70dd90",
   "components": [
     {
       "component": "AccordionItem",
@@ -1669,7 +1669,7 @@
     },
     {
       "component": "SiteHeader",
-      "source": "src/organisms/site_header.rs:96",
+      "source": "src/organisms/site_header.rs:42",
       "status": "ok",
       "yew": {
         "uses": "use eona_ui_toolkit::{SiteHeader, SiteNavLink};",

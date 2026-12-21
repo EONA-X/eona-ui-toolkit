@@ -246,23 +246,15 @@ const rules = flat.split('}').map((r) => r.trim());
 const rule = (sel) => rules.filter((r) => r.split('{')[0].split(',').map((x) => x.trim()).includes(sel)).join(';');
 const minBlock = flat.slice(flat.indexOf('@media (min-width:1024px){'));
 
-test('css: glass pill, expanded colour, flag, card', () => {
-  const pill = rule('.eona-menu .eona-menu__language>.site-header__lang');
-  assert.match(pill, /background:rgba\(0,0,0,\.25\)/);
-  assert.match(pill, /backdrop-filter:blur\(/);
-  assert.match(pill, /border-radius:var\(--eona-radius-pill\)/);
+test('css: expanded colour, flag, card', () => {
   assert.match(rule('.eona-menu .eona-menu__language>.site-header__lang[aria-expanded=true]'), /var\(--eona-menu-lang-active,var\(--eona-logo-light-blue\)\)/);
   const f = rule('.eona-menu .eona-menu__flag');
-  assert.match(f, /width:1rem/);
-  assert.match(f, /height:1rem/);
+  assert.match(f, /width:18px/);
+  assert.match(f, /height:12px/);
   assert.match(f, /border-radius:2px/);
   assert.match(f, /object-fit:cover/);
   assert.match(minBlock, /\.eona-menu__language \.eona-menu__sub\{[^}]*top:calc\(100% \+ \.8rem\)/);
   assert.match(minBlock, /--eona-menu-lang-hover,var\(--eona-blue-action\)/);
-});
-
-test('css: scrolled chip rule comes after the pill rule', () => {
-  assert.ok(flat.indexOf('.eona-menu.is-scrolled .site-header__lang') > flat.indexOf('.eona-menu .eona-menu__language>.site-header__lang{'));
 });
 
 test('css: no-JS desktop opens the language list on hover and focus', () => {

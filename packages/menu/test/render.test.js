@@ -207,6 +207,8 @@ test('account action label follows lang', () => {
   const d = render(m, { lang: 'fr' });
   assert.equal(d.querySelector('.eona-menu__avatar').getAttribute('aria-label'), 'Compte');
   assert.equal(d.querySelector('button.eona-menu__sublink').textContent, 'Sortir');
+});
+
 test('solid link action sits once in the pill links column, like the live Contact button', () => {
   const m = normalize({ items: [{ label: 'A', href: '/a' }], actions: [{ label: 'Contact', href: '/c', variant: 'solid' }, { label: 'Log in', href: '/l', variant: 'glass' }] });
   const d = render(m);
