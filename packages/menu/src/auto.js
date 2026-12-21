@@ -4,7 +4,7 @@ import { renderMenuHtml } from './render.js';
 import { normalize } from './model.js';
 import { fromJsonLd } from './jsonld.js';
 import { enhance, setAccount, snapshot, restore } from './behavior.js';
-const AUTO_VERSION = '0.15.0';
+const AUTO_VERSION = '0.15.1';
 const autoScript = typeof document !== 'undefined' ? document.currentScript : null;
 
 const autoAttr = (name) => autoScript && autoScript.getAttribute(name);
